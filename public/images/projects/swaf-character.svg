@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <linearGradient id="cyanBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#347DFF"/>
+      <stop offset="100%" stop-color="#A66BFF"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="600" height="450" fill="url(#bgGrad)"/>
+  
+  <!-- Cyber Grid Lines -->
+  <g stroke="rgba(52, 125, 255, 0.15)" stroke-width="1">
+    <line x1="0" y1="90" x2="600" y2="90" />
+    <line x1="0" y1="180" x2="600" y2="180" />
+    <line x1="0" y1="270" x2="600" y2="270" />
+    <line x1="0" y1="360" x2="600" y2="360" />
+    <line x1="120" y1="0" x2="120" y2="450" />
+    <line x1="240" y1="0" x2="240" y2="450" />
+    <line x1="360" y1="0" x2="360" y2="450" />
+    <line x1="480" y1="0" x2="480" y2="450" />
+  </g>
+
+  <!-- Glowing Geometric Aura -->
+  <circle cx="300" cy="225" r="140" fill="none" stroke="rgba(166, 107, 255, 0.25)" stroke-width="2" stroke-dasharray="6,8"/>
+  <circle cx="300" cy="225" r="100" fill="none" stroke="url(#cyanBlue)" stroke-width="2" filter="url(#neonGlow)" opacity="0.8"/>
+
+  <!-- Anime / Character Cyber Wireframe Face Silhouette -->
+  <g transform="translate(300, 220)" filter="url(#neonGlow)">
+    <!-- Hair Spikes / Cyber Tendrils -->
+    <path d="M-60 -90 Q-20 -140 0 -130 Q40 -140 70 -80 Q90 -30 75 40 Q40 100 0 110 Q-40 100 -75 40 Q-90 -30 -60 -90 Z" fill="none" stroke="#A66BFF" stroke-width="2"/>
+    <path d="M-40 -110 L-10 -70 L20 -115 L45 -70 L70 -100" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+    <!-- Cyber Visor / Eyes -->
+    <polygon points="-45,-20 45,-20 35,5 -35,5" fill="rgba(52, 125, 255, 0.4)" stroke="#38bdf8" stroke-width="2"/>
+    <line x1="-35" y1="-8" x2="35" y2="-8" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Jawline & Core Node -->
+    <path d="M-30 35 L0 75 L30 35" fill="none" stroke="#A66BFF" stroke-width="2"/>
+    <circle cx="0" cy="35" r="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- Code/Kinematics Telemetry Elements -->
+  <text x="40" y="50" font-family="'JetBrains Mono', monospace" font-size="12" fill="#38bdf8" opacity="0.8">// SWAFLIBS: DYNAMIC CHARACTER ENGINE</text>
+  <text x="40" y="70" font-family="'JetBrains Mono', monospace" font-size="11" fill="#A66BFF" opacity="0.7">STATUS: 60FPS PROCEDURAL KINEMATICS</text>
+  <text x="480" y="420" font-family="'JetBrains Mono', monospace" font-size="11" fill="#94a3b8" text-anchor="end">VECTOR CHARACTER V2.4</text>
+</svg>

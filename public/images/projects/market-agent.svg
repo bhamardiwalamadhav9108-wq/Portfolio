@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="agentBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0d1e"/>
+      <stop offset="100%" stop-color="#04060e"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A66BFF"/>
+      <stop offset="100%" stop-color="#347DFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#agentBg)"/>
+  
+  <!-- Neural Agent Network Nodes -->
+  <g stroke="rgba(166, 107, 255, 0.2)" stroke-width="1.5">
+    <line x1="150" y1="120" x2="300" y2="200"/>
+    <line x1="150" y1="280" x2="300" y2="200"/>
+    <line x1="300" y1="200" x2="450" y2="150"/>
+    <line x1="300" y1="200" x2="450" y2="290"/>
+    <line x1="150" y1="120" x2="150" y2="280"/>
+    <line x1="450" y1="150" x2="450" y2="290"/>
+  </g>
+  
+  <!-- Node circles -->
+  <circle cx="150" cy="120" r="16" fill="#12182c" stroke="#A66BFF" stroke-width="2"/>
+  <circle cx="150" cy="280" r="16" fill="#12182c" stroke="#347DFF" stroke-width="2"/>
+  <circle cx="300" cy="200" r="32" fill="#1a1c38" stroke="url(#purpleGrad)" stroke-width="3"/>
+  <circle cx="450" cy="150" r="18" fill="#12182c" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="450" cy="290" r="18" fill="#12182c" stroke="#A66BFF" stroke-width="2"/>
+  
+  <!-- Center Core Icon -->
+  <circle cx="300" cy="200" r="8" fill="#A66BFF"/>
+  <circle cx="300" cy="200" r="18" fill="none" stroke="#A66BFF" stroke-width="1.5" stroke-dasharray="3,3"/>
+  
+  <!-- Telemetry labels -->
+  <text x="50" y="50" font-family="'JetBrains Mono', monospace" font-size="12" fill="#A66BFF">// AUTONOMOUS VENTURE DISCOVERY</text>
+  <text x="50" y="70" font-family="'JetBrains Mono', monospace" font-size="11" fill="#94a3b8">SYNTHESIZING MARKET SIGNALS</text>
+  <text x="300" y="380" font-family="'JetBrains Mono', monospace" font-size="13" fill="#e2e8f0" text-anchor="middle">MULTI-AGENT MARKET RADAR</text>
+</svg>
