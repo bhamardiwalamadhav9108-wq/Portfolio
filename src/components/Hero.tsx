@@ -30,9 +30,9 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Primary Headline with Elegant Italic Purple Treatment */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-normal tracking-tight text-[#F5F2FF] leading-[1.12] mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-semibold tracking-[-0.03em] text-[#F5F2FF] leading-[1.12] mb-6">
               Building{' '}
-              <span className="italic font-serif text-[#A66BFF] drop-shadow-[0_0_25px_rgba(166,107,255,0.35)]">
+              <span className="italic font-serif font-normal text-[#A66BFF] drop-shadow-[0_0_25px_rgba(166,107,255,0.35)]">
                 Sustainable Businesses
               </span>{' '}
               with AI.

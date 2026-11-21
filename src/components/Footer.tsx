@@ -5,6 +5,8 @@ import { sounds } from '../utils/soundEffects';
 import { WhatsAppIcon, GmailIcon, LinkedInIcon } from './Icons';
 import { ArrowUp } from 'lucide-react';
 
+const currentYear = 2026;
+
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     sounds.playButtonClick();
@@ -110,7 +112,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Sub-footer */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8E92A8]">
-          <p>© {new Date().getFullYear()} Madhav Bhamardiwala. All rights reserved.</p>
+          <p>© {currentYear} Madhav Bhamardiwala. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
             <span>Operational &amp; Open for Venture Collaboration</span>

@@ -4,40 +4,54 @@
   :root {
     --bg-primary: #050810;
     --bg-secondary: #080D1B;
-    --bg-card: rgba(13, 19, 38, 0.7);
+    --bg-card: rgba(8, 13, 27, 0.75);
     --border-glow: rgba(166, 107, 255, 0.2);
     --accent-purple: #A66BFF;
     --accent-blue: #347DFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     background-color: #050810;
     color: #F5F2FF;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.011em;
   }
 
-  h1, h2, h3, .font-serif {
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+
+  .font-serif {
     font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: normal;
   }
 
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: -0.015em;
   }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
   background: #050810;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1a2238;
+  background: #171f35;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2a3556;
+  background: #273456;
 }
 
 /* Custom glow utility classes */

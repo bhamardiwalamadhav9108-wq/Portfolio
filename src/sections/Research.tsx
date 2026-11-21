@@ -99,9 +99,9 @@ export const Research: React.FC = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#050810] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
               <span>// INQUIRY &amp; DISCOVERY</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#F5F2FF] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F2FF]">
               Research &amp;{' '}
-              <span className="italic font-serif text-[#A66BFF]">Explorations</span>
+              <span className="italic font-serif font-normal text-[#A66BFF]">Explorations</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#B8B8C8] max-w-xl">
               Systematic investigations at the intersection of machine intelligence, ecological durability, and human systems.

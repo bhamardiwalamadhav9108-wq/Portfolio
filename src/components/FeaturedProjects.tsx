@@ -11,7 +11,7 @@ interface FeaturedProjectsProps {
 
 export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProject }) => {
   const featuredProjects = projectsData
-    .filter((p) => p.isFeatured)
+    .filter((p) => p.isFeatured && p.isVisible)
     .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0));
 
   const handleExploreAll = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -33,9 +33,9 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
               <span>// FEATURED WORK</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#F5F2FF] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F2FF]">
               Selected Ventures &amp;{' '}
-              <span className="italic font-serif text-[#A66BFF]">Creations</span>
+              <span className="italic font-serif font-normal text-[#A66BFF]">Creations</span>
             </h2>
           </div>
 

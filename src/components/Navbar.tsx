@@ -47,8 +47,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#050810]/85 backdrop-blur-md border-b border-[#A66BFF]/15 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
-          : 'bg-transparent py-5 border-b border-white/[0.04]'
+          ? 'bg-[#050810]/90 backdrop-blur-xl border-b border-[#A66BFF]/20 py-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]'
+          : 'bg-[#050810]/40 backdrop-blur-sm py-3.5 sm:py-4 border-b border-white/[0.04]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

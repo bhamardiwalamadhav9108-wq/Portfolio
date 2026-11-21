@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { projectsData } from '../data/projects';
-import type { Project } from '../data/projects';
+import type { Project, ProjectCategory } from '../data/projects';
 import { ProjectCard } from '../components/ProjectCard';
 import { sounds } from '../utils/soundEffects';
 import { Filter } from 'lucide-react';
@@ -9,23 +9,25 @@ interface WorkProps {
   onSelectProject: (project: Project) => void;
 }
 
-type CategoryType = 'All' | 'Business & Ventures' | 'AI & Automation' | 'Sustainable Products' | 'Software & Open Source' | 'Research & Experimentation';
+type CategoryType = 'All' | ProjectCategory;
 
 const categories: CategoryType[] = [
   'All',
   'Business & Ventures',
   'AI & Automation',
-  'Sustainable Products',
   'Software & Open Source',
+  'Sustainable Innovation',
   'Research & Experimentation',
 ];
 
 export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>('All');
 
+  const visibleProjects = projectsData.filter((p) => p.isVisible);
+
   const filteredProjects = selectedCategory === 'All'
-    ? projectsData
-    : projectsData.filter((p) => p.category === selectedCategory);
+    ? visibleProjects
+    : visibleProjects.filter((p) => p.category === selectedCategory);
 
   const handleCategoryChange = (category: CategoryType) => {
     sounds.playNavClick();
@@ -42,9 +44,9 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
               <span>// PORTFOLIO DIRECTORY</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#F5F2FF] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F2FF]">
               Work, Ventures &amp;{' '}
-              <span className="italic font-serif text-[#A66BFF]">Systems</span>
+              <span className="italic font-serif font-normal text-[#A66BFF]">Systems</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#B8B8C8] max-w-xl">
               An interdisciplinary portfolio spanning consumer ventures, intelligent automation, and open technology.
@@ -53,7 +55,7 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
 
           <div className="flex items-center gap-2 text-xs font-mono text-[#8E92A8]">
             <Filter className="w-4 h-4 text-[#A66BFF]" />
-            <span>Showing {filteredProjects.length} of {projectsData.length} initiatives</span>
+            <span>Showing {filteredProjects.length} of {visibleProjects.length} initiatives</span>
           </div>
         </div>
 

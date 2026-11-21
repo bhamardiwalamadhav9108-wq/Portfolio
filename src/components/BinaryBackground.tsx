@@ -1,19 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 
-interface BinaryParticle {
+interface BinaryStream {
   x: number;
   y: number;
-  char: '0' | '1';
-  speedY: number;
-  driftX: number;
-  driftFreq: number;
-  driftPhase: number;
+  speed: number;
+  length: number;
+  chars: string[];
   fontSize: number;
-  baseOpacity: number;
-  currentOpacity: number;
-  opacityDir: number;
-  colorType: 'purple' | 'blue' | 'mixed';
-  glowRadius: number;
+  charSpacing: number;
+  baseAlpha: number;
+  palette: 'purple' | 'blue' | 'cyan' | 'matrixAccent';
+  mutationTimer: number;
+  mutationInterval: number;
 }
 
 export const BinaryBackground: React.FC = () => {
@@ -23,7 +21,7 @@ export const BinaryBackground: React.FC = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     let animationFrameId: number;
@@ -31,7 +29,7 @@ export const BinaryBackground: React.FC = () => {
     let height = 0;
     let dpr = 1;
 
-    // Check prefers-reduced-motion
+    // Accessibility: prefers-reduced-motion
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = mediaQuery.matches;
 
@@ -40,30 +38,55 @@ export const BinaryBackground: React.FC = () => {
     };
     mediaQuery.addEventListener('change', handleMotionChange);
 
-    const particles: BinaryParticle[] = [];
+    const streams: BinaryStream[] = [];
 
-    const initParticle = (p?: Partial<BinaryParticle>): BinaryParticle => {
-      const isPurple = Math.random() > 0.45;
-      const isMixed = Math.random() > 0.8;
-      const colorType: 'purple' | 'blue' | 'mixed' = isMixed ? 'mixed' : (isPurple ? 'purple' : 'blue');
+    // Random binary character generator
+    const getRandomChar = (): string => (Math.random() > 0.5 ? '1' : '0');
 
-      const speedDirection = Math.random() > 0.3 ? -1 : 1; // 70% float upwards, 30% float downwards
-      const baseSpeed = 0.2 + Math.random() * 0.45;
+    // Create a new stream configuration
+    const createStream = (columnX?: number, initialY?: number): BinaryStream => {
+      const length = Math.floor(7 + Math.random() * 16); // 7 to 22 characters
+      const chars: string[] = [];
+      for (let i = 0; i < length; i++) {
+        chars.push(getRandomChar());
+      }
+
+      const fontSize = Math.floor(12 + Math.random() * 4); // 12px - 15px
+      const charSpacing = fontSize * 1.35;
+      const speed = 0.45 + Math.random() * 1.1; // Gentle, atmospheric flow
+
+      // Palette weighting: primarily purple & blue, with selective matrix accents
+      const rand = Math.random();
+      let palette: BinaryStream['palette'] = 'purple';
+      if (rand < 0.42) {
+        palette = 'purple';
+      } else if (rand < 0.78) {
+        palette = 'blue';
+      } else if (rand < 0.90) {
+        palette = 'cyan';
+      } else {
+        palette = 'matrixAccent'; // Selective soft matrix green highlight
+      }
+
+      // Restrained opacity for high contrast readability
+      const baseAlpha = 0.08 + Math.random() * 0.16;
+
+      const streamHeight = length * charSpacing;
+      const x = columnX ?? Math.random() * width;
+      const y = initialY ?? -streamHeight - Math.random() * (height * 0.5);
 
       return {
-        x: p?.x ?? Math.random() * width,
-        y: p?.y ?? Math.random() * height,
-        char: Math.random() > 0.5 ? '1' : '0',
-        speedY: speedDirection * baseSpeed,
-        driftX: (Math.random() - 0.5) * 0.25,
-        driftFreq: 0.005 + Math.random() * 0.015,
-        driftPhase: Math.random() * Math.PI * 2,
-        fontSize: Math.floor(13 + Math.random() * 9), // 13px - 22px
-        baseOpacity: 0.08 + Math.random() * 0.28,     // Restrained, subtle opacity
-        currentOpacity: Math.random() * 0.3,
-        opacityDir: Math.random() > 0.5 ? 0.003 : -0.003,
-        colorType,
-        glowRadius: 3 + Math.random() * 6,
+        x,
+        y,
+        speed,
+        length,
+        chars,
+        fontSize,
+        charSpacing,
+        baseAlpha,
+        palette,
+        mutationTimer: 0,
+        mutationInterval: Math.floor(8 + Math.random() * 20),
       };
     };
 
@@ -73,19 +96,30 @@ export const BinaryBackground: React.FC = () => {
       width = window.innerWidth;
       height = window.innerHeight;
 
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
 
       ctx.scale(dpr, dpr);
 
-      // Low density: ~1 particle per 28,000 pixels
-      const targetCount = Math.max(25, Math.min(65, Math.floor((width * height) / 28000)));
+      // Adaptive stream density:
+      // Mobile (~380px): ~10-14 streams
+      // Tablet (~768px): ~20-25 streams
+      // Desktop (~1440px+): ~32-48 streams
+      const targetColumns = Math.max(
+        10,
+        Math.min(46, Math.floor(width / (width < 640 ? 32 : 45)))
+      );
 
-      particles.length = 0;
-      for (let i = 0; i < targetCount; i++) {
-        particles.push(initParticle());
+      streams.length = 0;
+      const colWidth = width / targetColumns;
+
+      for (let i = 0; i < targetColumns; i++) {
+        const colX = i * colWidth + (Math.random() - 0.5) * (colWidth * 0.5);
+        // Stagger initial Y across full canvas height for immediate ambient feel
+        const initY = Math.random() * height * 1.5 - height * 0.5;
+        streams.push(createStream(colX, initY));
       }
     };
 
@@ -95,69 +129,86 @@ export const BinaryBackground: React.FC = () => {
     let lastTime = performance.now();
 
     const render = (now: number) => {
-      const dt = Math.min((now - lastTime) / 16.67, 2);
+      const dt = Math.min((now - lastTime) / 16.67, 2.5); // Normalized to ~60fps
       lastTime = now;
 
-      // Clear with transparent layer
+      // Clear full canvas with transparency
       ctx.clearRect(0, 0, width, height);
 
-      // Render & update particles
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      ctx.font = '500 13px "JetBrains Mono", monospace';
+      ctx.textBaseline = 'top';
+
+      for (let sIdx = 0; sIdx < streams.length; sIdx++) {
+        const stream = streams[sIdx];
+        const streamTotalHeight = stream.length * stream.charSpacing;
 
         if (!reducedMotion) {
-          // Floating motion
-          p.y += p.speedY * dt;
-          p.driftPhase += p.driftFreq * dt;
-          p.x += (p.driftX + Math.sin(p.driftPhase) * 0.3) * dt;
+          // Flow downwards smoothly
+          stream.y += stream.speed * dt;
 
-          // Opacity pulsing
-          p.currentOpacity += p.opacityDir * dt;
-          if (p.currentOpacity > p.baseOpacity) {
-            p.opacityDir = -Math.abs(p.opacityDir);
-          } else if (p.currentOpacity < 0.04) {
-            p.opacityDir = Math.abs(p.opacityDir);
-            // Randomly switch digit on low opacity
-            if (Math.random() > 0.6) {
-              p.char = p.char === '1' ? '0' : '1';
+          // Mutate random character periodically for organic code flicker
+          stream.mutationTimer += dt;
+          if (stream.mutationTimer >= stream.mutationInterval) {
+            stream.mutationTimer = 0;
+            const mutIdx = Math.floor(Math.random() * stream.length);
+            stream.chars[mutIdx] = getRandomChar();
+          }
+
+          // Reset when stream fully leaves bottom of viewport
+          if (stream.y - streamTotalHeight > height + 40) {
+            stream.y = -streamTotalHeight - Math.random() * 80;
+            stream.speed = 0.45 + Math.random() * 1.1;
+            stream.baseAlpha = 0.08 + Math.random() * 0.16;
+            // Shift palette on recycle
+            const r = Math.random();
+            stream.palette = r < 0.42 ? 'purple' : r < 0.78 ? 'blue' : r < 0.9 ? 'cyan' : 'matrixAccent';
+          }
+        }
+
+        // Render each character in the stream from head to tail
+        for (let cIdx = 0; cIdx < stream.length; cIdx++) {
+          const charY = stream.y - cIdx * stream.charSpacing;
+
+          // Skip rendering if off screen
+          if (charY < -30 || charY > height + 20) continue;
+
+          // Trailing fade curve: leading head is brightest, trailing tail dissolves into darkness
+          const trailFactor = Math.pow(1 - cIdx / stream.length, 1.35);
+          const isLeadingHead = cIdx === 0;
+
+          let charAlpha: number;
+          let fillStyle: string;
+
+          if (isLeadingHead) {
+            // Luminous head character with soft glow
+            charAlpha = Math.min(0.48, stream.baseAlpha * 2.4);
+            if (stream.palette === 'matrixAccent') {
+              fillStyle = `rgba(110, 231, 183, ${charAlpha})`; // Mint green accent tip
+            } else if (stream.palette === 'cyan') {
+              fillStyle = `rgba(147, 230, 253, ${charAlpha})`; // Cyan
+            } else if (stream.palette === 'purple') {
+              fillStyle = `rgba(233, 213, 255, ${charAlpha})`; // Luminous lavender/white
+            } else {
+              fillStyle = `rgba(191, 219, 254, ${charAlpha})`; // Luminous ice-blue
+            }
+          } else {
+            // Trailing body
+            charAlpha = Math.max(0.02, stream.baseAlpha * trailFactor);
+            if (stream.palette === 'purple') {
+              fillStyle = `rgba(166, 107, 255, ${charAlpha})`;
+            } else if (stream.palette === 'blue') {
+              fillStyle = `rgba(52, 125, 255, ${charAlpha})`;
+            } else if (stream.palette === 'cyan') {
+              fillStyle = `rgba(56, 189, 248, ${charAlpha})`;
+            } else {
+              // Delicate matrix green fading to deep teal
+              fillStyle = `rgba(52, 211, 153, ${charAlpha * 0.85})`;
             }
           }
 
-          // Screen wrap
-          if (p.y < -30) {
-            p.y = height + 20;
-            p.x = Math.random() * width;
-          } else if (p.y > height + 30) {
-            p.y = -20;
-            p.x = Math.random() * width;
-          }
-          if (p.x < -30) p.x = width + 20;
-          if (p.x > width + 30) p.x = -20;
+          ctx.fillStyle = fillStyle;
+          ctx.fillText(stream.chars[cIdx], stream.x, charY);
         }
-
-        // Color selection
-        let fill = '';
-        let glow = '';
-        const alpha = Math.max(0.04, Math.min(0.4, p.currentOpacity));
-
-        if (p.colorType === 'purple') {
-          fill = `rgba(166, 107, 255, ${alpha})`;
-          glow = `rgba(166, 107, 255, ${alpha * 0.7})`;
-        } else if (p.colorType === 'blue') {
-          fill = `rgba(52, 125, 255, ${alpha})`;
-          glow = `rgba(52, 125, 255, ${alpha * 0.7})`;
-        } else {
-          fill = `rgba(195, 170, 255, ${alpha})`;
-          glow = `rgba(100, 160, 255, ${alpha * 0.7})`;
-        }
-
-        ctx.save();
-        ctx.font = `500 ${p.fontSize}px 'JetBrains Mono', monospace`;
-        ctx.fillStyle = fill;
-        ctx.shadowColor = glow;
-        ctx.shadowBlur = p.glowRadius;
-        ctx.fillText(p.char, p.x, p.y);
-        ctx.restore();
       }
 
       animationFrameId = requestAnimationFrame(render);
@@ -165,30 +216,18 @@ export const BinaryBackground: React.FC = () => {
 
     animationFrameId = requestAnimationFrame(render);
 
-    // Pause animation when tab is inactive to save battery/GPU
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        cancelAnimationFrame(animationFrameId);
-      } else {
-        lastTime = performance.now();
-        animationFrameId = requestAnimationFrame(render);
-      }
-    };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
       mediaQuery.removeEventListener('change', handleMotionChange);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-0 opacity-80"
     />
   );
 };

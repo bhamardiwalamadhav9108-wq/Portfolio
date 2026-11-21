@@ -74,9 +74,9 @@ export const VentureLab: React.FC = () => {
             <FlaskConical className="w-3.5 h-3.5" />
             <span>// VENTURE LABORATORY</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#F5F2FF] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F2FF]">
             Venture Lab &amp;{' '}
-            <span className="italic font-serif text-[#A66BFF]">Incubation Sandbox</span>
+            <span className="italic font-serif font-normal text-[#A66BFF]">Incubation Sandbox</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#B8B8C8] max-w-2xl">
             Where early-stage business hypotheses, AI experiments, and sustainable product models are systematically prototyped and validated.

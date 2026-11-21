@@ -1,10 +1,36 @@
-export interface ProjectCaseStudy {
-  challenge: string;
-  solution: string;
-  businessImpact: string;
-  sustainabilityAspect: string;
-  techStack: string[];
-  keyHighlights: string[];
+export type ProjectCategory =
+  | 'Business & Ventures'
+  | 'AI & Automation'
+  | 'Software & Open Source'
+  | 'Sustainable Innovation'
+  | 'Research & Experimentation';
+
+export type ProjectDevelopmentStatus =
+  | 'Live'
+  | 'Active Prototype'
+  | 'In Development'
+  | 'Research & Concept'
+  | 'Archived / Reference';
+
+export interface ProjectGitHub {
+  repoName: string;
+  url: string;
+  hasReadme?: boolean;
+  branch?: string;
+}
+
+export interface ProjectLiveDeployment {
+  provider: 'Netlify' | 'Vercel' | 'Custom' | 'Production';
+  url: string;
+  isVerified: boolean;
+}
+
+export interface ProjectCaseStudySection {
+  challenge?: string;
+  solution?: string;
+  businessImpact?: string;
+  sustainabilityAspect?: string;
+  keyHighlights?: string[];
 }
 
 export interface Project {
@@ -12,15 +38,19 @@ export interface Project {
   name: string;
   tagline: string;
   description: string;
-  category: 'Business & Ventures' | 'AI & Automation' | 'Sustainable Products' | 'Software & Open Source' | 'Research & Experimentation';
+  category: ProjectCategory;
+  status: ProjectDevelopmentStatus;
   image: string;
   accentColor: string;
   isFeatured: boolean;
   featuredOrder?: number;
   tags: string[];
-  destinationUrl?: string;
-  destinationLabel: string;
-  caseStudy: ProjectCaseStudy;
+  technologies: string[];
+  github?: ProjectGitHub;
+  liveDeployment?: ProjectLiveDeployment;
+  documentationUrl?: string;
+  caseStudy?: ProjectCaseStudySection;
+  isVisible: boolean;
 }
 
 export const projectsData: Project[] = [
@@ -28,8 +58,9 @@ export const projectsData: Project[] = [
     id: 'knotique',
     name: 'KNOTIQUE',
     tagline: 'Artisanal Luxury & Responsible Commerce',
-    description: 'A handcrafted product venture exploring creative entrepreneurship, customization, and sustainable product opportunities.',
-    category: 'Sustainable Products',
+    description: 'A handcrafted product venture exploring creative entrepreneurship, bespoke customization, and sustainable on-demand commerce.',
+    category: 'Sustainable Innovation',
+    status: 'Active Prototype',
     image: '/images/projects/wildflower-bouquet.svg',
     accentColor: '#A66BFF',
     isFeatured: true,
@@ -38,31 +69,30 @@ export const projectsData: Project[] = [
       'Product Development',
       'Handcrafted Products',
       'Brand Building',
-      'E-commerce',
-      'Creative Entrepreneurship',
+      'E-commerce Architecture',
       'Responsible Products'
     ],
-    destinationUrl: 'https://github.com/madhavbhamardiwala',
-    destinationLabel: 'Explore Brand & Commerce Prototype',
+    technologies: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Stripe Integration'],
     caseStudy: {
-      challenge: 'Scaling an authentic artisanal micro-brand while maintaining heirloom production quality, personalized custom orders, and transparent supply ethics.',
-      solution: 'Developed a digital-first direct-to-consumer architecture combining customized product cataloging, localized maker fulfillment workflows, and an elegant editorial visual identity.',
+      challenge: 'Scaling an artisanal brand while preserving authentic bespoke craftsmanship, personalized order commissions, and transparent ethical sourcing.',
+      solution: 'Architected a digital direct-to-consumer platform that unites custom catalogue curation, localized artisan fulfillment pipelines, and an editorial visual identity.',
       businessImpact: 'Validated bespoke pricing models and customer demand across bridal collections, botanical bouquets, and bespoke gifting niches.',
-      sustainabilityAspect: 'Emphasizes long-lasting heirloom keepsakes over disposable fast-craft items, zero-inventory made-to-order production cycles, and mindful material sourcing.',
-      techStack: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Stripe Integration'],
+      sustainabilityAspect: 'Emphasizes heirloom keepsakes over disposable items, zero-inventory made-to-order production cycles, and mindful material sourcing.',
       keyHighlights: [
-        'Curated catalogue featuring bridal botanicals & custom heirloom pieces',
-        'Direct custom inquiry pipeline streamlining artisan-to-client commission briefs',
+        'Curated catalogue featuring botanical florals and custom heirloom pieces',
+        'Direct custom commission pipeline connecting clients with maker briefs',
         'Zero-waste operational philosophy driven by on-demand production batches'
       ]
-    }
+    },
+    isVisible: true
   },
   {
     id: 'swaflibs',
     name: 'SWAFLIBS',
     tagline: 'Dynamic Character & Procedural Web Engine',
-    description: 'An open-source technology initiative exploring dynamic web animation and interactive character systems.',
+    description: 'An open-source technology initiative exploring dynamic web animation, trigonometric kinematics, and interactive character systems.',
     category: 'Software & Open Source',
+    status: 'Active Prototype',
     image: '/images/projects/swaf-character.svg',
     accentColor: '#347DFF',
     isFeatured: true,
@@ -71,30 +101,30 @@ export const projectsData: Project[] = [
       'Open-source Development',
       'Creative Technology',
       'Software Architecture',
-      'AI-Assisted Development',
-      'Interactive Digital Experiences'
+      'Interactive Canvas',
+      'Lightweight Systems'
     ],
-    destinationUrl: 'https://github.com/madhavbhamardiwala',
-    destinationLabel: 'View GitHub Repository & Demos',
+    technologies: ['TypeScript', 'HTML5 Canvas 2D', 'Kinematic Math', 'WebGL / Shaders', 'Vite'],
     caseStudy: {
-      challenge: 'Traditional web animation systems are either CPU-heavy video assets or rigid sprite sheets that cannot react dynamically to real-time user intent and cursor vectors.',
-      solution: 'Built a lightweight 2D procedural rendering library utilizing trigonometric kinematics, canvas acceleration, and AI-assisted generative character state models.',
-      businessImpact: 'Empowers web builders and creators to integrate lightweight, high-emotion interactive brand mascots with sub-millisecond frame times.',
-      sustainabilityAspect: 'Drastically reduces bandwidth consumption by replacing heavy pre-rendered video assets with mathematical vector code (<35KB total bundle).',
-      techStack: ['TypeScript', 'HTML5 Canvas', 'Kinematic Math', 'WebGL / Shader GLSL', 'Vite'],
+      challenge: 'Traditional web animations rely either on heavy video media or rigid sprite sheets that cannot react dynamically to real-time cursor vectors.',
+      solution: 'Engineered a lightweight procedural animation engine utilizing trigonometric kinematics, canvas acceleration, and generative character states.',
+      businessImpact: 'Empowers web builders to deploy expressive interactive mascots with sub-millisecond frame times and minimal bandwidth consumption.',
+      sustainabilityAspect: 'Replaces multi-megabyte video assets with mathematical vector code (<35KB bundle), significantly reducing data transfer and carbon footprint.',
       keyHighlights: [
-        'Procedural character kinematics that follow viewport focal points',
-        'Extremely lightweight footprint requiring zero bulky GIF/video media',
-        'Developer-first API with zero external runtime dependencies'
+        'Procedural character kinematics that dynamically track viewport focal points',
+        'Extremely lightweight footprint requiring zero video or heavy raster assets',
+        'Modular developer API with zero third-party runtime dependencies'
       ]
-    }
+    },
+    isVisible: true
   },
   {
     id: 'space-health',
     name: 'SPACE & HEALTH (VITALIS)',
     tagline: 'Biometric Telemetry & Interplanetary Wellness',
-    description: 'Exploring technology-driven health monitoring and human wellness systems for space environments.',
+    description: 'Exploring technology-driven physiological monitoring, sensory micro-variations, and human resilience architectures for space exploration.',
     category: 'Research & Experimentation',
+    status: 'Research & Concept',
     image: '/images/projects/vitalis-health-monitor.png',
     accentColor: '#00F0FF',
     isFeatured: true,
@@ -102,62 +132,62 @@ export const projectsData: Project[] = [
     tags: [
       'Space Health',
       'Health Monitoring',
-      'Human-Centered Technology',
-      'Research & Experimentation',
-      'Interplanetary Survival Concepts'
+      'Human-Centered Systems',
+      'Extreme Environments',
+      'Biometric Telemetry'
     ],
-    destinationUrl: 'https://github.com/madhavbhamardiwala',
-    destinationLabel: 'Inspect Telemetry Architecture',
+    technologies: ['React', 'SVG Data Visualization', 'Physiological Anomaly Models', 'Tailwind CSS'],
     caseStudy: {
       challenge: 'Long-duration microgravity expeditions induce circadian disruption, cardiovascular remodeling, and cognitive fatigue requiring real-time autonomous non-invasive monitoring.',
-      solution: 'Conceived VITALIS — an intelligent biometric telemetry dashboard interface that tracks physiological vitals, sensory micro-variations, and predictive fatigue anomalies.',
+      solution: 'Conceived VITALIS — an intelligent biometric telemetry interface synthesizing physiological vitals, sensory micro-variations, and predictive fatigue anomalies.',
       businessImpact: 'Translates extreme-environment space medical telemetry research into dual-use civilian applications for remote healthcare and high-stress operational monitoring.',
-      sustainabilityAspect: 'Promotes preventative human durability and resilient closed-loop life support architectures.',
-      techStack: ['React', 'SVG Data Visualization', 'Physiological Anomaly Models', 'Tailwind CSS'],
+      sustainabilityAspect: 'Promotes preventative human durability, minimal mass payloads, and resilient closed-loop life support architectures.',
       keyHighlights: [
         'Astronaut telemetry interface synthesizing cardiac, oxygenation, and cognitive metrics',
-        'Dual-use commercialization roadmap bridging aerospace research to tele-health',
+        'Dual-use commercialization roadmap bridging aerospace research to remote healthcare',
         'Predictive stress heuristics designed for delayed communications regimes'
       ]
-    }
+    },
+    isVisible: true
   },
   {
     id: 'ai-market-intelligence',
     name: 'VENTURE AGENT MATRIX',
     tagline: 'Autonomous Market Opportunity Discovery',
-    description: 'An AI-driven autonomous agent framework designed to crawl emerging industry verticals, evaluate unit economics, and synthesize competitive gaps.',
+    description: 'An AI-driven autonomous agent framework designed to crawl emerging industry verticals, evaluate unit economics, and synthesize competitive vulnerabilities.',
     category: 'AI & Automation',
+    status: 'In Development',
     image: '/images/projects/market-agent.svg',
     accentColor: '#A66BFF',
     isFeatured: false,
     tags: [
       'AI Automation',
-      'Intelligent Agents',
-      'Market Research',
+      'Autonomous Agents',
+      'Market Intelligence',
       'Opportunity Scouting',
       'LLM Orchestration'
     ],
-    destinationUrl: 'https://github.com/madhavbhamardiwala',
-    destinationLabel: 'Review Agent Architecture',
+    technologies: ['Python', 'FastAPI', 'LangChain', 'Vector Embeddings', 'React'],
     caseStudy: {
       challenge: 'Early-stage founders spend hundreds of manual hours scraping niche forums and market reports to evaluate market size and competitor fragility.',
       solution: 'Engineered a multi-agent orchestration pipeline using autonomous web agents that synthesize unstructured customer complaints into quantified venture opportunity scores.',
       businessImpact: 'Reduces initial market validation lead-time from weeks to under 48 hours for new business hypotheses.',
       sustainabilityAspect: 'Prevents wasteful capital deployment by mathematically validating sustainable product-market fit before physical resources are consumed.',
-      techStack: ['Python', 'LangChain', 'OpenAI API', 'Vector DB', 'FastAPI'],
       keyHighlights: [
         'Multi-agent role specialization (Critic, Financial Analyst, Field Researcher)',
         'Automated TAM/SAM estimation and competitive vulnerability index',
         'Direct export to structured venture hypothesis memos'
       ]
-    }
+    },
+    isVisible: true
   },
   {
     id: 'circular-unit-economics',
     name: 'CIRCULAR COMMERCE MODEL',
     tagline: 'Sustainable Unit Economics Framework',
-    description: 'A quantitative modeling toolkit that aligns environmental impact metrics directly with financial gross margins for digital consumer brands.',
+    description: 'A quantitative modeling toolkit that aligns environmental lifecycle metrics directly with financial gross margins for digital consumer brands.',
     category: 'Business & Ventures',
+    status: 'Research & Concept',
     image: '/images/projects/circular-model.svg',
     accentColor: '#10B981',
     isFeatured: false,
@@ -168,20 +198,19 @@ export const projectsData: Project[] = [
       'Lifecycle Analysis',
       'Venture Strategy'
     ],
-    destinationUrl: 'https://github.com/madhavbhamardiwala',
-    destinationLabel: 'Access Model Blueprint',
+    technologies: ['TypeScript', 'Financial Modeling Algorithms', 'Data Visualization', 'Tailwind'],
     caseStudy: {
       challenge: 'Businesses frequently treat sustainability as an added cost center rather than an inherent driver of customer retention and operational margin.',
       solution: 'Designed a dynamic financial modeling tool integrating closed-loop return loops, packaging lifecycle optimizations, and customer lifetime value (LTV) multipliers.',
       businessImpact: 'Demonstrated up to 24% uplift in customer repurchase rates when brands implement transparent circular trade-in mechanisms.',
       sustainabilityAspect: 'Directly couples carbon reduction and material reuse with bottom-line enterprise valuation.',
-      techStack: ['TypeScript', 'Financial Modeling Algorithms', 'Data Visualization', 'Tailwind'],
       keyHighlights: [
         'Dynamic unit economics simulator accounting for return logistics',
         'Predictive LTV models factoring in sustainable customer affinity',
         'Open downloadable model guidelines for emerging founders'
       ]
-    }
+    },
+    isVisible: true
   },
   {
     id: 'bio-inspired-workflows',
@@ -189,6 +218,7 @@ export const projectsData: Project[] = [
     tagline: 'Nature-Inspired Systems Engineering',
     description: 'Explorations in applying biological morphogenesis, mycelial routing, and swarm algorithms to optimize business logistics and digital networks.',
     category: 'Research & Experimentation',
+    status: 'Research & Concept',
     image: '/images/projects/bio-algo.svg',
     accentColor: '#347DFF',
     isFeatured: false,
@@ -199,19 +229,18 @@ export const projectsData: Project[] = [
       'Algorithmic Research',
       'Systems Thinking'
     ],
-    destinationUrl: 'https://github.com/madhavbhamardiwala',
-    destinationLabel: 'View Research Notebook',
+    technologies: ['Python', 'NumPy', 'Simulation Math', 'Interactive 2D Canvas'],
     caseStudy: {
       challenge: 'Centralized decision networks in multi-location inventory chains are prone to single-point bottlenecks and excessive energy overhead.',
       solution: 'Simulated decentralized agent negotiation models inspired by slime mold (Physarum polycephalum) nutrient pathways to dynamically route resources.',
       businessImpact: 'Proved resilience under sudden supply shocks with up to 18% reduction in route latency.',
       sustainabilityAspect: 'Minimizes transit miles and idle computational cycles by mirroring organic energy-minimizing adaptations.',
-      techStack: ['Python', 'NumPy', 'Simulation Math', 'Interactive 2D Canvas'],
       keyHighlights: [
         'Biological algorithm applied to decentralized routing matrices',
         'Tested against stochastic perturbation and delivery node drops',
         'Interdisciplinary synthesis bridging biology with computational operations'
       ]
-    }
+    },
+    isVisible: true
   }
 ];
