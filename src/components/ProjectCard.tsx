@@ -7,14 +7,62 @@ import { ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react';
 interface ProjectCardProps {
   project: Project;
   onSelect: (project: Project) => void;
+  variant?: 'featured' | 'full';
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, variant = 'full' }) => {
   const handleClick = () => {
     sounds.playButtonClick();
     onSelect(project);
   };
 
+  // Compact Featured Homepage Variant (matching Image 1)
+  if (variant === 'featured') {
+    return (
+      <article
+        onClick={handleClick}
+        onMouseEnter={() => sounds.playCardHover()}
+        tabIndex={0}
+        role="button"
+        aria-label={`View details for ${project.name}`}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleClick();
+          }
+        }}
+        className="group relative flex flex-col rounded-xl bg-[#080D1B] border border-[#A66BFF]/20 hover:border-[#A66BFF]/50 transition-all duration-300 overflow-hidden cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_25px_rgba(166,107,255,0.18)] focus:outline-none focus:ring-2 focus:ring-[#A66BFF] text-left"
+      >
+        {/* Landscape Image (~16:9, occupying ~55-60% of card) */}
+        <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0a1024]">
+          <img
+            src={project.image}
+            alt={project.name}
+            loading="lazy"
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03] group-hover:brightness-105"
+          />
+          {/* Subtle Bottom Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080D1B] via-transparent to-transparent opacity-80" />
+        </div>
+
+        {/* Compact Content Area */}
+        <div className="p-4 sm:p-4.5 flex flex-col flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#F5F2FF] group-hover:text-white transition-colors">
+              {project.name}
+            </h3>
+            <ArrowUpRight className="w-4 h-4 text-[#8E92A8] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+          </div>
+
+          <p className="text-xs text-[#8E92A8] leading-relaxed mt-1 line-clamp-2">
+            {project.shortDescription || project.description}
+          </p>
+        </div>
+      </article>
+    );
+  }
+
+  // Full Directory Variant (used in Work section with all tags, status badges, & actions)
   const getStatusBadge = (status: ProjectDevelopmentStatus) => {
     switch (status) {
       case 'Live':

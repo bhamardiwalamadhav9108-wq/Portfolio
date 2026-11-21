@@ -38,6 +38,7 @@ export interface Project {
   name: string;
   tagline: string;
   description: string;
+  shortDescription?: string;
   category: ProjectCategory;
   status: ProjectDevelopmentStatus;
   image: string;
@@ -56,9 +57,10 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     id: 'knotique',
-    name: 'KNOTIQUE',
+    name: 'Knotique',
     tagline: 'Artisanal Luxury & Responsible Commerce',
     description: 'A handcrafted product venture exploring creative entrepreneurship, bespoke customization, and sustainable on-demand commerce.',
+    shortDescription: 'A handcrafted crochet brand from Surat to global markets.',
     category: 'Sustainable Innovation',
     status: 'Active Prototype',
     image: '/images/projects/wildflower-bouquet.svg',
@@ -88,9 +90,10 @@ export const projectsData: Project[] = [
   },
   {
     id: 'swaflibs',
-    name: 'SWAFLIBS',
+    name: 'SWAFlibs',
     tagline: 'Dynamic Character & Procedural Web Engine',
     description: 'An open-source technology initiative exploring dynamic web animation, trigonometric kinematics, and interactive character systems.',
+    shortDescription: 'A web animation framework for dynamic characters.',
     category: 'Software & Open Source',
     status: 'Active Prototype',
     image: '/images/projects/swaf-character.svg',
@@ -120,12 +123,13 @@ export const projectsData: Project[] = [
   },
   {
     id: 'space-health',
-    name: 'SPACE & HEALTH (VITALIS)',
+    name: 'Space & Health',
     tagline: 'Biometric Telemetry & Interplanetary Wellness',
     description: 'Exploring technology-driven physiological monitoring, sensory micro-variations, and human resilience architectures for space exploration.',
+    shortDescription: 'Concepts for astronaut wellness and interplanetary survival.',
     category: 'Research & Experimentation',
     status: 'Research & Concept',
-    image: '/images/projects/vitalis-health-monitor.png',
+    image: '/images/projects/vitalis-workstation.png',
     accentColor: '#00F0FF',
     isFeatured: true,
     featuredOrder: 3,

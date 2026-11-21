@@ -51,7 +51,7 @@ export const BinaryBackground: React.FC = () => {
         chars.push(getRandomChar());
       }
 
-      const fontSize = Math.floor(12 + Math.random() * 4); // 12px - 15px
+      const fontSize = Math.floor(14 + Math.random() * 4.5); // 14px - 18px (~10% larger for improved presence)
       const charSpacing = fontSize * 1.35;
       const speed = 0.45 + Math.random() * 1.1; // Gentle, atmospheric flow
 
@@ -134,13 +134,12 @@ export const BinaryBackground: React.FC = () => {
 
       // Clear full canvas with transparency
       ctx.clearRect(0, 0, width, height);
-
-      ctx.font = '500 13px "JetBrains Mono", monospace';
       ctx.textBaseline = 'top';
 
       for (let sIdx = 0; sIdx < streams.length; sIdx++) {
         const stream = streams[sIdx];
         const streamTotalHeight = stream.length * stream.charSpacing;
+        ctx.font = `500 ${stream.fontSize}px "JetBrains Mono", monospace`;
 
         if (!reducedMotion) {
           // Flow downwards smoothly

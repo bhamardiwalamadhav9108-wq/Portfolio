@@ -24,38 +24,36 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
   };
 
   return (
-    <section className="relative py-20 lg:py-28 overflow-hidden z-10">
+    <section className="relative pt-8 pb-10 sm:pt-10 sm:pb-14 overflow-hidden z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16 text-left">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
-              <span>// FEATURED WORK</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F2FF]">
-              Selected Ventures &amp;{' '}
-              <span className="italic font-serif font-normal text-[#A66BFF]">Creations</span>
-            </h2>
+        {/* Section Header (Inspired by Image 1: Minimalist bar with horizontal glow line & View All) */}
+        <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8 text-left">
+          <div className="flex items-center gap-3 sm:gap-4 flex-1">
+            <span className="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F5F2FF] font-semibold whitespace-nowrap">
+              FEATURED PROJECTS
+            </span>
+            <div className="h-[1px] flex-1 max-w-xs sm:max-w-md bg-gradient-to-r from-[#A66BFF]/60 via-[#347DFF]/40 to-transparent" />
           </div>
 
           <a
             href="#work"
             onClick={handleExploreAll}
             onMouseEnter={() => sounds.playNavHover()}
-            className="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-[#B8B8C8] hover:text-[#A66BFF] transition-colors"
+            className="group inline-flex items-center gap-1.5 text-xs font-mono text-[#8E92A8] hover:text-[#A66BFF] transition-colors shrink-0"
           >
-            <span>View Full Portfolio Gallery</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>View All</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
 
-        {/* 3 Featured Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* 3 Featured Project Cards in One Row on Desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {featuredProjects.map((project: Project) => (
             <ProjectCard
               key={project.id}
               project={project}
+              variant="featured"
               onSelect={onSelectProject}
             />
           ))}

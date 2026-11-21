@@ -5,34 +5,39 @@ import { sounds } from '../utils/soundEffects';
 
 export const ImpactStats: React.FC = () => {
   return (
-    <section className="relative py-12 border-y border-white/[0.06] bg-[#080D1B]/40 backdrop-blur-sm z-10">
+    <section className="relative py-4 sm:py-5 border-y border-white/[0.08] bg-[#080D1B]/60 backdrop-blur-md z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {impactStatsData.map((stat: ImpactStat) => (
-            <div
-              key={stat.label}
-              onMouseEnter={() => sounds.playNavHover()}
-              className="relative p-5 rounded-xl bg-white/[0.015] border border-white/[0.04] hover:border-[#A66BFF]/30 transition-all duration-300 group text-left"
-            >
-              {/* Subtle accent corner line */}
-              <div className="absolute top-0 left-0 w-8 h-[2px] bg-gradient-to-r from-[#A66BFF] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F2FF] group-hover:text-white transition-colors">
-                  {stat.value}
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A66BFF] opacity-50 group-hover:opacity-100 group-hover:shadow-[0_0_8px_#A66BFF] transition-all" />
-              </div>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-0">
+          
+          {/* Section Eyebrow Label */}
+          <div className="flex items-center justify-center md:justify-start gap-2 pr-0 md:pr-8 pb-3 md:pb-0 border-b md:border-b-0 md:border-r border-white/[0.08] shrink-0 text-center md:text-left">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A66BFF] animate-pulse hidden md:block" />
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#8E92A8] font-medium leading-tight">
+              IMPACT<span className="md:hidden"> </span><br className="hidden md:block" />AT A GLANCE
+            </span>
+          </div>
 
-              <h3 className="mt-2 text-sm sm:text-base font-semibold text-[#F5F2FF]">
-                {stat.label}
-              </h3>
-              
-              <p className="mt-0.5 text-xs font-mono text-[#8E92A8]">
-                {stat.sublabel}
-              </p>
-            </div>
-          ))}
+          {/* Horizontal Statistics Row */}
+          <div className="grid grid-cols-2 md:flex md:flex-1 md:items-center md:justify-around gap-4 md:gap-0 md:divide-x divide-white/[0.08]">
+            {impactStatsData.map((stat: ImpactStat) => (
+              <div
+                key={stat.label}
+                onMouseEnter={() => sounds.playNavHover()}
+                className="px-3 sm:px-6 py-1 text-center md:text-left group cursor-default transition-transform hover:-translate-y-0.5 duration-200"
+              >
+                <div className="flex items-baseline justify-center md:justify-start gap-1.5">
+                  <span className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F2FF] group-hover:text-white transition-colors">
+                    {stat.value}
+                  </span>
+                  <span className="w-1 h-1 rounded-full bg-[#A66BFF] opacity-60 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <p className="text-[11px] sm:text-xs font-mono text-[#8E92A8] mt-0.5 whitespace-nowrap">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
         </div>
       </div>
     </section>
