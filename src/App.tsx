@@ -13,10 +13,23 @@ import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import type { Project } from './data/projects';
+import { sounds } from './utils/soundEffects';
 
 export function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    const handleMouseMove = () => {
+      sounds.playMouseMove();
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
 
   // IntersectionObserver to dynamically detect current viewing section for Navbar highlight
   useEffect(() => {
