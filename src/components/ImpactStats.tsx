@@ -8,7 +8,7 @@ export const ImpactStats: React.FC = () => {
     <section className="relative py-4 sm:py-5 border-y border-white/[0.08] bg-[#080D1B]/60 backdrop-blur-md z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-0">
-          
+
           {/* Section Eyebrow Label */}
           <div className="flex items-center justify-center md:justify-start gap-2 pr-0 md:pr-8 pb-3 md:pb-0 border-b md:border-b-0 md:border-r border-white/[0.08] shrink-0 text-center md:text-left">
             <span className="w-1.5 h-1.5 rounded-full bg-[#A66BFF] animate-pulse hidden md:block" />

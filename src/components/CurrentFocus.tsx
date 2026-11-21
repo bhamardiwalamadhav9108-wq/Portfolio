@@ -40,7 +40,7 @@ export const CurrentFocus: React.FC = () => {
   return (
     <section className="relative py-8 sm:py-10 bg-[#080D1B]/40 border-y border-white/[0.08] backdrop-blur-sm z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header with Horizontal Luminous Accent Line (matching Image 1) */}
         <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8 text-left">
           <div className="flex items-center gap-2 text-[#A66BFF]">
@@ -60,9 +60,8 @@ export const CurrentFocus: React.FC = () => {
               <div
                 key={area.title}
                 onMouseEnter={() => sounds.playNavHover()}
-                className={`flex items-center gap-3.5 text-left group transition-transform hover:-translate-y-0.5 duration-200 ${
-                  index > 0 ? 'lg:pl-6' : ''
-                }`}
+                className={`flex items-center gap-3.5 text-left group transition-transform hover:-translate-y-0.5 duration-200 ${index > 0 ? 'lg:pl-6' : ''
+                  }`}
               >
                 {/* Sleek Icon Box */}
                 <div className="w-10 h-10 rounded-xl bg-[#050810] border border-white/10 flex items-center justify-center text-[#A66BFF] shrink-0 group-hover:border-[#A66BFF]/60 group-hover:shadow-[0_0_12px_rgba(166,107,255,0.25)] transition-all">

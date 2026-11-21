@@ -17,10 +17,10 @@ export const Hero: React.FC = () => {
     <section id="home" className="relative pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
+
           {/* Left Column: Brand Message & Core CTA */}
           <div className="lg:col-span-7 flex flex-col items-start text-left z-10">
-            
+
             {/* Section Eyebrow Label */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 mb-4 shadow-[0_0_15px_rgba(166,107,255,0.1)]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#347DFF] animate-pulse" />

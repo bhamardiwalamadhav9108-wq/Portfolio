@@ -92,7 +92,7 @@ export const Research: React.FC = () => {
   return (
     <section id="research" className="relative py-24 lg:py-32 bg-[#080D1B]/40 border-t border-white/[0.06] overflow-hidden z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 text-left">
           <div>
@@ -120,11 +120,10 @@ export const Research: React.FC = () => {
                     setActiveFilter(stage);
                   }}
                   onMouseEnter={() => sounds.playNavHover()}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#A66BFF]/20 text-white border border-[#A66BFF] shadow-[0_0_15px_rgba(166,107,255,0.25)]'
-                      : 'bg-[#050810] text-[#8E92A8] hover:text-[#F5F2FF] border border-white/10'
-                  }`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all duration-200 cursor-pointer ${isActive
+                    ? 'bg-[#A66BFF]/20 text-white border border-[#A66BFF] shadow-[0_0_15px_rgba(166,107,255,0.25)]'
+                    : 'bg-[#050810] text-[#8E92A8] hover:text-[#F5F2FF] border border-white/10'
+                    }`}
                 >
                   {stage}
                 </button>
@@ -147,13 +146,12 @@ export const Research: React.FC = () => {
                 {/* Stage Badge & Timeline */}
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono ${
-                      isCompleted
-                        ? 'bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/30'
-                        : isActive
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono ${isCompleted
+                      ? 'bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/30'
+                      : isActive
                         ? 'bg-[#A66BFF]/15 text-[#A66BFF] border border-[#A66BFF]/30'
                         : 'bg-[#347DFF]/15 text-[#38bdf8] border border-[#347DFF]/30'
-                    }`}
+                      }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-current" />
                     {item.stage}

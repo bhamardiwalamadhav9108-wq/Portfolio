@@ -27,10 +27,10 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative pt-16 pb-12 border-t border-white/[0.08] bg-[#050810] text-[#B8B8C8] z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Top Footer Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/[0.06] text-left">
-          
+
           {/* Brand Info */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
@@ -77,7 +77,7 @@ export const Footer: React.FC = () => {
             <h4 className="font-mono text-xs uppercase tracking-widest text-[#F5F2FF]">
               CONNECT
             </h4>
-            
+
             <div className="flex items-center gap-2">
               {navigationData.socials.map((social) => (
                 <a

@@ -33,7 +33,7 @@ export const About: React.FC = () => {
   return (
     <section id="about" className="relative py-24 lg:py-32 overflow-hidden z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Eyebrow & Title */}
         <div className="text-left mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
@@ -47,7 +47,7 @@ export const About: React.FC = () => {
 
         {/* 2-Column Grid: Narrative and Core Thesis */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start text-left">
-          
+
           {/* Narrative Column */}
           <div className="lg:col-span-7 space-y-6">
             <p className="text-base sm:text-lg text-[#F5F2FF] leading-relaxed font-normal">

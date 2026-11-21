@@ -45,11 +45,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#050810]/90 backdrop-blur-xl border-b border-[#A66BFF]/20 py-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]'
-          : 'bg-[#050810]/40 backdrop-blur-sm py-3.5 sm:py-4 border-b border-white/[0.04]'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+        ? 'bg-[#050810]/90 backdrop-blur-xl border-b border-[#A66BFF]/20 py-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]'
+        : 'bg-[#050810]/40 backdrop-blur-sm py-3.5 sm:py-4 border-b border-white/[0.04]'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -87,11 +86,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   onMouseEnter={() => sounds.playNavHover()}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'text-white bg-[#A66BFF]/15 border border-[#A66BFF]/40 shadow-[0_0_15px_rgba(166,107,255,0.25)]'
-                      : 'text-[#B8B8C8] hover:text-[#F5F2FF] hover:bg-white/[0.04] border border-transparent'
-                  }`}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-all duration-200 cursor-pointer ${isActive
+                    ? 'text-white bg-[#A66BFF]/15 border border-[#A66BFF]/40 shadow-[0_0_15px_rgba(166,107,255,0.25)]'
+                    : 'text-[#B8B8C8] hover:text-[#F5F2FF] hover:bg-white/[0.04] border border-transparent'
+                    }`}
                 >
                   {link.name}
                   {isActive && (
@@ -157,11 +155,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                      isActive
-                        ? 'text-white bg-[#A66BFF]/20 border border-[#A66BFF]/40'
-                        : 'text-[#B8B8C8] hover:text-white hover:bg-white/[0.04]'
-                    }`}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${isActive
+                      ? 'text-white bg-[#A66BFF]/20 border border-[#A66BFF]/40'
+                      : 'text-[#B8B8C8] hover:text-white hover:bg-white/[0.04]'
+                      }`}
                   >
                     {link.name}
                   </a>

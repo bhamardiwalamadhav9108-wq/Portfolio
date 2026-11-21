@@ -35,8 +35,8 @@ export const MissionTimeline: React.FC = () => {
             {/* Glowing Node */}
             <div
               className={`absolute -left-[29px] top-1 w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${isLatest
-                  ? 'bg-[#050810] border-[#A66BFF] shadow-[0_0_10px_#A66BFF]'
-                  : 'bg-[#050810] border-[#347DFF]/70 shadow-[0_0_6px_rgba(52,125,255,0.4)]'
+                ? 'bg-[#050810] border-[#A66BFF] shadow-[0_0_10px_#A66BFF]'
+                : 'bg-[#050810] border-[#347DFF]/70 shadow-[0_0_6px_rgba(52,125,255,0.4)]'
                 } group-hover:scale-110`}
             >
               <div

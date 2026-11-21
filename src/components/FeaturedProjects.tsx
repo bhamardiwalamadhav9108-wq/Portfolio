@@ -26,7 +26,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
   return (
     <section className="relative pt-8 pb-10 sm:pt-10 sm:pb-14 overflow-hidden z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header (Inspired by Image 1: Minimalist bar with horizontal glow line & View All) */}
         <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8 text-left">
           <div className="flex items-center gap-3 sm:gap-4 flex-1">
