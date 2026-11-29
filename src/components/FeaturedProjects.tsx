@@ -24,11 +24,11 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
   };
 
   return (
-    <section className="relative pt-2 pb-6 sm:pt-3 sm:pb-8 overflow-hidden z-10">
+    <section className="relative pt-2 pb-12 sm:pt-3 sm:pb-16 overflow-hidden z-10">
       <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16 flex justify-end">
 
         {/* Asymmetric Composition: Positioned toward the right half of the page */}
-        <div className="w-full lg:w-[64%] xl:w-[62%] flex flex-col">
+        <div className="w-full lg:w-[58%] xl:w-[56%] flex flex-col">
 
           {/* Heading Row: FEATURED PROJECTS ───────────────────────────── View All ↗ */}
           <div className="flex items-center gap-3.5 mb-3 sm:mb-3.5 text-left">

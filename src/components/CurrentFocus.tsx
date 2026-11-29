@@ -33,7 +33,7 @@ const focusAreas: FocusArea[] = [
 
 export const CurrentFocus: React.FC = () => {
   return (
-    <section className="relative pt-3 pb-8 sm:pt-4 sm:pb-10 z-10">
+    <section className="relative pt-6 pb-8 sm:pt-4 sm:pb-10 z-10">
       <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
 
         {/* Horizontal Divider Above the Section with CURRENT FOCUS Heading */}
@@ -55,9 +55,8 @@ export const CurrentFocus: React.FC = () => {
               <div
                 key={area.title}
                 onMouseEnter={() => sounds.playNavHover()}
-                className={`flex items-center gap-3 text-left group transition-transform hover:-translate-y-0.5 duration-200 ${
-                  index > 0 ? 'lg:pl-6 xl:pl-8' : ''
-                }`}
+                className={`flex items-center gap-3 text-left group transition-transform hover:-translate-y-0.5 duration-200 ${index > 0 ? 'lg:pl-6 xl:pl-8' : ''
+                  }`}
               >
                 {/* Small Icon matching Image 2 */}
                 <div className="text-[#A66BFF] group-hover:text-white transition-colors shrink-0">

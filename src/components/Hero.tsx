@@ -14,20 +14,19 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section id="home" className="relative pt-20 pb-4 sm:pt-22 sm:pb-5 lg:pt-24 lg:pb-5 overflow-hidden">
+    <section id="home" className="relative pt-20 pb-4 sm:pt-22 sm:pb-5 lg:pt-24 lg:pb-5 overflow-visible">
       <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-8">
 
           {/* Left Column: Brand Message & Core CTA (Left-aligned, independent) */}
-          <div className="w-full lg:max-w-xl xl:max-w-2xl flex flex-col items-start text-left z-10 shrink-0">
-
+          <div className="w-full lg:max-w-xl xl:max-w-2xl flex flex-col items-start text-left z-10 shrink-0 lg:translate-y-8">
             {/* Section Eyebrow Label */}
             <div className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#8E92A8] mb-3 sm:mb-4">
               // PERSONAL PORTFOLIO
             </div>
 
             {/* Primary Headline with Editorial Serif Italic Purple Treatment */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[50px] font-bold tracking-tight text-[#F5F2FF] leading-[1.12] mb-3.5 sm:mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] xl:text-[62px] font-bold tracking-tight text-[#F5F2FF] leading-[1.12] mb-3.5 sm:mb-4">
               Building{' '}
               <span className="italic font-serif font-normal text-[#A66BFF] drop-shadow-[0_0_25px_rgba(166,107,255,0.4)]">
                 Sustainable Businesses
