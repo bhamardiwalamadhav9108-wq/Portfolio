@@ -24,39 +24,41 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
   };
 
   return (
-    <section className="relative pt-8 pb-10 sm:pt-10 sm:pb-14 overflow-hidden z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative pt-2 pb-6 sm:pt-3 sm:pb-8 overflow-hidden z-10">
+      <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16 flex justify-end">
 
-        {/* Section Header (Inspired by Image 1: Minimalist bar with horizontal glow line & View All) */}
-        <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8 text-left">
-          <div className="flex items-center gap-3 sm:gap-4 flex-1">
-            <span className="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F5F2FF] font-semibold whitespace-nowrap">
+        {/* Asymmetric Composition: Positioned toward the right half of the page */}
+        <div className="w-full lg:w-[64%] xl:w-[62%] flex flex-col">
+
+          {/* Heading Row: FEATURED PROJECTS ───────────────────────────── View All ↗ */}
+          <div className="flex items-center gap-3.5 mb-3 sm:mb-3.5 text-left">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#F5F2FF] font-semibold whitespace-nowrap">
               FEATURED PROJECTS
             </span>
-            <div className="h-[1px] flex-1 max-w-xs sm:max-w-md bg-gradient-to-r from-[#A66BFF]/60 via-[#347DFF]/40 to-transparent" />
+            <div className="h-[1px] flex-1 bg-gradient-to-r from-[#A66BFF]/75 via-[#347DFF]/40 to-[#A66BFF]/30 shadow-[0_0_8px_rgba(166,107,255,0.25)]" />
+            <a
+              href="#work"
+              onClick={handleExploreAll}
+              onMouseEnter={() => sounds.playNavHover()}
+              className="group inline-flex items-center gap-1 text-xs font-mono text-[#8E92A8] hover:text-[#A66BFF] transition-colors shrink-0"
+            >
+              <span>View All</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </div>
 
-          <a
-            href="#work"
-            onClick={handleExploreAll}
-            onMouseEnter={() => sounds.playNavHover()}
-            className="group inline-flex items-center gap-1.5 text-xs font-mono text-[#8E92A8] hover:text-[#A66BFF] transition-colors shrink-0"
-          >
-            <span>View All</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
+          {/* Three Compact Project Cards in ONE Horizontal Row on Desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5 lg:gap-4">
+            {featuredProjects.map((project: Project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                variant="featured"
+                onSelect={onSelectProject}
+              />
+            ))}
+          </div>
 
-        {/* 3 Featured Project Cards in One Row on Desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {featuredProjects.map((project: Project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              variant="featured"
-              onSelect={onSelectProject}
-            />
-          ))}
         </div>
 
       </div>

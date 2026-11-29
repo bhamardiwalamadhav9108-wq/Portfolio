@@ -16,7 +16,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, var
     onSelect(project);
   };
 
-  // Compact Featured Homepage Variant (matching Image 1)
+  // Compact Featured Homepage Variant (matching Image 2)
   if (variant === 'featured') {
     return (
       <article
@@ -31,32 +31,34 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, var
             handleClick();
           }
         }}
-        className="group relative flex flex-col rounded-xl bg-[#080D1B] border border-[#A66BFF]/20 hover:border-[#A66BFF]/50 transition-all duration-300 overflow-hidden cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_25px_rgba(166,107,255,0.18)] focus:outline-none focus:ring-2 focus:ring-[#A66BFF] text-left"
+        className="group relative flex flex-col h-full rounded-xl bg-[#080D1B]/90 border border-[#A66BFF]/25 hover:border-[#A66BFF]/60 transition-all duration-300 overflow-hidden cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.6)] hover:shadow-[0_0_25px_rgba(166,107,255,0.22)] focus:outline-none focus:ring-1 focus:ring-[#A66BFF] text-left"
       >
-        {/* Landscape Image (~16:9, occupying ~55-60% of card) */}
-        <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0a1024]">
+        {/* Landscape Image (~16:9 ratio) */}
+        <div className="relative w-full aspect-[16/5] overflow-hidden bg-[#050810]">
           <img
             src={project.image}
             alt={project.name}
             loading="lazy"
-            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03] group-hover:brightness-105"
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
           {/* Subtle Bottom Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080D1B] via-transparent to-transparent opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080D1B] via-transparent to-transparent opacity-70" />
         </div>
 
         {/* Compact Content Area */}
-        <div className="p-4 sm:p-4.5 flex flex-col flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#F5F2FF] group-hover:text-white transition-colors">
-              {project.name}
-            </h3>
-            <ArrowUpRight className="w-4 h-4 text-[#8E92A8] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-          </div>
+        <div className="p-3 sm:p-3.5 flex flex-col flex-1 justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-1.5">
+              <h3 className="text-xs sm:text-sm font-bold tracking-tight text-[#F5F2FF] group-hover:text-white transition-colors">
+                {project.name}
+              </h3>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#8E92A8] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+            </div>
 
-          <p className="text-xs text-[#8E92A8] leading-relaxed mt-1 line-clamp-2">
-            {project.shortDescription || project.description}
-          </p>
+            <p className="text-[10px] sm:text-[11px] text-[#8E92A8] leading-relaxed mt-0.5 line-clamp-2">
+              {project.shortDescription || project.description}
+            </p>
+          </div>
         </div>
       </article>
     );
