@@ -16,6 +16,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+
+    /* Slightly compact overall visual density */
+    font-size: 100;
   }
 
   body {
@@ -26,7 +29,10 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     letter-spacing: -0.025em;
   }
 
@@ -35,7 +41,9 @@
     letter-spacing: normal;
   }
 
-  code, pre, .font-mono {
+  code,
+  pre,
+  .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     letter-spacing: -0.015em;
   }
@@ -45,13 +53,16 @@
 ::-webkit-scrollbar {
   width: 7px;
 }
+
 ::-webkit-scrollbar-track {
   background: #050810;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #171f35;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #273456;
 }
@@ -77,12 +88,14 @@
 
 .gradient-text-purple {
   background: linear-gradient(135deg, #F5F2FF 20%, #A66BFF 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-accent {
-  background: linear-gradient(135deg, #347DFF 0%, #A66BFF 100%);
+  background: linear-gradient(135deg, #F5F2FF 20%, #A66BFF 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -90,7 +103,7 @@
 /* Subtle grid line decoration */
 .bg-subtle-grid {
   background-size: 40px 40px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(166, 107, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(52, 125, 255, 0.03) 1px, transparent 1px);
 }
