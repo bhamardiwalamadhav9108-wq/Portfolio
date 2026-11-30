@@ -17,8 +17,6 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
 
-    /* Slightly compact overall visual density */
-    font-size: 100;
   }
 
   body {
