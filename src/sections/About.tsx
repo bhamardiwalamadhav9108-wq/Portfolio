@@ -1,131 +1,457 @@
-import React from 'react';
+import React, { useState } from 'react';
+import '../styles/editorial.css';
+import { Reveal } from '../components/editorial/Reveal';
 import { sounds } from '../utils/soundEffects';
-import { Atom, Dna, Cpu, TrendingUp, CheckCircle, Quote } from 'lucide-react';
 
-const pillars = [
+interface Principle {
+  num: string;
+  title: string;
+  summary: string;
+  cue: string;
+}
+
+interface IntersectionDomain {
+  id: 'business' | 'ai' | 'software' | 'science';
+  label: string;
+  shortLabel: string;
+  angle: string;
+  note: string;
+  accent: string;
+  cx: number;
+  cy: number;
+}
+
+const principles: Principle[] = [
   {
-    title: 'Physics & First Principles',
-    description: 'Deconstructing complex business problems to fundamental physical and economic truths before synthesizing novel solutions.',
-    icon: Atom,
-    accent: '#347DFF',
+    num: '01',
+    title: 'Understand',
+    summary:
+      'Start by observing the real constraint beneath the surface. Strip away hype to look at human behavior, unit reality, and why an existing system falls short.',
+    cue: 'First principles · Problem clarity',
   },
   {
-    title: 'Biological & Circular Systems',
-    description: 'Modeling business value chains on ecological durability, waste elimination, and closed-loop regenerative unit economics.',
-    icon: Dna,
-    accent: '#10B981',
+    num: '02',
+    title: 'Connect',
+    summary:
+      'Look across boundaries rather than staying inside one silo. Useful ideas often emerge where market needs meet software leverage or patterns from nature.',
+    cue: 'Cross-domain synthesis · Systems view',
   },
   {
-    title: 'AI & Cognitive Automation',
-    description: 'Harnessing generative models, multi-agent frameworks, and computational leverage to scale enterprise capacity without bloated overhead.',
-    icon: Cpu,
+    num: '03',
+    title: 'Build',
+    summary:
+      'Test understanding in the real world through prototypes, brands, and working code. Let real feedback refine what belongs in the product and what does not.',
+    cue: 'Iterative execution · Practical craft',
+  },
+];
+
+const intersectionDomains: IntersectionDomain[] = [
+  {
+    id: 'business',
+    label: 'Business',
+    shortLabel: 'Business',
+    angle: 'Value creation & viability',
+    note: 'Shaping ideas around genuine customer demand, thoughtful positioning, and sustainable long-term economics—exemplified in hands-on brand building like Knotique.',
     accent: '#A66BFF',
+    cx: 220,
+    cy: 118,
   },
   {
-    title: 'Venture & Market Creation',
-    description: 'Validating real-world customer demand, testing go-to-market mechanics, and commercializing interdisciplinary technologies.',
-    icon: TrendingUp,
-    accent: '#F59E0B',
+    id: 'ai',
+    label: 'Artificial Intelligence',
+    shortLabel: 'AI Systems',
+    angle: 'Leverage & discovery',
+    note: 'Applying language models and structured agent workflows where they reduce repetitive friction—from market signal synthesis to lean operational workflows.',
+    accent: '#347DFF',
+    cx: 342,
+    cy: 220,
+  },
+  {
+    id: 'software',
+    label: 'Software',
+    shortLabel: 'Software',
+    angle: 'Architecture & expression',
+    note: 'Building clean, responsive digital experiences and procedural tools—like SWAFlibs—where light, maintainable engineering serves human clarity.',
+    accent: '#38BDF8',
+    cx: 220,
+    cy: 322,
+  },
+  {
+    id: 'science',
+    label: 'Science & Tech Exploration',
+    shortLabel: 'Science & Tech',
+    angle: 'Curiosity-led inquiry',
+    note: 'Drawing conceptual inspiration from biology, physics, and extreme environments—such as bio-inspired routing ideas and VITALIS health telemetry concepts—without overstating them as formal credentials.',
+    accent: '#10B981',
+    cx: 98,
+    cy: 220,
   },
 ];
 
 export const About: React.FC = () => {
-  return (
-    <section id="about" className="relative py-24 lg:py-32 overflow-hidden z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  const [activeDomainId, setActiveDomainId] = useState<IntersectionDomain['id']>('business');
+  const activeDomain =
+    intersectionDomains.find((d) => d.id === activeDomainId) ?? intersectionDomains[0];
 
-        {/* Section Eyebrow & Title */}
-        <div className="text-left mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
-            <span>// THE INTERDISCIPLINARY MINDSET</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F2FF]">
-            About Madhav Bhamardiwala &amp;{' '}
-            <span className="italic font-serif font-normal text-[#A66BFF]">The Vision</span>
-          </h2>
+  return (
+    <section
+      id="about"
+      className="editorial-section relative pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32 overflow-hidden"
+    >
+      <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
+        {/* Top editorial transition rule */}
+        <div className="flex items-center gap-4 mb-10 sm:mb-14">
+          <span className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#A66BFF] shrink-0">
+            01 / ABOUT
+          </span>
+          <div className="editorial-hairline flex-1" />
+          <span className="hidden sm:inline font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E92A8]">
+            THE PERSPECTIVE
+          </span>
         </div>
 
-        {/* 2-Column Grid: Narrative and Core Thesis */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start text-left">
-
-          {/* Narrative Column */}
-          <div className="lg:col-span-7 space-y-6">
-            <p className="text-base sm:text-lg text-[#F5F2FF] leading-relaxed font-normal">
-              I am a business developer, interdisciplinary builder, and venture strategist. Rather than viewing technology through an isolated engineering lens, I look at it as an instrument to architect <span className="text-[#A66BFF] font-medium">durable, sustainable, and economically resilient enterprises</span>.
-            </p>
-
-            <p className="text-sm sm:text-base text-[#B8B8C8] leading-relaxed">
-              My background integrates foundational science—including physics and biology—with modern software architecture and artificial intelligence. This synthesis allows me to approach business development from first principles: identifying unaddressed friction in existing markets, evaluating genuine unit economics, and deploying AI automation to build lean, scalable ventures.
-            </p>
-
-            {/* Quote Callout */}
-            <div className="relative p-6 rounded-2xl bg-[#080D1B] border border-[#A66BFF]/30 my-8 shadow-[0_0_30px_rgba(166,107,255,0.08)]">
-              <Quote className="w-8 h-8 text-[#A66BFF]/40 mb-3" />
-              <p className="text-base sm:text-lg italic font-serif text-[#F5F2FF] leading-snug">
-                "Technology should not just make businesses faster. It should help businesses become smarter, more sustainable, and more valuable."
-              </p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="w-6 h-[1px] bg-[#A66BFF]" />
-                <span className="text-xs font-mono text-[#A66BFF] uppercase tracking-wider">
-                  Madhav Bhamardiwala — Brand Philosophy
-                </span>
-              </div>
+        {/* 1. The Perspective */}
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end pb-16 sm:pb-20 border-b border-white/[0.08] text-left">
+            <div className="lg:col-span-7">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[56px] font-semibold tracking-[-0.03em] text-[#F5F2FF] leading-[1.08]">
+                Thinking across disciplines to build{' '}
+                <span className="font-serif italic font-normal text-[#A66BFF]">
+                  meaningful
+                </span>{' '}
+                ventures.
+              </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-[#B8B8C8] leading-relaxed">
-              Whether building direct-to-consumer artisanal brands like <span className="text-white font-medium">Knotique</span>, developing procedural software architectures like <span className="text-white font-medium">SWAFlibs</span>, or exploring interplanetary health monitoring through <span className="text-white font-medium">VITALIS</span>, each endeavor reflects an unwavering commitment to thoughtful engineering and sustainable commercialization.
-            </p>
+            <div className="lg:col-span-5 space-y-4 pl-4 sm:pl-5 border-l border-[#A66BFF]/45">
+              <p className="text-sm sm:text-base text-[#F5F2FF] leading-relaxed">
+                I&apos;m Madhav Bhamardiwala — a business developer, builder, and curious generalist working at the crossroads of commercial strategy, AI, and software.
+              </p>
+              <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                Rather than treating technology as an end in itself, I explore how emerging tools, disciplined product thinking, and interdisciplinary ideas—including ongoing interests in biology and physics—can shape ventures that are practical, durable, and human.
+              </p>
+            </div>
+          </div>
+        </Reveal>
 
-            {/* Checkpoints */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
-              {[
-                'First-principles market opportunity scouting',
-                'Autonomous agent & LLM workflow integration',
-                'Zero-waste & circular unit economic modeling',
-                'Cross-domain technology translation',
-              ].map((point) => (
-                <div key={point} className="flex items-center gap-2.5 text-xs sm:text-sm text-[#F5F2FF]">
-                  <CheckCircle className="w-4 h-4 text-[#A66BFF] shrink-0" />
-                  <span>{point}</span>
+        {/* 2. How I Approach Problems: Understand, Connect, Build */}
+        <Reveal delayMs={80}>
+          <div className="py-16 sm:py-20 border-b border-white/[0.08] text-left">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10 sm:mb-12">
+              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8E92A8]">
+                HOW I APPROACH PROBLEMS
+              </span>
+              <span className="font-serif italic text-base sm:text-lg text-[#B8B8C8]">
+                Three working principles
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.1]">
+              {principles.map((item, idx) => (
+                <div
+                  key={item.title}
+                  onMouseEnter={() => sounds.playNavHover()}
+                  className={`group py-7 lg:py-2 transition-colors ${
+                    idx === 0
+                      ? 'lg:pr-10'
+                      : idx === 1
+                        ? 'lg:px-10'
+                        : 'lg:pl-10'
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-4 mb-4">
+                    <span className="font-mono text-xs tracking-[0.2em] text-[#A66BFF]">
+                      {item.num}
+                    </span>
+                    <span className="font-mono text-[10px] tracking-wider uppercase text-[#8E92A8]">
+                      {item.cue}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#F5F2FF] group-hover:text-white transition-colors mb-3">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                    {item.summary}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
+        </Reveal>
 
-          {/* Right Column: Interdisciplinary Pillars */}
-          <div className="lg:col-span-5 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[#B8B8C8] mb-4">
-              // DISCIPLINARY SYNERGY
-            </h3>
+        {/* 3. The Intersection: Visual Composition */}
+        <Reveal delayMs={120}>
+          <div className="py-16 sm:py-20 border-b border-white/[0.08] text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              {/* Left: Editorial Intersection Diagram */}
+              <div className="lg:col-span-6">
+                <div className="relative rounded-2xl bg-[#080D1B]/65 backdrop-blur-md border border-white/[0.08] p-5 sm:p-8 overflow-hidden">
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E92A8]">
+                      THE INTERSECTION
+                    </span>
+                    <span className="font-mono text-[10px] text-[#A66BFF] tracking-wider uppercase">
+                      SELECT NODE TO EXPLORE
+                    </span>
+                  </div>
 
-            {pillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.title}
-                  onMouseEnter={() => sounds.playNavHover()}
-                  className="p-5 rounded-2xl bg-[#080D1B]/70 border border-white/[0.06] hover:border-[#A66BFF]/40 transition-all duration-300 group hover:-translate-x-1"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#050810] border border-white/10 flex items-center justify-center text-[#A66BFF] group-hover:border-[#A66BFF]/60 transition-colors shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm sm:text-base font-semibold text-[#F5F2FF] group-hover:text-white transition-colors">
-                        {pillar.title}
-                      </h4>
-                      <p className="mt-1 text-xs sm:text-sm text-[#8E92A8] leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
+                  <div className="relative w-full max-w-[440px] mx-auto aspect-square">
+                    <svg
+                      viewBox="0 0 440 440"
+                      className="w-full h-full select-none"
+                      role="img"
+                      aria-label="Diagram connecting Business, Artificial Intelligence, Software, and Science and Technology Exploration"
+                    >
+                      <defs>
+                        <radialGradient id="aboutCenterGlow" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stopColor="rgba(166, 107, 255, 0.22)" />
+                          <stop offset="70%" stopColor="rgba(52, 125, 255, 0.06)" />
+                          <stop offset="100%" stopColor="rgba(5, 8, 16, 0)" />
+                        </radialGradient>
+                      </defs>
+
+                      {/* Ambient center pulse */}
+                      <circle cx="220" cy="220" r="150" fill="url(#aboutCenterGlow)" />
+
+                      {/* Orbital rings */}
+                      <circle
+                        cx="220"
+                        cy="220"
+                        r="142"
+                        fill="none"
+                        stroke="rgba(255, 255, 255, 0.07)"
+                        strokeWidth="1"
+                        strokeDasharray="4 6"
+                      />
+                      <circle
+                        cx="220"
+                        cy="220"
+                        r="102"
+                        fill="none"
+                        stroke="rgba(166, 107, 255, 0.18)"
+                        strokeWidth="1"
+                      />
+
+                      {/* Cross-connecting lines between all 4 nodes */}
+                      {intersectionDomains.map((a, i) =>
+                        intersectionDomains.slice(i + 1).map((b) => {
+                          const isHighlighted =
+                            a.id === activeDomainId || b.id === activeDomainId;
+                          return (
+                            <line
+                              key={`${a.id}-${b.id}`}
+                              x1={a.cx}
+                              y1={a.cy}
+                              x2={b.cx}
+                              y2={b.cy}
+                              stroke={
+                                isHighlighted
+                                  ? 'rgba(166, 107, 255, 0.45)'
+                                  : 'rgba(255, 255, 255, 0.08)'
+                              }
+                              strokeWidth={isHighlighted ? 1.5 : 1}
+                              className="transition-all duration-300"
+                            />
+                          );
+                        })
+                      )}
+
+                      {/* Center nexus */}
+                      <circle
+                        cx="220"
+                        cy="220"
+                        r="32"
+                        fill="#050810"
+                        stroke="rgba(166, 107, 255, 0.45)"
+                        strokeWidth="1.2"
+                      />
+                      <text
+                        x="220"
+                        y="216"
+                        textAnchor="middle"
+                        className="fill-[#F5F2FF] text-[10px] font-mono tracking-widest uppercase"
+                      >
+                        SYNTHESIS
+                      </text>
+                      <text
+                        x="220"
+                        y="231"
+                        textAnchor="middle"
+                        className="fill-[#A66BFF] text-[9px] font-serif italic"
+                      >
+                        applied
+                      </text>
+
+                      {/* 4 Interactive Domain Nodes */}
+                      {intersectionDomains.map((domain) => {
+                        const isActive = domain.id === activeDomainId;
+                        const labelOffsetY =
+                          domain.cy < 180 ? -36 : domain.cy > 260 ? 44 : 0;
+                        const labelOffsetX =
+                          domain.cx < 160 ? 0 : domain.cx > 280 ? 0 : 0;
+                        const textY =
+                          domain.cy < 180
+                            ? domain.cy - 34
+                            : domain.cy > 260
+                              ? domain.cy + 42
+                              : domain.cy + 42;
+
+                        return (
+                          <g
+                            key={domain.id}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Inspect ${domain.label}`}
+                            onClick={() => {
+                              sounds.playNavClick();
+                              setActiveDomainId(domain.id);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                sounds.playNavClick();
+                                setActiveDomainId(domain.id);
+                              }
+                            }}
+                            onMouseEnter={() => sounds.playNavHover()}
+                            className="cursor-pointer focus:outline-none"
+                          >
+                            {/* Halo */}
+                            <circle
+                              cx={domain.cx}
+                              cy={domain.cy}
+                              r={isActive ? 28 : 20}
+                              fill={domain.accent}
+                              fillOpacity={isActive ? 0.14 : 0.04}
+                              className="transition-all duration-300"
+                            />
+                            {/* Node circle */}
+                            <circle
+                              cx={domain.cx}
+                              cy={domain.cy}
+                              r={isActive ? 17 : 13}
+                              fill="#050810"
+                              stroke={domain.accent}
+                              strokeWidth={isActive ? 2 : 1.2}
+                              strokeOpacity={isActive ? 1 : 0.65}
+                              className="transition-all duration-300"
+                            />
+                            <circle
+                              cx={domain.cx}
+                              cy={domain.cy}
+                              r={isActive ? 4.5 : 3}
+                              fill={domain.accent}
+                            />
+
+                            {/* Label */}
+                            <text
+                              x={domain.cx + labelOffsetX}
+                              y={labelOffsetY !== 0 ? textY : domain.cy + 40}
+                              textAnchor="middle"
+                              className={`text-[11px] font-mono tracking-wider uppercase transition-colors ${
+                                isActive ? 'fill-[#F5F2FF]' : 'fill-[#8E92A8]'
+                              }`}
+                            >
+                              {domain.shortLabel}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+
+              {/* Right: Domain Reading & Interactive Tabs */}
+              <div className="lg:col-span-6 space-y-8">
+                <div>
+                  <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#A66BFF] block mb-3">
+                    WHERE THE THREADS MEET
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F5F2FF] leading-tight">
+                    Connecting{' '}
+                    <span className="font-serif italic font-normal text-[#A66BFF]">
+                      market sense
+                    </span>{' '}
+                    with technical curiosity.
+                  </h3>
+                </div>
+
+                {/* Minimal selector tabs */}
+                <div className="flex flex-wrap gap-2">
+                  {intersectionDomains.map((domain) => {
+                    const isActive = domain.id === activeDomainId;
+                    return (
+                      <button
+                        key={domain.id}
+                        type="button"
+                        onClick={() => {
+                          sounds.playNavClick();
+                          setActiveDomainId(domain.id);
+                        }}
+                        onMouseEnter={() => sounds.playNavHover()}
+                        className={`px-3.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
+                          isActive
+                            ? 'bg-[#080D1B] text-[#F5F2FF] border-[#A66BFF]/60'
+                            : 'bg-transparent text-[#8E92A8] border-white/[0.08] hover:text-[#F5F2FF] hover:border-white/20'
+                        }`}
+                      >
+                        {domain.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Active Domain Editorial Detail */}
+                <div className="pt-6 border-t border-white/[0.08] space-y-3 min-h-[130px]">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: activeDomain.accent }}
+                    />
+                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#F5F2FF]">
+                      {activeDomain.label}
+                    </span>
+                    <span className="text-xs font-serif italic text-[#8E92A8]">
+                      — {activeDomain.angle}
+                    </span>
+                  </div>
+                  <p className="text-sm sm:text-base text-[#B8B8C8] leading-relaxed">
+                    {activeDomain.note}
+                  </p>
+                </div>
+
+                <p className="text-xs font-mono text-[#8E92A8] pt-2 border-t border-white/[0.05]">
+                  Interdisciplinary curiosity: Biology · Physics · Systems Thinking · Venture Craft
+                </p>
+              </div>
+            </div>
           </div>
+        </Reveal>
 
-        </div>
+        {/* 4. The Philosophy */}
+        <Reveal delayMs={150}>
+          <div className="pt-14 sm:pt-18 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
+            <div className="lg:col-span-3">
+              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8E92A8]">
+                THE PHILOSOPHY
+              </span>
+            </div>
 
+            <div className="lg:col-span-9 space-y-6">
+              <blockquote className="font-serif italic text-2xl sm:text-3xl lg:text-[34px] text-[#F5F2FF] leading-[1.35] font-normal">
+                “Technology should not just make businesses faster. It should help businesses become{' '}
+                <span className="text-[#A66BFF]">smarter, more sustainable, and more valuable</span>.”
+              </blockquote>
+
+              <p className="text-sm sm:text-base text-[#B8B8C8] leading-relaxed max-w-2xl">
+                Curiosity keeps the questions open; interdisciplinary thinking helps them connect; meaningful building turns what matters into something people can actually use.
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

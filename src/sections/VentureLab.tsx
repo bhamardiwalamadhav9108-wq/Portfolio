@@ -1,209 +1,217 @@
 import React, { useState } from 'react';
+import '../styles/editorial.css';
+import {
+  ideaStudioConcepts,
+  type IdeaStudioConcept,
+} from '../data/editorialContent';
+import { Reveal } from '../components/editorial/Reveal';
+import { SectionIntro } from '../components/editorial/SectionIntro';
 import { sounds } from '../utils/soundEffects';
-import { FlaskConical, Terminal, ShieldCheck, Zap, Activity } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-interface VentureConcept {
-  id: string;
-  name: string;
-  codename: string;
-  vertical: string;
-  hypothesis: string;
-  aiAdvantage: string;
-  sustainabilityThesis: string;
-  status: 'Prototyping' | 'Market Testing' | 'Concept Synthesis';
-  metrics: string;
-}
-
-const ventureConcepts: VentureConcept[] = [
-  {
-    id: 'vc-1',
-    name: 'Micro-Maker Circular Fulfillment Grid',
-    codename: 'PROJECT HEIRLOOM',
-    vertical: 'Artisanal Commerce / Made-to-Order',
-    hypothesis: 'Small-batch artisanal luxury goods can achieve 60%+ gross margins by replacing centralized warehouses with localized on-demand artisan clusters linked via an automated order dispatch API.',
-    aiAdvantage: 'Computer vision quality inspection and predictive material consumption balancing across regional artisan pods.',
-    sustainabilityThesis: 'Complete elimination of pre-production warehouse overstock and zero excess inventory liquidation write-offs.',
-    status: 'Market Testing',
-    metrics: '60% Target Margin · 0 Overstock',
-  },
-  {
-    id: 'vc-2',
-    name: 'Autonomous Niche Arbitrage Scout',
-    codename: 'RADAR-01',
-    vertical: 'AI SaaS / Venture Intelligence',
-    hypothesis: 'Sub-communities (Reddit, Discord, specialized forums) produce high-frequency unmet tooling complaints that can be automatically parsed into validated B2B micro-SaaS requirements before enterprise competitors notice.',
-    aiAdvantage: 'Semantic sentiment delta analysis and automated mock landing page generation for instant demand gauging.',
-    sustainabilityThesis: 'Minimizes wasteful startup burn cycles by validating paying intent within 72 hours before code commitment.',
-    status: 'Prototyping',
-    metrics: '72hr Validation Cycle · 10x Velocity',
-  },
-  {
-    id: 'vc-3',
-    name: 'Closed-Loop Garment Lifecycle Passports',
-    codename: 'VERITAS ECO',
-    vertical: 'Supply Chain / ESG Compliance',
-    hypothesis: 'Affixing lightweight cryptographic NFC thread identifiers to handcrafted items increases long-term secondary market resale value by 35% through guaranteed provenance and buy-back guarantees.',
-    aiAdvantage: 'Automated trade-in condition assessment via multi-spectral mobile photo evaluation.',
-    sustainabilityThesis: 'Extends product lifespan from months to decades, proving regenerative models boost client retention.',
-    status: 'Concept Synthesis',
-    metrics: '+35% Secondary Resale Value',
-  },
-  {
-    id: 'vc-4',
-    name: 'Extreme Environment Bio-Sensory Array',
-    codename: 'VITALIS EDGE',
-    vertical: 'Space Health / Remote Monitoring',
-    hypothesis: 'Synthesizing low-power photoplethysmography (PPG) with micro-vibration telemetry can detect early neuro-vestibular disorientation in extreme environments hours before acute symptom onset.',
-    aiAdvantage: 'Edge tinyML anomaly classifier running locally on sub-milliwatt microcontrollers with zero cloud dependency.',
-    sustainabilityThesis: 'Resilient preventive human maintenance requiring minimal medical mass payload.',
-    status: 'Prototyping',
-    metrics: '<1mW Edge Computing · Zero Cloud Latency',
-  },
-];
+const stageStyleMap: Record<IdeaStudioConcept['currentStage'], string> = {
+  'Active Prototype': 'text-[#A66BFF] border-[#A66BFF]/35 bg-[#A66BFF]/10',
+  'Concept Shaping': 'text-[#38BDF8] border-[#38BDF8]/35 bg-[#38BDF8]/10',
+  'Early Exploration': 'text-[#B8B8C8] border-white/15 bg-white/[0.04]',
+};
 
 export const VentureLab: React.FC = () => {
-  const [selectedConcept, setSelectedConcept] = useState<VentureConcept>(ventureConcepts[0]);
+  const [selectedId, setSelectedId] = useState<string>(ideaStudioConcepts[0].id);
+
+  const activeConcept =
+    ideaStudioConcepts.find((c) => c.id === selectedId) ?? ideaStudioConcepts[0];
 
   return (
-    <section id="venture-lab" className="relative py-24 lg:py-32 overflow-hidden z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="venture-lab"
+      className="editorial-section relative py-20 sm:py-24 lg:py-32 overflow-hidden"
+    >
+      <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
+        <SectionIntro
+          index="04"
+          label="IDEA STUDIO"
+          titlePrefix="Ideas before they"
+          titleEmphasis="become businesses."
+          subtitle="Working notes from an independent idea studio—where observations turn into hypotheses, small experiments, and deliberate next steps."
+          rightMeta={
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#8E92A8]">
+              {ideaStudioConcepts.length} Working Concepts
+            </span>
+          }
+        />
 
-        {/* Section Header */}
-        <div className="text-left mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
-            <FlaskConical className="w-3.5 h-3.5" />
-            <span>// VENTURE LABORATORY</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F2FF]">
-            Venture Lab &amp;{' '}
-            <span className="italic font-serif font-normal text-[#A66BFF]">Incubation Sandbox</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#B8B8C8] max-w-2xl">
-            Where early-stage business hypotheses, AI experiments, and sustainable product models are systematically prototyped and validated.
-          </p>
-        </div>
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start text-left">
+            {/* Left Rail: Concept Index Selector */}
+            <div className="lg:col-span-4 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {ideaStudioConcepts.map((concept) => {
+                const isSelected = concept.id === activeConcept.id;
+                return (
+                  <button
+                    key={concept.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      sounds.playNavClick();
+                      setSelectedId(concept.id);
+                    }}
+                    onMouseEnter={() => sounds.playNavHover()}
+                    className={`w-full py-5 pr-4 text-left transition-all cursor-pointer flex items-start gap-4 border-l-2 ${
+                      isSelected
+                        ? 'border-l-[#A66BFF] pl-4 bg-[#080D1B]/60'
+                        : 'border-l-transparent pl-2 hover:pl-3 hover:bg-white/[0.02]'
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-xs pt-0.5 tracking-[0.18em] ${
+                        isSelected ? 'text-[#A66BFF]' : 'text-[#8E92A8]'
+                      }`}
+                    >
+                      {concept.index}
+                    </span>
 
-        {/* Interactive Lab Workspace: Left Concept Selector, Right Detailed Sandbox Viewer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E92A8] truncate">
+                          {concept.domain}
+                        </span>
+                        <span className="font-mono text-[10px] text-[#B8B8C8] shrink-0">
+                          {concept.currentStage}
+                        </span>
+                      </div>
 
-          {/* Left Column: Concept List */}
-          <div className="lg:col-span-5 space-y-3">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08]">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#8E92A8]">
-                ACTIVE HYPOTHESES ({ventureConcepts.length})
-              </span>
-              <span className="flex items-center gap-1.5 text-xs font-mono text-[#34D399]">
-                <Activity className="w-3 h-3 animate-pulse" />
-                LAB LIVE
-              </span>
+                      <h3
+                        className={`text-base sm:text-lg font-semibold leading-snug transition-colors ${
+                          isSelected ? 'text-[#F5F2FF]' : 'text-[#B8B8C8]'
+                        }`}
+                      >
+                        {concept.title}
+                      </h3>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            {ventureConcepts.map((concept) => {
-              const isSelected = selectedConcept.id === concept.id;
-              return (
-                <div
-                  key={concept.id}
-                  onClick={() => {
-                    sounds.playNavClick();
-                    setSelectedConcept(concept);
-                  }}
-                  className={`p-4 sm:p-5 rounded-2xl transition-all duration-200 cursor-pointer ${isSelected
-                    ? 'bg-[#080D1B] border border-[#A66BFF] shadow-[0_0_25px_rgba(166,107,255,0.2)]'
-                    : 'bg-[#080D1B]/40 border border-white/[0.06] hover:border-white/20 hover:bg-[#080D1B]/80'
-                    }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="font-mono text-xs text-[#A66BFF]">
-                      {concept.codename}
-                    </span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] text-[#B8B8C8]">
-                      {concept.status}
-                    </span>
+            {/* Right Pane: Studio Dossier Sheet */}
+            <div className="lg:col-span-8">
+              <div className="rounded-2xl bg-[#080D1B]/70 backdrop-blur-md border border-white/[0.08] p-6 sm:p-10 space-y-8">
+                {/* Dossier Title Header */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-white/[0.08]">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
+                      <span className="text-[#A66BFF] tracking-[0.2em]">
+                        CONCEPT {activeConcept.index}
+                      </span>
+                      <span className="text-white/20">/</span>
+                      <span className="uppercase tracking-wider text-[#8E92A8]">
+                        {activeConcept.domain}
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F5F2FF]">
+                      {activeConcept.title}
+                    </h3>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#F5F2FF] mb-1">
-                    {concept.name}
-                  </h3>
-
-                  <p className="text-xs text-[#8E92A8] line-clamp-2">
-                    {concept.vertical}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Detailed Hypothesis Sandbox */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#080D1B] border border-[#A66BFF]/30 shadow-[0_0_40px_rgba(166,107,255,0.12)]">
-
-              {/* Header */}
-              <div className="flex items-start justify-between flex-wrap gap-4 pb-6 mb-6 border-b border-white/[0.08]">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="w-2 h-2 rounded-full bg-[#A66BFF] animate-pulse" />
-                    <span className="text-xs font-mono text-[#A66BFF] uppercase tracking-wider">
-                      SPECIFICATION: {selectedConcept.codename}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                    {selectedConcept.name}
-                  </h3>
-                  <span className="text-xs font-mono text-[#8E92A8]">
-                    Vertical: {selectedConcept.vertical}
+                  <span
+                    className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono border shrink-0 self-start ${stageStyleMap[activeConcept.currentStage]}`}
+                  >
+                    {activeConcept.currentStage}
                   </span>
                 </div>
 
-                <div className="px-3 py-1.5 rounded-lg bg-[#A66BFF]/10 border border-[#A66BFF]/30 text-xs font-mono text-[#F5F2FF]">
-                  {selectedConcept.metrics}
-                </div>
-              </div>
-
-              {/* Core Hypothesis Block */}
-              <div className="mb-6">
-                <h4 className="font-mono text-xs uppercase tracking-widest text-[#B8B8C8] mb-2 flex items-center gap-1.5">
-                  <Terminal className="w-4 h-4 text-[#347DFF]" />
-                  The Business Hypothesis
-                </h4>
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-sm text-[#F5F2FF] leading-relaxed">
-                  {selectedConcept.hypothesis}
-                </div>
-              </div>
-
-              {/* AI & Sustainability Deep Dives */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-xl bg-[#A66BFF]/[0.03] border border-[#A66BFF]/20">
-                  <h5 className="font-mono text-xs uppercase tracking-wider text-[#A66BFF] flex items-center gap-1.5 mb-2">
-                    <Zap className="w-3.5 h-3.5 text-[#A66BFF]" />
-                    AI Automation Engine
-                  </h5>
-                  <p className="text-xs text-[#B8B8C8] leading-relaxed">
-                    {selectedConcept.aiAdvantage}
+                {/* Hypothesis Pull Quote */}
+                <div className="pl-4 sm:pl-5 border-l-2 border-[#A66BFF]/60 space-y-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A66BFF] block">
+                    WORKING HYPOTHESIS
+                  </span>
+                  <p className="font-serif italic text-lg sm:text-xl text-[#F5F2FF] leading-relaxed">
+                    “{activeConcept.hypothesis}”
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#10B981]/[0.03] border border-[#10B981]/20">
-                  <h5 className="font-mono text-xs uppercase tracking-wider text-[#10B981] flex items-center gap-1.5 mb-2">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-                    Sustainability Thesis
-                  </h5>
-                  <p className="text-xs text-[#B8B8C8] leading-relaxed">
-                    {selectedConcept.sustainabilityThesis}
-                  </p>
+                {/* Opportunity & Problem */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 pt-2 border-t border-white/[0.06]">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#347DFF] block mb-2">
+                      OPPORTUNITY
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                      {activeConcept.opportunity}
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E92A8] block mb-2">
+                      PROBLEM
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                      {activeConcept.problem}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Direction & Actual Experiments */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 pt-6 border-t border-white/[0.06]">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] block mb-2">
+                      DIRECTION
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#F5F2FF] leading-relaxed">
+                      {activeConcept.direction}
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E92A8] block mb-2">
+                      ACTUAL EXPERIMENTS SO FAR
+                    </span>
+                    <ul className="space-y-2">
+                      {activeConcept.actualExperiments.map((exp) => (
+                        <li
+                          key={exp}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-[#B8B8C8] leading-relaxed"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#A66BFF] mt-2 shrink-0" />
+                          <span>{exp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Next Step Footer */}
+                <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#38BDF8] block">
+                      NEXT STEP
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#F5F2FF] leading-relaxed">
+                      {activeConcept.nextStep}
+                    </p>
+                  </div>
+
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      sounds.playNavClick();
+                      document
+                        .querySelector('#contact')
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    onMouseEnter={() => sounds.playNavHover()}
+                    className="editorial-link font-mono text-xs text-[#A66BFF] hover:text-white shrink-0"
+                  >
+                    <span>Discuss this concept</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
-
-              {/* Bottom Note */}
-              <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-[#8E92A8]">
-                <span>Validated via rapid prototyping &amp; customer signal polling</span>
-                <span className="text-[#A66BFF]">Phase: {selectedConcept.status}</span>
-              </div>
-
             </div>
           </div>
-
-        </div>
-
+        </Reveal>
       </div>
     </section>
   );

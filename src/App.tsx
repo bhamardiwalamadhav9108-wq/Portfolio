@@ -47,7 +47,7 @@ export function App() {
         });
       },
       {
-        threshold: 0.25,
+        threshold: 0.05,
         rootMargin: '-10% 0px -40% 0px',
       }
     );
