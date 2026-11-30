@@ -67,7 +67,7 @@ export const VentureLab: React.FC = () => {
   return (
     <section id="venture-lab" className="relative py-24 lg:py-32 overflow-hidden z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="text-left mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080D1B] border border-[#A66BFF]/30 text-xs font-mono text-[#A66BFF] uppercase tracking-wider mb-3">
@@ -85,7 +85,7 @@ export const VentureLab: React.FC = () => {
 
         {/* Interactive Lab Workspace: Left Concept Selector, Right Detailed Sandbox Viewer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
-          
+
           {/* Left Column: Concept List */}
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08]">
@@ -107,12 +107,10 @@ export const VentureLab: React.FC = () => {
                     sounds.playNavClick();
                     setSelectedConcept(concept);
                   }}
-                  onMouseEnter={() => sounds.playNavHover()}
-                  className={`p-4 sm:p-5 rounded-2xl transition-all duration-200 cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#080D1B] border border-[#A66BFF] shadow-[0_0_25px_rgba(166,107,255,0.2)]'
-                      : 'bg-[#080D1B]/40 border border-white/[0.06] hover:border-white/20 hover:bg-[#080D1B]/80'
-                  }`}
+                  className={`p-4 sm:p-5 rounded-2xl transition-all duration-200 cursor-pointer ${isSelected
+                    ? 'bg-[#080D1B] border border-[#A66BFF] shadow-[0_0_25px_rgba(166,107,255,0.2)]'
+                    : 'bg-[#080D1B]/40 border border-white/[0.06] hover:border-white/20 hover:bg-[#080D1B]/80'
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span className="font-mono text-xs text-[#A66BFF]">
@@ -138,7 +136,7 @@ export const VentureLab: React.FC = () => {
           {/* Right Column: Detailed Hypothesis Sandbox */}
           <div className="lg:col-span-7">
             <div className="p-6 sm:p-8 rounded-2xl bg-[#080D1B] border border-[#A66BFF]/30 shadow-[0_0_40px_rgba(166,107,255,0.12)]">
-              
+
               {/* Header */}
               <div className="flex items-start justify-between flex-wrap gap-4 pb-6 mb-6 border-b border-white/[0.08]">
                 <div>
