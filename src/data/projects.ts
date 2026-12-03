@@ -37,8 +37,8 @@ export interface ShowcaseDetailContent {
   approachHeading: string;
   approachIntro: string;
   approachPillars: { index: string; title: string; body: string }[];
-  galleryHeading: string;
-  galleryItems: {
+  galleryHeading?: string;
+  galleryItems?: {
     label: string;
     caption: string;
     aspect: 'wide' | 'square' | 'portrait';
@@ -338,10 +338,6 @@ export const projectsData: Project[] = [
     image: '/images/projects/literate-guacamole.png',
     imageAlt:
       'Handcrafted cream crochet resortwear outfit featured in the Literate Guacamole Editorial Resort storefront',
-    secondaryImage: '/images/projects/hero-lookbook.svg',
-    secondaryLabel: 'Editorial Resort Lookbook & Collection Study',
-    identityCaption:
-      'Deployed on Vercel — 8 handcrafted pieces, 7 category filters, dual sizing, and bespoke custom-fit request flow.',
     accentColor: '#A66BFF',
     isFeatured: true,
     featuredOrder: 3,
@@ -411,29 +407,6 @@ export const projectsData: Project[] = [
           index: '03',
           title: 'Build-Time Asset Pipeline',
           body: 'Includes a Node.js Sharp script optimizing lookbook and product visuals ahead of static Vercel deployment.',
-        },
-      ],
-      galleryHeading: 'Storefront Visuals',
-      galleryItems: [
-        {
-          label: 'Editorial Lookbook Visual',
-          caption:
-            'Handcrafted crochet apparel presentation featured in the Editorial Resort storefront.',
-          aspect: 'wide',
-          src: '/images/projects/literate-guacamole.png',
-        },
-        {
-          label: 'Coastal Capsule Graphic',
-          caption:
-            'Warm dune vector lookbook artwork used across the storefront hero and collections.',
-          aspect: 'square',
-          src: '/images/projects/hero-lookbook.svg',
-        },
-        {
-          label: 'Atelier Piece Study',
-          caption: 'Crochet product study supporting seasonal capsule presentation.',
-          aspect: 'wide',
-          src: '/images/projects/sienna-set.svg',
         },
       ],
       additionalHeading: 'Development Notes',

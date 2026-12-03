@@ -244,6 +244,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const externalLabel = detail.externalLink?.label || `Visit ${project.name}`;
   const isPortraitHero = project.image.includes('literate-guacamole');
 
+  const hasGallery = Boolean(detail.galleryItems && detail.galleryItems.length > 0);
+  const additionalSectionNum = hasGallery ? '05' : '04';
+
   return (
     <div
       ref={scrollContainerRef}
@@ -534,79 +537,81 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         </section>
 
         {/* E. VISUAL SHOWCASE */}
-        <section className="py-14 sm:py-20 border-b border-white/[0.08]">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10">
-            <div>
-              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#347DFF] block mb-2">
-                04 / VISUAL SHOWCASE
+        {hasGallery && detail.galleryItems && (
+          <section className="py-14 sm:py-20 border-b border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10">
+              <div>
+                <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#347DFF] block mb-2">
+                  04 / VISUAL SHOWCASE
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-[#F5F2FF] tracking-tight">
+                  {detail.galleryHeading || 'Visual Showcase'}
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-[#8E92A8]">
+                Visual Overview
               </span>
-              <h3 className="text-2xl sm:text-3xl font-semibold text-[#F5F2FF] tracking-tight">
-                {detail.galleryHeading}
-              </h3>
             </div>
-            <span className="font-mono text-xs text-[#8E92A8]">
-              Visual Overview
-            </span>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {detail.galleryItems.map((item, idx) => {
-              const total = detail.galleryItems.length;
-              const spanClass =
-                total === 1
-                  ? 'lg:col-span-12 min-h-[280px] sm:min-h-[400px]'
-                  : idx === 0
-                    ? 'lg:col-span-7 min-h-[260px] sm:min-h-[360px]'
-                    : idx === 1
-                      ? 'lg:col-span-5 min-h-[260px] sm:min-h-[360px]'
-                      : 'lg:col-span-12 min-h-[240px] sm:min-h-[320px]';
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              {detail.galleryItems.map((item, idx) => {
+                const total = detail.galleryItems!.length;
+                const spanClass =
+                  total === 1
+                    ? 'lg:col-span-12 min-h-[280px] sm:min-h-[400px]'
+                    : idx === 0
+                      ? 'lg:col-span-7 min-h-[260px] sm:min-h-[360px]'
+                      : idx === 1
+                        ? 'lg:col-span-5 min-h-[260px] sm:min-h-[360px]'
+                        : 'lg:col-span-12 min-h-[240px] sm:min-h-[320px]';
 
-              const isPortrait = Boolean(item.src?.includes('literate-guacamole'));
+                const isPortrait = Boolean(item.src?.includes('literate-guacamole'));
 
-              return (
-                <figure
-                  key={item.label}
-                  className={`${spanClass} rounded-2xl border border-white/[0.09] editorial-placeholder-frame overflow-hidden flex flex-col justify-between p-6 relative`}
-                >
-                  {item.src ? (
-                    <>
-                      <img
-                        src={item.src}
-                        alt={item.label}
-                        className={`absolute inset-0 w-full h-full object-cover ${
-                          isPortrait ? 'object-top' : 'object-center'
-                        } opacity-90`}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/90 via-[#050810]/20 to-transparent" />
-                    </>
-                  ) : null}
+                return (
+                  <figure
+                    key={item.label}
+                    className={`${spanClass} rounded-2xl border border-white/[0.09] editorial-placeholder-frame overflow-hidden flex flex-col justify-between p-6 relative`}
+                  >
+                    {item.src ? (
+                      <>
+                        <img
+                          src={item.src}
+                          alt={item.label}
+                          className={`absolute inset-0 w-full h-full object-cover ${
+                            isPortrait ? 'object-top' : 'object-center'
+                          } opacity-90`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/90 via-[#050810]/20 to-transparent" />
+                      </>
+                    ) : null}
 
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] bg-[#050810]/85 px-2.5 py-1 rounded border border-white/10">
-                      {item.label}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#B8B8C8] bg-[#050810]/75 px-2 py-0.5 rounded">
-                      0{idx + 1}
-                    </span>
-                  </div>
+                    <div className="relative z-10 flex items-center justify-between gap-3">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] bg-[#050810]/85 px-2.5 py-1 rounded border border-white/10">
+                        {item.label}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#B8B8C8] bg-[#050810]/75 px-2 py-0.5 rounded">
+                        0{idx + 1}
+                      </span>
+                    </div>
 
-                  <figcaption className="relative z-10 mt-auto pt-12">
-                    <p className="text-xs sm:text-sm text-[#E2E8F0] max-w-xl">
-                      {item.caption}
-                    </p>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
-        </section>
+                    <figcaption className="relative z-10 mt-auto pt-12">
+                      <p className="text-xs sm:text-sm text-[#E2E8F0] max-w-xl">
+                        {item.caption}
+                      </p>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* F. ADDITIONAL NOTES + G. EXTERNAL LINK BAR */}
         <section className="py-14 sm:py-20 border-b border-white/[0.08]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 space-y-4">
               <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#A66BFF] block">
-                05 / ADDITIONAL NOTES
+                {additionalSectionNum} / ADDITIONAL NOTES
               </span>
               <h3 className="text-2xl sm:text-3xl font-semibold text-[#F5F2FF] tracking-tight">
                 {detail.additionalHeading}

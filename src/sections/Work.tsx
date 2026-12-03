@@ -382,7 +382,82 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Visual Composition */}
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <div className="grid grid-cols-12 gap-4 items-end">
+            {entry.secondaryImage ? (
+              <div className="grid grid-cols-12 gap-4 items-end">
+                <div
+                  onClick={() => {
+                    sounds.playButtonClick();
+                    onSelectProject(entry.modalProject);
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      sounds.playButtonClick();
+                      onSelectProject(entry.modalProject);
+                    }
+                  }}
+                  aria-label={`Open overview for ${entry.title}`}
+                  className="col-span-8 rounded-2xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[3/4] p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-[#347DFF]/50 relative overflow-hidden"
+                >
+                  <img
+                    src={entry.image}
+                    alt={entry.imageAlt}
+                    loading="lazy"
+                    className={`absolute inset-0 w-full h-full object-cover ${
+                      isPortraitPrimary ? 'object-top' : 'object-center'
+                    }`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/85 via-transparent to-[#050810]/30" />
+
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#347DFF] bg-[#050810]/80 px-2 py-0.5 rounded border border-white/10">
+                      {entry.index}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-[#F5F2FF]" />
+                  </div>
+
+                  <span className="relative z-10 self-start font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2FF] bg-[#050810]/85 px-2.5 py-1 rounded border border-white/15">
+                    Open Overview
+                  </span>
+                </div>
+
+                <div className="col-span-4 space-y-3">
+                  <div
+                    onClick={() => {
+                      sounds.playButtonClick();
+                      onSelectProject(entry.modalProject);
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        sounds.playButtonClick();
+                        onSelectProject(entry.modalProject);
+                      }
+                    }}
+                    aria-label={`Open lookbook detail for ${entry.title}`}
+                    className="rounded-xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[4/3] p-3 flex items-end relative overflow-hidden"
+                  >
+                    <img
+                      src={entry.secondaryImage}
+                      alt={entry.secondaryLabel || entry.title}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/80 via-transparent to-transparent" />
+                    <span className="relative z-10 font-mono text-[10px] text-[#F5F2FF]">
+                      Lookbook
+                    </span>
+                  </div>
+                  <p className="font-mono text-[10px] leading-relaxed text-[#8E92A8] tracking-wider">
+                    {entry.identityCaption || entry.subtitle}
+                  </p>
+                </div>
+              </div>
+            ) : (
               <div
                 onClick={() => {
                   sounds.playButtonClick();
@@ -398,7 +473,7 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
                   }
                 }}
                 aria-label={`Open overview for ${entry.title}`}
-                className="col-span-8 rounded-2xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[3/4] p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-[#347DFF]/50 relative overflow-hidden"
+                className="rounded-2xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[4/4] sm:aspect-[5/4] max-w-[540px] p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-[#347DFF]/50 relative overflow-hidden"
               >
                 <img
                   src={entry.image}
@@ -408,58 +483,20 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
                     isPortraitPrimary ? 'object-top' : 'object-center'
                   }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/85 via-transparent to-[#050810]/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/80 via-transparent to-[#050810]/30" />
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#347DFF] bg-[#050810]/80 px-2 py-0.5 rounded border border-white/10">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#347DFF] bg-[#050810]/85 px-2.5 py-1 rounded border border-white/10">
                     {entry.index}
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-[#F5F2FF]" />
                 </div>
 
-                <span className="relative z-10 self-start font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2FF] bg-[#050810]/85 px-2.5 py-1 rounded border border-white/15">
+                <span className="relative z-10 self-start font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2FF] bg-[#050810]/85 px-3 py-1.5 rounded border border-white/15">
                   Open Overview
                 </span>
               </div>
-
-              <div className="col-span-4 space-y-3">
-                <div
-                  onClick={() => {
-                    sounds.playButtonClick();
-                    onSelectProject(entry.modalProject);
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      sounds.playButtonClick();
-                      onSelectProject(entry.modalProject);
-                    }
-                  }}
-                  aria-label={`Open lookbook detail for ${entry.title}`}
-                  className="rounded-xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[4/3] p-3 flex items-end relative overflow-hidden"
-                >
-                  {entry.secondaryImage && (
-                    <>
-                      <img
-                        src={entry.secondaryImage}
-                        alt={entry.secondaryLabel || entry.title}
-                        loading="lazy"
-                        className="absolute inset-0 w-full h-full object-cover object-center"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/80 via-transparent to-transparent" />
-                    </>
-                  )}
-                  <span className="relative z-10 font-mono text-[10px] text-[#F5F2FF]">
-                    Lookbook
-                  </span>
-                </div>
-                <p className="font-mono text-[10px] leading-relaxed text-[#8E92A8] tracking-wider">
-                  {entry.identityCaption || entry.subtitle}
-                </p>
-              </div>
-            </div>
+            )}
           </div>
 
           {/* Right Narrative Column */}
