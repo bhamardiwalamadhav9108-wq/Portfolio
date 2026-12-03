@@ -26,21 +26,21 @@ const principles: Principle[] = [
     num: '01',
     title: 'Understand',
     summary:
-      'Every meaningful solution begins with understanding the problem. I like to examine existing systems, identify overlooked constraints, and understand what people actually need before considering what technology can offer.',
+      'Every useful product starts with clear problem framing. I examine existing workflows, hidden operational constraints, and user friction before choosing a technical stack.',
     cue: 'First Principles · Problem Clarity',
   },
   {
     num: '02',
     title: 'Connect',
     summary:
-      'Interesting possibilities often emerge when different disciplines intersect. I enjoy connecting business thinking with software capabilities and emerging AI technologies to discover approaches that might otherwise remain unexplored.',
+      'Practical breakthroughs often sit between disciplines. Connecting software engineering with business unit economics and AI workflows uncovers opportunities isolated specialists overlook.',
     cue: 'Interdisciplinary Thinking · Systems View',
   },
   {
     num: '03',
     title: 'Build',
     summary:
-      'Ideas become more valuable when they are tested. I enjoy translating concepts into working prototypes, digital experiences, and practical experiments, learning from the process and refining the outcome.',
+      'Ideas only prove themselves through real execution. I focus on turning concepts into live web apps, storefronts, and working prototypes, then iterating from what actually holds up.',
     cue: 'Experimentation · Practical Execution',
   },
 ];
@@ -50,8 +50,8 @@ const intersectionDomains: IntersectionDomain[] = [
     id: 'business',
     label: 'Business',
     shortLabel: 'Business',
-    angle: 'Value creation & viability',
-    note: 'Shaping ideas around genuine customer demand, thoughtful positioning, and sustainable long-term economics—exemplified in hands-on brand building like Knotique.',
+    angle: 'Digital commerce & operations',
+    note: 'Applying business thinking to real operations and brand launches—from managing production costing in Knotique Business Manager to building the Clothzie streetwear venture.',
     accent: '#A66BFF',
     cx: 220,
     cy: 118,
@@ -60,8 +60,8 @@ const intersectionDomains: IntersectionDomain[] = [
     id: 'ai',
     label: 'Artificial Intelligence',
     shortLabel: 'AI Systems',
-    angle: 'Leverage & discovery',
-    note: 'Applying language models and structured agent workflows where they reduce repetitive friction—from market signal synthesis to lean operational workflows.',
+    angle: 'Multi-agent workflows',
+    note: 'Designing inspectable multi-agent pipelines for research, SEO structuring, editorial drafting, and discovery—using multi-provider LLM routing to automate repetitive bottlenecks.',
     accent: '#347DFF',
     cx: 342,
     cy: 220,
@@ -70,8 +70,8 @@ const intersectionDomains: IntersectionDomain[] = [
     id: 'software',
     label: 'Software',
     shortLabel: 'Software',
-    angle: 'Architecture & expression',
-    note: 'Building clean, responsive digital experiences and procedural tools—like SWAFlibs—where light, maintainable engineering serves human clarity.',
+    angle: 'Web engineering & publishing',
+    note: 'Shipping responsive web interfaces and backend tools across React, Node.js, static HTML/JS builds (Literate Guacamole), live WordPress publications (MBWriterzzz), and Canvas experiments (SWAFlibs).',
     accent: '#38BDF8',
     cx: 220,
     cy: 322,
@@ -81,7 +81,7 @@ const intersectionDomains: IntersectionDomain[] = [
     label: 'Science & Tech Exploration',
     shortLabel: 'Science & Tech',
     angle: 'Curiosity-led inquiry',
-    note: 'Drawing conceptual inspiration from biology, physics, and extreme environments—such as bio-inspired routing ideas and VITALIS health telemetry concepts—without overstating them as formal credentials.',
+    note: 'Exploring systems ideas drawn from biology, physics, and telemetry interfaces—including the VITALIS 3D anatomy prototype and bio-inspired routing studies—kept strictly honest about their experimental scope.',
     accent: '#10B981',
     cx: 98,
     cy: 220,
@@ -123,14 +123,15 @@ export const About: React.FC = () => {
               </h2>
             </div>
 
-            <div className="lg:col-span-5 space-y-4 pl-4 sm:pl-5 border-l border-[#A66BFF]/45">
+            <div className="lg:col-span-5 space-y-3 pl-4 sm:pl-5 border-l border-[#A66BFF]/45">
               <p className="text-sm sm:text-base text-[#F5F2FF] leading-relaxed">
-                I&apos;m Madhav Bhamardiwala — an AI-native web developer, business-oriented thinker, and independent builder exploring the intersection of artificial intelligence, software, and business.
+                I&apos;m Madhav Bhamardiwala — an AI-native web developer, independent builder, and business-oriented technology explorer working across AI systems, web software, and digital ventures.
               </p>
               <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
-                I'm particularly interested in what happens when emerging technologies meet real-world problems. Whether it's developing intelligent workflows, building digital products, or exploring new business possibilities, I enjoy understanding the underlying problem before thinking about the solution.
-
-For me, technology is a means of creating possibilities, not an objective in itself.
+                I enjoy looking closely at how products and small businesses actually operate before writing code—whether designing multi-agent content pipelines, shipping operations portals, or building digital commerce storefronts.
+              </p>
+              <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                For me, technology is most rewarding when it turns an idea into something practical, durable, and genuinely useful.
               </p>
             </div>
           </div>
@@ -444,12 +445,12 @@ For me, technology is a means of creating possibilities, not an objective in its
 
             <div className="lg:col-span-9 space-y-6">
               <blockquote className="font-serif italic text-2xl sm:text-3xl lg:text-[34px] text-[#F5F2FF] leading-[1.35] font-normal">
-                “Technology should not just make businesses faster. It should help businesses become{' '}
-                <span className="text-[#A66BFF]">smarter, more sustainable, and more valuable</span>.”
+                “Good software doesn&apos;t just automate tasks—it helps independent builders and businesses operate{' '}
+                <span className="text-[#A66BFF]">with greater clarity, durability, and purpose</span>.”
               </blockquote>
 
               <p className="text-sm sm:text-base text-[#B8B8C8] leading-relaxed max-w-2xl">
-                Curiosity keeps the questions open; interdisciplinary thinking helps them connect; meaningful building turns what matters into something people can actually use.
+                Curiosity opens the right questions; cross-disciplinary exploration connects software with economics; consistent shipping tests which ideas actually work.
               </p>
             </div>
           </div>

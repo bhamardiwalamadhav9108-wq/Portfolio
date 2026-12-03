@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0D16"/>
+      <stop offset="100%" stop-color="#05070D"/>
+    </linearGradient>
+    <linearGradient id="caccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A66BFF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="560" fill="url(#cbg)"/>
+
+  <!-- Subtle architectural border & grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="140" x2="900" y2="140"/>
+    <line x1="0" y1="280" x2="900" y2="280"/>
+    <line x1="0" y1="420" x2="900" y2="420"/>
+    <line x1="225" y1="0" x2="225" y2="560"/>
+    <line x1="450" y1="0" x2="450" y2="560"/>
+    <line x1="675" y1="0" x2="675" y2="560"/>
+  </g>
+
+  <circle cx="450" cy="250" r="220" fill="none" stroke="#A66BFF" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <circle cx="450" cy="250" r="155" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Top storefront bar -->
+  <text x="64" y="64" font-family="Consolas, monospace" font-size="12" letter-spacing="2.2" fill="#A66BFF">// DIGITAL COMMERCE VENTURE</text>
+  <text x="836" y="64" font-family="Consolas, monospace" font-size="12" fill="#8E92A8" text-anchor="end">clothziestore.com · INR</text>
+  <line x1="64" y1="84" x2="836" y2="84" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Central Streetwear Wordmark -->
+  <text x="450" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="14" fill="#F8FAFC" text-anchor="middle">CLOTHZIE</text>
+  <text x="450" y="282" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#C4B5FD" text-anchor="middle">Streetwear Apparel &amp; E-Commerce Brand</text>
+
+  <!-- Feature pillars -->
+  <g transform="translate(88, 356)">
+    <rect width="224" height="118" rx="14" fill="#0E1426" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="20" y="34" font-family="Consolas, monospace" font-size="11" fill="#A66BFF">01 / IDENTITY</text>
+    <text x="20" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC">Brand Positioning</text>
+    <text x="20" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94A3B8">Streetwear visual language</text>
+  </g>
+
+  <g transform="translate(338, 356)">
+    <rect width="224" height="118" rx="14" fill="#0E1426" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="20" y="34" font-family="Consolas, monospace" font-size="11" fill="#38BDF8">02 / STOREFRONT</text>
+    <text x="20" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC">WooCommerce Setup</text>
+    <text x="20" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94A3B8">INR pricing &amp; checkout base</text>
+  </g>
+
+  <g transform="translate(588, 356)">
+    <rect width="224" height="118" rx="14" fill="#0E1426" stroke="#34D399" stroke-opacity="0.3"/>
+    <text x="20" y="34" font-family="Consolas, monospace" font-size="11" fill="#34D399">03 / STAGE</text>
+    <text x="20" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F8FAFC">Store Staging</text>
+    <text x="20" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94A3B8">Pre-launch catalog buildout</text>
+  </g>
+</svg>

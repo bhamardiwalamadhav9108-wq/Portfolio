@@ -14,9 +14,9 @@ export interface SocialLink {
 
 export const navigationData = {
   brand: {
-    monogram: '+MB',
+    monogram: 'MB',
     name: 'Madhav Bhamardiwala',
-    descriptor: 'AI-POWERED BUSINESS DEVELOPMENT / SUSTAINABLE INNOVATION',
+    descriptor: 'AI-NATIVE WEB DEVELOPER · BUILDER',
   },
   links: [
     { name: 'Home', href: '#home', id: 'home' },

@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
             </p>
 
             <p className="text-xs sm:text-sm text-[#8E92A8] max-w-md leading-relaxed">
-              Building sustainable businesses through AI-powered innovation, technology, and entrepreneurial thinking.
+              Independent builder crafting AI-native web software, multi-agent workflows, and business-oriented digital products.
             </p>
           </div>
 
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
           <p>© {currentYear} Madhav Bhamardiwala. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-            <span>Operational &amp; Open for Venture Collaboration</span>
+            <span>Operational &amp; Open to Collaboration</span>
           </div>
         </div>
 

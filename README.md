@@ -45,7 +45,7 @@ Designed with an editorial, dark-mode visual language inspired by advanced ventu
 
 ```
 ├── public/
-│   ├── favicon.svg             # Illuminated +MB monogram favicon
+│   ├── favicon.svg             # Illuminated MB monogram favicon
 │   ├── _redirects              # Netlify SPA fallback redirect
 │   └── images/
 │       └── projects/           # High-resolution project artwork & vector schemas

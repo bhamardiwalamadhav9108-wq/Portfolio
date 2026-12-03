@@ -9,30 +9,34 @@ export interface TimelineItem {
 export const missionTimelineData: TimelineItem[] = [
   {
     year: '2023',
-    title: 'Foundations & Curiosity',
-    tags: ['Learning', 'Systems Thinking', 'Exploration'],
-    description: 'Developing an interest in how different disciplines work, questioning established ideas, and building the foundations for independent learning and experimentation.',
+    title: 'Foundations & Systems Curiosity',
+    tags: ['First Principles', 'Science', 'Logic'],
+    description:
+      'Building a habit of cross-disciplinary questioning across science, computing fundamentals, and how systems operate in the real world.',
     status: 'foundation',
   },
   {
     year: '2024',
-    title: 'Exploring Technology',
-    tags: ['Software', 'Digital Tools', 'AI'],
-    description: 'Moving from curiosity towards practical experimentation through software, digital tools, emerging AI capabilities, and independent projects.',
+    title: 'Web Software & AI Tooling',
+    tags: ['Web Dev', 'Scripting', 'AI Workflows'],
+    description:
+      'Moving from conceptual study into hands-on frontend engineering, backend logic, and early experiments with language model automation.',
     status: 'experiment',
   },
   {
     year: '2025',
-    title: 'Ideas Into Projects',
-    tags: ['Product Building', 'Business', 'Development'],
-    description: 'Exploring the practical side of building through digital products, business-oriented projects, creative technology, and early-stage software experiments.',
+    title: 'Shipping Products & Ventures',
+    tags: ['Web Apps', 'E-Commerce', 'Content Tech'],
+    description:
+      'Turning ideas into live deployments—including operational tools for handmade commerce, digital storefronts, and editorial web properties.',
     status: 'active',
   },
   {
     year: '2026+',
-    title: 'Building With Intelligence',
-    tags: ['AI-Native', 'Sustainable Business', 'Innovation'],
-    description: 'Exploring how intelligent systems, thoughtful software development, and business thinking can come together to create useful products and sustainable ventures',
+    title: 'AI-Native Independent Building',
+    tags: ['Multi-Agent AI', 'Commerce', 'Products'],
+    description:
+      'Combining AI-native software engineering, multi-agent pipelines, and business thinking to build practical tools and sustainable ventures.',
     status: 'vision',
   },
 ];

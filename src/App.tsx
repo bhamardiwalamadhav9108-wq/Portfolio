@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { BinaryBackground } from './components/BinaryBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -14,8 +14,7 @@ import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { projectsData } from './data/projects';
 import {
-  featuredWorkEntries,
-  secondaryWorkEntries,
+  allProjects,
   type ShowcaseProject,
 } from './data/editorialContent';
 import { sounds } from './utils/soundEffects';
@@ -23,38 +22,32 @@ import { sounds } from './utils/soundEffects';
 export function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<ShowcaseProject | null>(null);
-  const [showcaseGroup, setShowcaseGroup] = useState<'home' | 'work-featured' | 'work-secondary'>('work-featured');
+  const [showcaseGroup, setShowcaseGroup] = useState<'home' | 'work'>('work');
 
   const homepageFeaturedProjects = useMemo<ShowcaseProject[]>(
     () =>
       projectsData
         .filter((p) => p.isFeatured && p.isVisible)
-        .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0)),
-    []
-  );
-
-  const workFeaturedProjects = useMemo<ShowcaseProject[]>(
-    () => featuredWorkEntries.map((entry) => entry.modalProject),
-    []
-  );
-
-  const workSecondaryProjects = useMemo<ShowcaseProject[]>(
-    () => secondaryWorkEntries.map((entry) => entry.modalProject),
+        .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0))
+        .slice(0, 3),
     []
   );
 
   const activeShowcaseList =
-    showcaseGroup === 'home'
-      ? homepageFeaturedProjects
-      : showcaseGroup === 'work-secondary'
-        ? workSecondaryProjects
-        : workFeaturedProjects;
+    showcaseGroup === 'home' ? homepageFeaturedProjects : allProjects;
 
-  const handleSelectWorkProject = (project: ShowcaseProject) => {
-    const isSecondary = workSecondaryProjects.some((p) => p.id === project.id);
-    setShowcaseGroup(isSecondary ? 'work-secondary' : 'work-featured');
+  const handleSelectWorkProject = useCallback((project: ShowcaseProject) => {
+    setShowcaseGroup('work');
     setSelectedProject(project);
-  };
+  }, []);
+
+  const handleReturnToWork = useCallback(() => {
+    document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = () => {
@@ -126,11 +119,9 @@ export function App() {
       <ProjectModal
         project={selectedProject}
         projects={activeShowcaseList}
-        onSelectProject={(project) => setSelectedProject(project)}
-        onReturnToWork={() => {
-          document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' });
-        }}
-        onClose={() => setSelectedProject(null)}
+        onSelectProject={setSelectedProject}
+        onReturnToWork={handleReturnToWork}
+        onClose={handleCloseModal}
       />
     </div>
   );

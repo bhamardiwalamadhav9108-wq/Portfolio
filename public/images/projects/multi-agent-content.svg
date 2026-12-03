@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B18"/>
+      <stop offset="100%" stop-color="#050810"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#A66BFF"/>
+      <stop offset="100%" stop-color="#347DFF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <rect width="900" height="560" fill="url(#glow)"/>
+
+  <!-- Grid -->
+  <g stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="112" x2="900" y2="112"/>
+    <line x1="0" y1="224" x2="900" y2="224"/>
+    <line x1="0" y1="336" x2="900" y2="336"/>
+    <line x1="0" y1="448" x2="900" y2="448"/>
+    <line x1="180" y1="0" x2="180" y2="560"/>
+    <line x1="360" y1="0" x2="360" y2="560"/>
+    <line x1="540" y1="0" x2="540" y2="560"/>
+    <line x1="720" y1="0" x2="720" y2="560"/>
+  </g>
+
+  <!-- Header bar -->
+  <text x="52" y="54" font-family="Consolas, monospace" font-size="13" letter-spacing="2.5" fill="#38BDF8">// MULTI-AGENT CONTENT PIPELINE</text>
+  <text x="848" y="54" font-family="Consolas, monospace" font-size="12" fill="#8E92A8" text-anchor="end">NODE.JS CLI ARCHITECTURE</text>
+  <line x1="52" y1="74" x2="848" y2="74" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Connectors Row 1 -> Row 2 -->
+  <path d="M 190 175 L 335 175 M 495 175 L 640 175 M 740 220 L 740 270 L 160 270 L 160 300 M 240 345 L 365 345 M 525 345 L 650 345" fill="none" stroke="url(#lineGrad)" stroke-width="2" stroke-opacity="0.55"/>
+
+  <!-- Stage Cards Row 1 -->
+  <g transform="translate(52, 120)">
+    <rect width="200" height="106" rx="14" fill="#0B1224" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="Consolas, monospace" font-size="11" fill="#38BDF8">01 · RESEARCH</text>
+    <text x="20" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F2FF">Keyword &amp; Context</text>
+    <text x="20" y="82" font-family="Consolas, monospace" font-size="11" fill="#8E92A8">Autocomplete · Snippets</text>
+  </g>
+
+  <g transform="translate(350, 120)">
+    <rect width="200" height="106" rx="14" fill="#0B1224" stroke="#A66BFF" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="Consolas, monospace" font-size="11" fill="#A66BFF">02 · STRATEGY &amp; DRAFT</text>
+    <text x="20" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F2FF">Editorial Writer</text>
+    <text x="20" y="82" font-family="Consolas, monospace" font-size="11" fill="#8E92A8">Profile · Outline · HTML</text>
+  </g>
+
+  <g transform="translate(648, 120)">
+    <rect width="200" height="106" rx="14" fill="#0B1224" stroke="#347DFF" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="Consolas, monospace" font-size="11" fill="#347DFF">03 · REFINE</text>
+    <text x="20" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F2FF">Humanizer &amp; Style</text>
+    <text x="20" y="82" font-family="Consolas, monospace" font-size="11" fill="#8E92A8">Modernizer · Citations</text>
+  </g>
+
+  <!-- Stage Cards Row 2 -->
+  <g transform="translate(52, 292)">
+    <rect width="200" height="106" rx="14" fill="#0B1224" stroke="#A66BFF" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="Consolas, monospace" font-size="11" fill="#A66BFF">04 · SEO ENGINE</text>
+    <text x="20" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F2FF">SEO &amp; Schema</text>
+    <text x="20" y="82" font-family="Consolas, monospace" font-size="11" fill="#8E92A8">Meta · JSON-LD · Score</text>
+  </g>
+
+  <g transform="translate(350, 292)">
+    <rect width="200" height="106" rx="14" fill="#0B1224" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="Consolas, monospace" font-size="11" fill="#38BDF8">05 · QA &amp; FIXER</text>
+    <text x="20" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F2FF">Audit &amp; Polish</text>
+    <text x="20" y="82" font-family="Consolas, monospace" font-size="11" fill="#8E92A8">Mistakes · Cliches · Fix</text>
+  </g>
+
+  <g transform="translate(648, 292)">
+    <rect width="200" height="106" rx="14" fill="#0B1224" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="Consolas, monospace" font-size="11" fill="#34D399">06 · OUTPUTS</text>
+    <text x="20" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F2FF">CMS &amp; Social Prep</text>
+    <text x="20" y="82" font-family="Consolas, monospace" font-size="11" fill="#8E92A8">WordPress · Telegram · TXT</text>
+  </g>
+
+  <!-- Waterfall LLM Bar -->
+  <g transform="translate(52, 444)">
+    <rect width="796" height="68" rx="12" fill="#080D1B" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="24" y="28" font-family="Consolas, monospace" font-size="11" letter-spacing="1.8" fill="#8E92A8">MULTI-PROVIDER MODEL WATERFALL</text>
+    <text x="24" y="50" font-family="Consolas, monospace" font-size="13" fill="#F5F2FF">Gemini 2.5 Flash  -&gt;  Groq (Llama 3.3)  -&gt;  OpenRouter  -&gt;  Local Ollama</text>
+    <rect x="650" y="18" width="126" height="32" rx="16" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="713" y="38" font-family="Consolas, monospace" font-size="11" fill="#38BDF8" text-anchor="middle">IN DEVELOPMENT</text>
+  </g>
+</svg>

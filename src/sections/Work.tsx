@@ -2,17 +2,17 @@ import React, { useState } from 'react';
 import '../styles/editorial.css';
 import type { ProjectCategory, ProjectDevelopmentStatus } from '../data/projects';
 import {
+  allProjects,
+  directoryProjects,
   featuredWorkEntries,
-  secondaryWorkEntries,
   type FeaturedWorkEntry,
-  type SecondaryWorkEntry,
   type ShowcaseProject,
 } from '../data/editorialContent';
+import { ProjectCard } from '../components/ProjectCard';
 import { Reveal } from '../components/editorial/Reveal';
 import { SectionIntro } from '../components/editorial/SectionIntro';
-import { GitHubIcon } from '../components/Icons';
 import { sounds } from '../utils/soundEffects';
-import { ArrowUpRight, ExternalLink, Link2 } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Layers } from 'lucide-react';
 
 interface WorkProps {
   onSelectProject: (project: ShowcaseProject) => void;
@@ -20,10 +20,9 @@ interface WorkProps {
 
 const statusToneMap: Record<ProjectDevelopmentStatus, string> = {
   Live: 'text-[#34D399] border-[#34D399]/35 bg-[#34D399]/10',
-  'Active Prototype': 'text-[#A66BFF] border-[#A66BFF]/35 bg-[#A66BFF]/10',
   'In Development': 'text-[#38BDF8] border-[#38BDF8]/35 bg-[#38BDF8]/10',
-  'Research & Concept': 'text-[#B8B8C8] border-white/20 bg-white/[0.04]',
-  'Archived / Reference': 'text-[#8E92A8] border-white/15 bg-white/[0.02]',
+  Prototype: 'text-[#A66BFF] border-[#A66BFF]/35 bg-[#A66BFF]/10',
+  Concept: 'text-[#B8B8C8] border-white/20 bg-white/[0.04]',
 };
 
 const renderStatusPill = (status: ProjectDevelopmentStatus) => (
@@ -38,9 +37,9 @@ const renderStatusPill = (status: ProjectDevelopmentStatus) => (
 const ProjectLinksBar: React.FC<{
   liveUrl?: string;
   liveLabel?: string;
-  linkPlaceholder?: string;
+  statusNote?: string;
   onOpenBrief: () => void;
-}> = ({ liveUrl, liveLabel, linkPlaceholder, onOpenBrief }) => (
+}> = ({ liveUrl, liveLabel, statusNote, onOpenBrief }) => (
   <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/[0.08]">
     <button
       type="button"
@@ -51,7 +50,7 @@ const ProjectLinksBar: React.FC<{
       onMouseEnter={() => sounds.playNavHover()}
       className="editorial-link text-xs sm:text-sm font-mono text-[#F5F2FF] hover:text-[#A66BFF] transition-colors cursor-pointer"
     >
-      <span>Open Project Showcase</span>
+      <span>Open Project Overview</span>
       <ArrowUpRight className="w-3.5 h-3.5" />
     </button>
 
@@ -65,13 +64,13 @@ const ProjectLinksBar: React.FC<{
         className="editorial-link text-xs font-mono text-[#B8B8C8] hover:text-white transition-colors"
       >
         <ExternalLink className="w-3.5 h-3.5 text-[#347DFF]" />
-        <span>{liveLabel || 'Visit Project'}</span>
+        <span>{liveLabel || 'Visit Live Site'}</span>
       </a>
     ) : (
-      linkPlaceholder && (
+      statusNote && (
         <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8E92A8]">
-          <Link2 className="w-3.5 h-3.5 text-[#38BDF8]/70" />
-          <span>{linkPlaceholder}</span>
+          <Layers className="w-3.5 h-3.5 text-[#38BDF8]/80" />
+          <span>{statusNote}</span>
         </span>
       )
     )}
@@ -81,17 +80,18 @@ const ProjectLinksBar: React.FC<{
 export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
   const [indexFilter, setIndexFilter] = useState<'All' | ProjectCategory>('All');
 
-  const secondaryCategories: Array<'All' | ProjectCategory> = [
+  const projectCategories: Array<'All' | ProjectCategory> = [
     'All',
-    'AI & Automation',
-    'Business & Ventures',
-    'Research & Experimentation',
+    'AI & Intelligent Systems',
+    'Software & Web Development',
+    'Business & Digital Commerce',
+    'Experiments & Concepts',
   ];
 
-  const filteredSecondary =
+  const displayedDirectoryProjects =
     indexFilter === 'All'
-      ? secondaryWorkEntries
-      : secondaryWorkEntries.filter((item) => item.category === indexFilter);
+      ? directoryProjects
+      : allProjects.filter((item) => item.category === indexFilter);
 
   const renderSpreadOne = (entry: FeaturedWorkEntry) => (
     <article key={entry.id} className="group py-14 sm:py-18 border-b border-white/[0.08] text-left">
@@ -144,27 +144,26 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
               onSelectProject(entry.modalProject);
             }
           }}
-          aria-label={`Open showcase for ${entry.title}`}
-          className="lg:col-span-7 rounded-2xl border border-white/[0.08] editorial-placeholder-frame editorial-image-reveal cursor-pointer min-h-[240px] sm:min-h-[340px] flex flex-col justify-between p-6 transition-colors hover:border-[#A66BFF]/45"
+          aria-label={`Open overview for ${entry.title}`}
+          className="lg:col-span-7 rounded-2xl border border-white/[0.08] editorial-placeholder-frame editorial-image-reveal cursor-pointer min-h-[260px] sm:min-h-[360px] flex flex-col justify-between p-6 transition-colors hover:border-[#A66BFF]/45 relative overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#38BDF8]">
-              {entry.index} // VISUAL STAGE
+          <img
+            src={entry.image}
+            alt={entry.imageAlt}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-90"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/85 via-[#050810]/20 to-transparent" />
+
+          <div className="relative z-10 flex items-center justify-between gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#38BDF8] bg-[#050810]/80 backdrop-blur-sm px-2.5 py-1 rounded border border-white/10">
+              {entry.index} // ARCHITECTURE
             </span>
-            <ArrowUpRight className="w-4 h-4 text-[#8E92A8] group-hover:text-white transition-colors" />
+            <ArrowUpRight className="w-4 h-4 text-[#F5F2FF] bg-[#050810]/70 rounded-full p-0.5" />
           </div>
 
-          <div className="my-auto py-8 flex flex-col items-start gap-2">
-            <span className="font-serif italic text-xl sm:text-2xl text-[#F5F2FF]/85">
-              {entry.title}
-            </span>
-            <span className="font-mono text-xs text-[#8E92A8]">
-              {entry.primaryPlaceholderLabel}
-            </span>
-          </div>
-
-          <span className="self-start font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F2FF]/80 bg-[#050810]/75 backdrop-blur-sm px-2.5 py-1 rounded border border-white/10">
-            Click to Open Project Showcase
+          <span className="relative z-10 self-start font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F2FF] bg-[#050810]/85 backdrop-blur-sm px-3 py-1.5 rounded border border-white/15">
+            Inspect Pipeline Details
           </span>
         </div>
 
@@ -183,27 +182,38 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
                 onSelectProject(entry.modalProject);
               }
             }}
-            aria-label={`Open secondary visual placeholder for ${entry.title}`}
-            className="flex-1 rounded-2xl border border-white/[0.08] editorial-placeholder-frame editorial-image-reveal cursor-pointer min-h-[180px] flex flex-col justify-between p-5 transition-colors hover:border-[#A66BFF]/45"
+            aria-label={`Open topology view for ${entry.title}`}
+            className="flex-1 rounded-2xl border border-white/[0.08] editorial-placeholder-frame editorial-image-reveal cursor-pointer min-h-[200px] flex flex-col justify-between p-5 transition-colors hover:border-[#A66BFF]/45 relative overflow-hidden"
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E92A8]">
-              SECONDARY FRAME
+            {entry.secondaryImage && (
+              <>
+                <img
+                  src={entry.secondaryImage}
+                  alt={entry.secondaryLabel || entry.title}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/85 via-[#050810]/20 to-transparent" />
+              </>
+            )}
+            <span className="relative z-10 self-start font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2FF] bg-[#050810]/80 px-2.5 py-1 rounded border border-white/10">
+              WORKFLOW VIEW
             </span>
-            <span className="font-mono text-xs text-[#B8B8C8]">
-              {entry.secondaryPlaceholderLabel || 'Secondary Visual Placeholder'}
+            <span className="relative z-10 font-mono text-xs text-[#E2E8F0]">
+              {entry.secondaryLabel || 'Sequential Agent Roles'}
             </span>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[#080D1B]/50 p-4 flex items-center gap-4">
-            <div className="w-20 h-14 sm:w-24 sm:h-16 rounded-lg border border-white/10 editorial-placeholder-frame flex items-center justify-center shrink-0">
-              <span className="font-mono text-xs text-[#38BDF8]">{entry.index}</span>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#080D1B]/65 p-4 flex items-center gap-4">
+            <div className="w-16 h-14 rounded-lg border border-[#38BDF8]/30 bg-[#050810] flex items-center justify-center shrink-0">
+              <span className="font-mono text-sm font-semibold text-[#38BDF8]">{entry.index}</span>
             </div>
             <div>
               <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#38BDF8]">
-                PROJECT PLACEHOLDER
+                IMPLEMENTATION SCOPE
               </div>
               <p className="text-xs text-[#B8B8C8] mt-1 leading-relaxed">
-                {entry.identityPlaceholderLabel || 'Placeholder block ready for future visual assets.'}
+                {entry.identityCaption || entry.subtitle}
               </p>
             </div>
           </div>
@@ -232,7 +242,7 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
 
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] block mb-2">
-            CONTRIBUTION PLACEHOLDER
+            MY CONTRIBUTION
           </span>
           <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
             {entry.contribution}
@@ -243,7 +253,7 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
       <ProjectLinksBar
         liveUrl={entry.liveUrl}
         liveLabel={entry.liveLabel}
-        linkPlaceholder={entry.linkPlaceholder}
+        statusNote={entry.statusNote}
         onOpenBrief={() => onSelectProject(entry.modalProject)}
       />
     </article>
@@ -295,7 +305,7 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
 
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] block mb-1.5">
-                CONTRIBUTION PLACEHOLDER
+                MY CONTRIBUTION
               </span>
               <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
                 {entry.contribution}
@@ -317,12 +327,12 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
           <ProjectLinksBar
             liveUrl={entry.liveUrl}
             liveLabel={entry.liveLabel}
-            linkPlaceholder={entry.linkPlaceholder}
+            statusNote={entry.statusNote}
             onOpenBrief={() => onSelectProject(entry.modalProject)}
           />
         </div>
 
-        {/* Right Visual Placeholder Stage */}
+        {/* Right Visual Stage */}
         <div className="lg:col-span-7">
           <div
             onClick={() => {
@@ -338,27 +348,26 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
                 onSelectProject(entry.modalProject);
               }
             }}
-            aria-label={`Open showcase for ${entry.title}`}
-            className="rounded-2xl border border-[#A66BFF]/25 editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[4/3] p-6 sm:p-8 flex flex-col justify-between transition-colors hover:border-[#A66BFF]/55"
+            aria-label={`Open overview for ${entry.title}`}
+            className="rounded-2xl border border-[#A66BFF]/25 editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[16/10] p-6 sm:p-8 flex flex-col justify-between transition-colors hover:border-[#A66BFF]/55 relative overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A66BFF] bg-[#050810]/80 px-2.5 py-1 rounded border border-[#A66BFF]/30">
+            <img
+              src={entry.image}
+              alt={entry.imageAlt}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-95"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/80 via-transparent to-[#050810]/30" />
+
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A66BFF] bg-[#050810]/85 backdrop-blur-sm px-2.5 py-1 rounded border border-[#A66BFF]/30">
                 {entry.category}
               </span>
-              <ArrowUpRight className="w-4 h-4 text-[#8E92A8] group-hover:text-white transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-[#F5F2FF]" />
             </div>
 
-            <div className="my-auto flex flex-col items-start gap-2">
-              <span className="font-serif italic text-2xl sm:text-3xl text-[#F5F2FF]/90">
-                {entry.title}
-              </span>
-              <span className="font-mono text-xs text-[#8E92A8]">
-                {entry.primaryPlaceholderLabel}
-              </span>
-            </div>
-
-            <span className="self-start font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F2FF]/80 bg-[#050810]/75 px-2.5 py-1 rounded border border-white/10">
-              Click to Open Project Showcase
+            <span className="relative z-10 self-start font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F2FF] bg-[#050810]/85 backdrop-blur-sm px-3 py-1.5 rounded border border-white/15">
+              Click to Explore Project
             </span>
           </div>
         </div>
@@ -366,51 +375,14 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
     </article>
   );
 
-  const renderSpreadThree = (entry: FeaturedWorkEntry) => (
-    <article key={entry.id} className="group py-14 sm:py-18 border-b border-white/[0.08] text-left">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Left Visual Placeholder Composition */}
-        <div className="lg:col-span-6 order-2 lg:order-1">
-          <div className="grid grid-cols-12 gap-4 items-end">
-            <div
-              onClick={() => {
-                sounds.playButtonClick();
-                onSelectProject(entry.modalProject);
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  sounds.playButtonClick();
-                  onSelectProject(entry.modalProject);
-                }
-              }}
-              aria-label={`Open showcase for ${entry.title}`}
-              className="col-span-8 rounded-2xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[3/4] p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-[#347DFF]/50"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#347DFF]">
-                  {entry.index}
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-[#8E92A8] group-hover:text-white transition-colors" />
-              </div>
-
-              <div className="my-auto space-y-2">
-                <div className="font-serif italic text-xl sm:text-2xl text-[#F5F2FF]/90">
-                  {entry.title}
-                </div>
-                <div className="font-mono text-[11px] text-[#8E92A8]">
-                  {entry.primaryPlaceholderLabel}
-                </div>
-              </div>
-
-              <span className="self-start font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8B8C8]">
-                Open Showcase
-              </span>
-            </div>
-
-            <div className="col-span-4 space-y-3">
+  const renderSpreadThree = (entry: FeaturedWorkEntry) => {
+    const isPortraitPrimary = entry.image.includes('literate-guacamole');
+    return (
+      <article key={entry.id} className="group py-14 sm:py-18 border-b border-white/[0.08] text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Visual Composition */}
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <div className="grid grid-cols-12 gap-4 items-end">
               <div
                 onClick={() => {
                   sounds.playButtonClick();
@@ -425,92 +397,144 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
                     onSelectProject(entry.modalProject);
                   }
                 }}
-                aria-label={`Open secondary visual placeholder for ${entry.title}`}
-                className="rounded-xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[4/3] p-3 flex items-end"
+                aria-label={`Open overview for ${entry.title}`}
+                className="col-span-8 rounded-2xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[3/4] p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-[#347DFF]/50 relative overflow-hidden"
               >
-                <span className="font-mono text-[10px] text-[#8E92A8]">
-                  {entry.secondaryPlaceholderLabel || 'Detail Frame'}
+                <img
+                  src={entry.image}
+                  alt={entry.imageAlt}
+                  loading="lazy"
+                  className={`absolute inset-0 w-full h-full object-cover ${
+                    isPortraitPrimary ? 'object-top' : 'object-center'
+                  }`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/85 via-transparent to-[#050810]/30" />
+
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#347DFF] bg-[#050810]/80 px-2 py-0.5 rounded border border-white/10">
+                    {entry.index}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#F5F2FF]" />
+                </div>
+
+                <span className="relative z-10 self-start font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F2FF] bg-[#050810]/85 px-2.5 py-1 rounded border border-white/15">
+                  Open Overview
                 </span>
               </div>
-              <p className="font-mono text-[10px] leading-relaxed text-[#8E92A8] uppercase tracking-wider">
-                {entry.identityPlaceholderLabel || 'Placeholder caption'}
+
+              <div className="col-span-4 space-y-3">
+                <div
+                  onClick={() => {
+                    sounds.playButtonClick();
+                    onSelectProject(entry.modalProject);
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      sounds.playButtonClick();
+                      onSelectProject(entry.modalProject);
+                    }
+                  }}
+                  aria-label={`Open lookbook detail for ${entry.title}`}
+                  className="rounded-xl border border-white/[0.1] editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[4/3] p-3 flex items-end relative overflow-hidden"
+                >
+                  {entry.secondaryImage && (
+                    <>
+                      <img
+                        src={entry.secondaryImage}
+                        alt={entry.secondaryLabel || entry.title}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover object-center"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/80 via-transparent to-transparent" />
+                    </>
+                  )}
+                  <span className="relative z-10 font-mono text-[10px] text-[#F5F2FF]">
+                    Lookbook
+                  </span>
+                </div>
+                <p className="font-mono text-[10px] leading-relaxed text-[#8E92A8] tracking-wider">
+                  {entry.identityCaption || entry.subtitle}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Narrative Column */}
+          <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-mono text-xs text-[#347DFF] tracking-[0.2em]">
+                {entry.index}
+              </span>
+              <span className="text-white/20">/</span>
+              <span className="font-mono text-xs uppercase tracking-wider text-[#8E92A8]">
+                {entry.category}
+              </span>
+              {renderStatusPill(entry.status)}
+            </div>
+
+            <div>
+              <h3 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F5F2FF]">
+                {entry.title}
+              </h3>
+              <p className="font-serif italic text-lg sm:text-xl text-[#B8B8C8] mt-1">
+                {entry.subtitle}
               </p>
             </div>
+
+            <div className="space-y-4 pt-2 border-t border-white/[0.08]">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E92A8] block mb-1.5">
+                  OVERVIEW
+                </span>
+                <p className="text-xs sm:text-sm text-[#F5F2FF] leading-relaxed">
+                  {entry.overview}
+                </p>
+              </div>
+
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E92A8] block mb-1.5">
+                  PROBLEM / OPPORTUNITY
+                </span>
+                <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                  {entry.problemOrOpportunity}
+                </p>
+              </div>
+
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] block mb-1.5">
+                  MY CONTRIBUTION
+                </span>
+                <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                  {entry.contribution}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {entry.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="text-[11px] font-mono px-2.5 py-1 rounded border border-white/[0.08] text-[#8E92A8]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <ProjectLinksBar
+              liveUrl={entry.liveUrl}
+              liveLabel={entry.liveLabel}
+              statusNote={entry.statusNote}
+              onOpenBrief={() => onSelectProject(entry.modalProject)}
+            />
           </div>
         </div>
-
-        {/* Right Narrative Column */}
-        <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs text-[#347DFF] tracking-[0.2em]">
-              {entry.index}
-            </span>
-            <span className="text-white/20">/</span>
-            <span className="font-mono text-xs uppercase tracking-wider text-[#8E92A8]">
-              {entry.category}
-            </span>
-            {renderStatusPill(entry.status)}
-          </div>
-
-          <div>
-            <h3 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F5F2FF]">
-              {entry.title}
-            </h3>
-            <p className="font-serif italic text-lg sm:text-xl text-[#B8B8C8] mt-1">
-              {entry.subtitle}
-            </p>
-          </div>
-
-          <div className="space-y-4 pt-2 border-t border-white/[0.08]">
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E92A8] block mb-1.5">
-                OVERVIEW
-              </span>
-              <p className="text-xs sm:text-sm text-[#F5F2FF] leading-relaxed">
-                {entry.overview}
-              </p>
-            </div>
-
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E92A8] block mb-1.5">
-                PROBLEM / OPPORTUNITY
-              </span>
-              <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
-                {entry.problemOrOpportunity}
-              </p>
-            </div>
-
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] block mb-1.5">
-                CONTRIBUTION PLACEHOLDER
-              </span>
-              <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
-                {entry.contribution}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {entry.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="text-[11px] font-mono px-2.5 py-1 rounded border border-white/[0.08] text-[#8E92A8]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <ProjectLinksBar
-            liveUrl={entry.liveUrl}
-            liveLabel={entry.liveLabel}
-            linkPlaceholder={entry.linkPlaceholder}
-            onOpenBrief={() => onSelectProject(entry.modalProject)}
-          />
-        </div>
-      </div>
-    </article>
-  );
+      </article>
+    );
+  };
 
   return (
     <section
@@ -521,17 +545,17 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
         <SectionIntro
           index="02"
           label="WORK"
-          titlePrefix="Ideas, experiments and"
-          titleEmphasis="things I've built."
-          subtitle="Selected initiatives across human-centered exploration, creative software, and made-to-order commerce—followed by a compact index of supporting systems."
+          titlePrefix="Projects, ventures and"
+          titleEmphasis="systems I've built."
+          subtitle="Selected software builds, live digital properties, apparel commerce, and early technical experiments—organized transparently by category and current stage."
           rightMeta={
             <span className="font-mono text-[11px] text-[#8E92A8] tracking-wider uppercase">
-              3 Featured · {secondaryWorkEntries.length} Indexed
+              {featuredWorkEntries.length} Featured · {directoryProjects.length} Directory
             </span>
           }
         />
 
-        {/* Featured Asymmetric Spreads */}
+        {/* Featured Editorial Spreads */}
         <div>
           {featuredWorkEntries.map((entry, idx) => (
             <Reveal key={entry.id} delayMs={idx * 60}>
@@ -544,24 +568,29 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
           ))}
         </div>
 
-        {/* Curated Compact Secondary Project Index */}
+        {/* Complete Project Directory */}
         <Reveal delayMs={80}>
           <div className="pt-16 sm:pt-20 text-left">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10">
               <div>
                 <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#A66BFF] block mb-1">
-                  COMPACT PROJECT INDEX
+                  COMPLETE PROJECT DIRECTORY
                 </span>
                 <h3 className="text-xl sm:text-2xl font-semibold text-[#F5F2FF] tracking-tight">
-                  Supporting explorations &amp;{' '}
+                  Ventures, web properties &amp;{' '}
                   <span className="font-serif italic font-normal text-[#B8B8C8]">
-                    working models
+                    experiments by category
                   </span>
                 </h3>
+                <p className="text-xs font-mono text-[#8E92A8] mt-1">
+                  {indexFilter === 'All'
+                    ? `Showing ${directoryProjects.length} additional ventures & prototypes (${allProjects.length} total across categories)`
+                    : `Showing all ${displayedDirectoryProjects.length} project${displayedDirectoryProjects.length === 1 ? '' : 's'} in ${indexFilter}`}
+                </p>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {secondaryCategories.map((cat) => {
+                {projectCategories.map((cat) => {
                   const isActive = indexFilter === cat;
                   return (
                     <button
@@ -572,10 +601,11 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
                         setIndexFilter(cat);
                       }}
                       onMouseEnter={() => sounds.playNavHover()}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer border ${isActive
-                        ? 'bg-[#080D1B] text-[#F5F2FF] border-[#A66BFF]/60'
-                        : 'bg-transparent text-[#8E92A8] border-white/[0.08] hover:text-[#F5F2FF] hover:border-white/20'
-                        }`}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
+                        isActive
+                          ? 'bg-[#080D1B] text-[#F5F2FF] border-[#A66BFF]/60'
+                          : 'bg-transparent text-[#8E92A8] border-white/[0.08] hover:text-[#F5F2FF] hover:border-white/20'
+                      }`}
                     >
                       {cat}
                     </button>
@@ -584,88 +614,14 @@ export const Work: React.FC<WorkProps> = ({ onSelectProject }) => {
               </div>
             </div>
 
-            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              {filteredSecondary.map((item: SecondaryWorkEntry) => (
-                <div
-                  key={item.id}
-                  onMouseEnter={() => sounds.playCardHover()}
-                  className="py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center group"
-                >
-                  {/* Visual + Title */}
-                  <div className="lg:col-span-4 flex items-center gap-4">
-                    <div className="w-16 h-12 rounded-lg overflow-hidden border border-white/10 bg-[#080D1B] shrink-0">
-                      <img
-                        src={item.visual}
-                        alt={item.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-[11px] font-mono text-[#8E92A8]">
-                        <span className="text-[#A66BFF]">{item.index}</span>
-                        <span>·</span>
-                        <span className="truncate">{item.category}</span>
-                      </div>
-                      <h4 className="text-base sm:text-lg font-semibold text-[#F5F2FF] group-hover:text-white transition-colors truncate">
-                        {item.title}
-                      </h4>
-                    </div>
-                  </div>
-
-                  {/* Summary & Contribution */}
-                  <div className="lg:col-span-5 space-y-1">
-                    <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
-                      {item.summary}
-                    </p>
-                    <p className="text-[11px] font-mono text-[#8E92A8]">
-                      Contribution: {item.contribution}
-                    </p>
-                  </div>
-
-                  {/* Status + Links */}
-                  <div className="lg:col-span-3 flex flex-wrap lg:flex-col lg:items-end justify-between gap-3">
-                    {renderStatusPill(item.status)}
-
-                    <div className="flex items-center gap-4">
-                      <a
-                        href={item.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Example preview URL for ${item.title}`}
-                        onClick={() => sounds.playNavClick()}
-                        className="text-xs font-mono text-[#8E92A8] hover:text-white transition-colors inline-flex items-center gap-1"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 text-[#347DFF]" />
-                        <span>Demo</span>
-                      </a>
-
-                      <a
-                        href={item.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Example GitHub repository for ${item.title}`}
-                        onClick={() => sounds.playNavClick()}
-                        className="text-xs font-mono text-[#8E92A8] hover:text-white transition-colors inline-flex items-center gap-1"
-                      >
-                        <GitHubIcon className="w-3.5 h-3.5 text-[#A66BFF]" />
-                        <span>Repo</span>
-                      </a>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          sounds.playButtonClick();
-                          onSelectProject(item.modalProject);
-                        }}
-                        className="editorial-link text-xs font-mono text-[#A66BFF] hover:text-white transition-colors cursor-pointer"
-                      >
-                        <span>Brief</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {displayedDirectoryProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  variant="full"
+                  onSelect={onSelectProject}
+                />
               ))}
             </div>
           </div>

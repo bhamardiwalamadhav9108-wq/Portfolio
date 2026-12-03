@@ -62,7 +62,7 @@ export const Contact: React.FC = () => {
           label="CONTACT"
           titlePrefix="Let's build something"
           titleEmphasis="meaningful."
-          subtitle="Open to thoughtful conversations around business development, AI workflows, product experiments, and interdisciplinary collaborations."
+          subtitle="Open to conversations around AI-native web development, multi-agent automation, product builds, and digital commerce collaborations."
         />
 
         <Reveal>

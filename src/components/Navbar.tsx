@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             <span className="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F2FF] group-hover:text-white transition-colors leading-tight">
               {navigationData.brand.name}
             </span>
-            <span className="text-[9px] sm:text-[10px] font-mono tracking-wider text-[#A66BFF] uppercase mt-0.5">
+            <span className="text-[8.5px] sm:text-[10px] font-mono tracking-[0.06em] sm:tracking-wider text-[#A66BFF] uppercase mt-0.5 leading-tight whitespace-nowrap">
               {navigationData.brand.descriptor}
             </span>
           </div>

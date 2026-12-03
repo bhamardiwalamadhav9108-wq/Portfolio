@@ -12,7 +12,8 @@ interface FeaturedProjectsProps {
 export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProject }) => {
   const featuredProjects = projectsData
     .filter((p) => p.isFeatured && p.isVisible)
-    .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0));
+    .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0))
+    .slice(0, 3);
 
   const handleExploreAll = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();

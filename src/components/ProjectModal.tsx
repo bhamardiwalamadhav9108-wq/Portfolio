@@ -3,7 +3,6 @@ import '../styles/editorial.css';
 import type { ProjectDevelopmentStatus } from '../data/projects';
 import type { ShowcaseDetailContent, ShowcaseProject } from '../data/editorialContent';
 import { sounds } from '../utils/soundEffects';
-import { GitHubIcon } from './Icons';
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,7 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Link2,
+  Layers,
   X,
 } from 'lucide-react';
 
@@ -30,17 +29,17 @@ const getStatusStyle = (status: ProjectDevelopmentStatus) => {
         dotClass: 'bg-[#34D399]',
         badgeClass: 'text-[#34D399] bg-[#34D399]/10 border-[#34D399]/35',
       };
-    case 'Active Prototype':
-      return {
-        dotClass: 'bg-[#A66BFF]',
-        badgeClass: 'text-[#A66BFF] bg-[#A66BFF]/10 border-[#A66BFF]/35',
-      };
     case 'In Development':
       return {
         dotClass: 'bg-[#38BDF8]',
         badgeClass: 'text-[#38BDF8] bg-[#38BDF8]/10 border-[#38BDF8]/35',
       };
-    case 'Research & Concept':
+    case 'Prototype':
+      return {
+        dotClass: 'bg-[#A66BFF]',
+        badgeClass: 'text-[#A66BFF] bg-[#A66BFF]/10 border-[#A66BFF]/35',
+      };
+    case 'Concept':
     default:
       return {
         dotClass: 'bg-[#B8B8C8]',
@@ -55,76 +54,39 @@ function buildFallbackShowcase(project: ShowcaseProject, projectIndex: number): 
 
   return {
     projectNumber: num,
-    subtitle: project.tagline || 'Placeholder Subtitle — Lorem Ipsum Dolor Sit Amet',
-    shortDescription:
-      project.description ||
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    overviewHeading: 'Overview Placeholder Heading',
-    overviewParagraphs: [
-      project.description ||
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-    ],
-    contextHeading: 'Project Context & Idea Placeholder',
-    contextLead:
-      project.caseStudy?.challenge ||
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.',
+    subtitle: project.tagline,
+    shortDescription: project.description,
+    overviewHeading: 'Project Overview',
+    overviewParagraphs: [project.description],
+    contextHeading: 'Problem & Opportunity',
+    contextLead: project.caseStudy?.challenge || project.problemOrOpportunity,
     contextParagraphs: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.',
-      'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit.',
-    ],
-    approachHeading: 'Development & Design Approach Placeholder',
-    approachIntro:
-      project.caseStudy?.solution ||
-      'Placeholder text describing design process, software architecture, and technical experiments.',
-    approachPillars: [
-      {
-        index: '01',
-        title: 'Placeholder Pillar One',
-        body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.',
-      },
-      {
-        index: '02',
-        title: 'Placeholder Pillar Two',
-        body: 'Cras ultricies ligula sed magna dictum porta. Nulla porttitor accumsan tincidunt.',
-      },
-      {
-        index: '03',
-        title: 'Placeholder Pillar Three',
-        body: 'Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Mauris blandit aliquet elit.',
-      },
-    ],
-    galleryHeading: 'Visual Showcase',
+      project.caseStudy?.solution || project.contribution,
+    ].filter(Boolean),
+    approachHeading: 'Approach & Scope',
+    approachIntro: project.contribution,
+    approachPillars: (project.caseStudy?.keyHighlights || []).map((item, idx) => ({
+      index: String(idx + 1).padStart(2, '0'),
+      title: `Key Focus ${idx + 1}`,
+      body: item,
+    })),
+    galleryHeading: 'Visual Overview',
     galleryItems: [
       {
-        label: 'Visual Frame 01 — Primary View',
-        caption: project.image
-          ? `Visual asset for ${project.name}.`
-          : 'Placeholder caption — Replace with primary interface visual.',
+        label: project.name,
+        caption: project.imageAlt || project.tagline,
         aspect: 'wide',
         src: project.image || undefined,
       },
-      {
-        label: 'Visual Frame 02 — Detail Study',
-        caption: 'Placeholder caption — Secondary system detail block.',
-        aspect: 'square',
-      },
-      {
-        label: 'Visual Frame 03 — Extended View',
-        caption: 'Placeholder caption — Additional visual showcase placeholder.',
-        aspect: 'wide',
-      },
     ],
-    additionalHeading: 'Notes & Future Iterations',
-    additionalQuote:
-      '“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.”',
+    additionalHeading: 'Current Status & Notes',
+    additionalQuote: `“${project.tagline}”`,
     additionalNotes: [
       project.caseStudy?.sustainabilityAspect ||
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec odio. Quisque volutpat mattis eros.',
-      'Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum.',
+        `Current stage: ${project.status} under ${project.category}.`,
     ],
     externalLink: liveUrl ? { url: liveUrl, label: `Visit ${project.name}` } : null,
-    linkPlaceholderNote: liveUrl ? undefined : 'Placeholder for future link',
+    statusNote: liveUrl ? undefined : `Stage: ${project.status} (No public URL)`,
   };
 }
 
@@ -280,6 +242,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const statusStyle = getStatusStyle(project.status);
   const externalUrl = detail.externalLink?.url || project.liveDeployment?.url;
   const externalLabel = detail.externalLink?.label || `Visit ${project.name}`;
+  const isPortraitHero = project.image.includes('literate-guacamole');
 
   return (
     <div
@@ -287,9 +250,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
-      className={`editorial-showcase-backdrop ${isClosing ? 'is-closing' : ''} fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-[#050810]/95 backdrop-blur-2xl`}
+      className={`editorial-showcase-backdrop ${isClosing ? 'is-closing' : ''} fixed inset-0 z-[60] overflow-y-auto overflow-x-hidden bg-[#050810]/[0.98] backdrop-blur-2xl`}
     >
-      {/* Restrained top ambient glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-gradient-to-b from-[#A66BFF]/[0.08] via-[#347DFF]/[0.04] to-transparent"
@@ -401,7 +363,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 {detail.shortDescription}
               </p>
 
-              {/* G. Primary External Link / Placeholder in Header */}
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 {externalUrl ? (
                   <a
@@ -418,63 +379,48 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </a>
                 ) : (
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono text-[#B8B8C8] bg-[#080D1B] border border-white/10">
-                    <Link2 className="w-3.5 h-3.5 text-[#38BDF8]" />
-                    <span>{detail.linkPlaceholderNote || 'Placeholder for future link'}</span>
+                    <Layers className="w-3.5 h-3.5 text-[#38BDF8]" />
+                    <span>{detail.statusNote || `${project.status} — Local / Internal Build`}</span>
                   </span>
-                )}
-
-                {project.github && (
-                  <a
-                    href={project.github.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => sounds.playButtonClick()}
-                    className="editorial-link text-xs font-mono text-[#B8B8C8] hover:text-white"
-                  >
-                    <GitHubIcon className="w-4 h-4 text-[#A66BFF]" />
-                    <span>{project.github.repoName}</span>
-                  </a>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Prominent Hero Visual / Placeholder */}
-          <div className="rounded-2xl border border-white/[0.1] overflow-hidden editorial-placeholder-frame aspect-[16/8] sm:aspect-[21/9] flex flex-col justify-between p-6 sm:p-10 relative">
+          {/* Prominent Hero Visual */}
+          <div className="rounded-2xl border border-white/[0.1] overflow-hidden editorial-placeholder-frame aspect-[16/10] max-h-[560px] w-full flex flex-col justify-between p-5 sm:p-8 relative">
             {project.image ? (
               <>
                 <img
                   src={project.image}
-                  alt={project.name}
-                  className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+                  alt={project.imageAlt || project.name}
+                  className={`absolute inset-0 w-full h-full ${
+                    isPortraitHero ? 'object-cover object-top' : 'object-cover object-center'
+                  }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/85 via-[#050810]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#050810]/35 via-transparent to-[#050810]/30" />
               </>
             ) : null}
 
             <div className="relative z-10 flex items-center justify-between gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A66BFF] bg-[#050810]/75 px-3 py-1 rounded border border-white/10">
-                {project.image ? 'FEATURED VISUAL' : 'HERO VISUAL PLACEHOLDER'}
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A66BFF] bg-[#050810]/85 px-3 py-1 rounded border border-white/10">
+                PROJECT VISUAL
               </span>
-              <span className="font-mono text-[11px] text-[#8E92A8]">
+              <span className="font-mono text-[11px] text-[#B8B8C8] bg-[#050810]/80 px-2.5 py-1 rounded border border-white/10">
                 {detail.projectNumber} · {project.category}
               </span>
             </div>
 
-            <div className="relative z-10 mt-auto pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
+            {!project.image && (
+              <div className="relative z-10 mt-auto pt-12">
                 <p className="font-serif italic text-xl sm:text-2xl text-[#F5F2FF]">
-                  {project.image
-                    ? project.name
-                    : `Primary Visual Stage — ${project.name}`}
+                  {project.name}
                 </p>
-                <p className="font-mono text-xs text-[#8E92A8] mt-1">
-                  {project.image
-                    ? project.tagline
-                    : 'Placeholder frame reserved for hero product visual or interface screenshot.'}
+                <p className="font-mono text-xs text-[#B8B8C8] mt-1">
+                  {project.tagline}
                 </p>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
@@ -573,7 +519,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           {project.technologies.length > 0 && (
             <div className="pt-8 flex flex-wrap items-center gap-2">
               <span className="font-mono text-[11px] uppercase tracking-wider text-[#8E92A8] mr-2">
-                Stack Placeholders:
+                Technologies &amp; Stack:
               </span>
               {project.technologies.map((tech) => (
                 <span
@@ -599,18 +545,23 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </h3>
             </div>
             <span className="font-mono text-xs text-[#8E92A8]">
-              Asymmetric Editorial Gallery
+              Visual Overview
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {detail.galleryItems.map((item, idx) => {
+              const total = detail.galleryItems.length;
               const spanClass =
-                idx === 0
-                  ? 'lg:col-span-7 min-h-[260px] sm:min-h-[360px]'
-                  : idx === 1
-                    ? 'lg:col-span-5 min-h-[260px] sm:min-h-[360px]'
-                    : 'lg:col-span-12 min-h-[220px] sm:min-h-[300px]';
+                total === 1
+                  ? 'lg:col-span-12 min-h-[280px] sm:min-h-[400px]'
+                  : idx === 0
+                    ? 'lg:col-span-7 min-h-[260px] sm:min-h-[360px]'
+                    : idx === 1
+                      ? 'lg:col-span-5 min-h-[260px] sm:min-h-[360px]'
+                      : 'lg:col-span-12 min-h-[240px] sm:min-h-[320px]';
+
+              const isPortrait = Boolean(item.src?.includes('literate-guacamole'));
 
               return (
                 <figure
@@ -622,23 +573,25 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       <img
                         src={item.src}
                         alt={item.label}
-                        className="absolute inset-0 w-full h-full object-cover opacity-80"
+                        className={`absolute inset-0 w-full h-full object-cover ${
+                          isPortrait ? 'object-top' : 'object-center'
+                        } opacity-90`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/85 via-[#050810]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/90 via-[#050810]/20 to-transparent" />
                     </>
                   ) : null}
 
                   <div className="relative z-10 flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] bg-[#050810]/75 px-2.5 py-1 rounded border border-white/10">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A66BFF] bg-[#050810]/85 px-2.5 py-1 rounded border border-white/10">
                       {item.label}
                     </span>
-                    <span className="font-mono text-[10px] text-[#8E92A8]">
+                    <span className="font-mono text-[10px] text-[#B8B8C8] bg-[#050810]/75 px-2 py-0.5 rounded">
                       0{idx + 1}
                     </span>
                   </div>
 
                   <figcaption className="relative z-10 mt-auto pt-12">
-                    <p className="text-xs sm:text-sm text-[#B8B8C8] max-w-xl">
+                    <p className="text-xs sm:text-sm text-[#E2E8F0] max-w-xl">
                       {item.caption}
                     </p>
                   </figcaption>
@@ -648,7 +601,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
         </section>
 
-        {/* F. ADDITIONAL PLACEHOLDER SECTION + G. EXTERNAL LINK BAR */}
+        {/* F. ADDITIONAL NOTES + G. EXTERNAL LINK BAR */}
         <section className="py-14 sm:py-20 border-b border-white/[0.08]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 space-y-4">
@@ -675,14 +628,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 ))}
               </div>
 
-              {/* G. External Project Link Block */}
               <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E92A8] block">
-                    EXTERNAL PROJECT LINK
+                    {externalUrl ? 'LIVE DEPLOYMENT' : 'PROJECT STAGE'}
                   </span>
                   <span className="text-xs sm:text-sm font-mono text-[#F5F2FF] mt-1 block break-all">
-                    {externalUrl || detail.linkPlaceholderNote || 'Placeholder for future link'}
+                    {externalUrl || detail.statusNote || `${project.status} — Internal Build`}
                   </span>
                 </div>
 
@@ -704,10 +656,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
         </section>
 
-        {/* H. PROJECT NAVIGATION (PREVIOUS / RETURN TO WORK / NEXT) */}
+        {/* H. PROJECT NAVIGATION */}
         <nav aria-label="Project showcase navigation" className="pt-12 sm:pt-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-            {/* Previous Project */}
             <div className="flex justify-start">
               {prevProject ? (
                 <button
@@ -732,7 +683,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               )}
             </div>
 
-            {/* Return to Work */}
             <div className="flex md:justify-center">
               <button
                 type="button"
@@ -747,7 +697,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </button>
             </div>
 
-            {/* Next Project */}
             <div className="flex md:justify-end">
               {nextProject ? (
                 <button

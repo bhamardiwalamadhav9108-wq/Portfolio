@@ -9,20 +9,20 @@ interface FocusArea {
 
 const focusAreas: FocusArea[] = [
   {
-    title: 'AI-Native Development',
-    subtitle: 'Intelligent Systems · AI Integration',
+    title: 'AI-Native Web Development',
+    subtitle: 'Full-Stack Apps · Modern Frontends',
   },
   {
     title: 'Multi-Agent Workflows',
-    subtitle: 'Automation · Orchestration · Research',
+    subtitle: 'Editorial Pipelines · Research · Automation',
   },
   {
-    title: 'Sustainable Businesses',
-    subtitle: 'Business Models · Digital Innovation',
+    title: 'Digital Commerce & Ops',
+    subtitle: 'Storefronts · Brand Building · BOM Costing',
   },
   {
-    title: 'Digital Experiences',
-    subtitle: 'Web Development · Product Building',
+    title: 'Applied Exploration',
+    subtitle: 'Canvas Kinematics · 3D UI · Systems',
   },
 ];
 
@@ -44,31 +44,24 @@ export const CurrentFocus: React.FC = () => {
 
         {/* Four Focus Items in a Single Horizontal Arrangement Across Viewport */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-white/[0.12]">
-          {focusAreas.map((area: FocusArea, index: number) => {
-
-            return (
-              <div
-                key={area.title}
-                onMouseEnter={() => sounds.playNavHover()}
-                className={`flex items-center gap-3 text-left group transition-transform hover:-translate-y-0.5 duration-200 ${index > 0 ? 'lg:pl-6 xl:pl-8' : ''
-                  }`}
-              >
-                {/* Small Icon matching Image 2 */}
-                <div className="text-[#A66BFF] group-hover:text-white transition-colors shrink-0">
-                </div>
-
-                {/* Content: Heading & Supporting Label */}
-                <div className="flex flex-col min-w-0">
-                  <h3 className="text-xs sm:text-[13px] font-semibold text-[#F5F2FF] group-hover:text-white transition-colors truncate">
-                    {area.title}
-                  </h3>
-                  <p className="text-[10px] sm:text-[11px] font-mono text-[#8E92A8] mt-0.5 leading-snug truncate">
-                    {area.subtitle}
-                  </p>
-                </div>
+          {focusAreas.map((area: FocusArea, index: number) => (
+            <div
+              key={area.title}
+              onMouseEnter={() => sounds.playNavHover()}
+              className={`flex items-center gap-3 text-left group transition-transform hover:-translate-y-0.5 duration-200 ${
+                index > 0 ? 'lg:pl-6 xl:pl-8' : ''
+              }`}
+            >
+              <div className="flex flex-col min-w-0">
+                <h3 className="text-xs sm:text-[13px] font-semibold text-[#F5F2FF] group-hover:text-white transition-colors truncate">
+                  {area.title}
+                </h3>
+                <p className="text-[10px] sm:text-[11px] font-mono text-[#8E92A8] mt-0.5 leading-snug truncate">
+                  {area.subtitle}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
 
       </div>

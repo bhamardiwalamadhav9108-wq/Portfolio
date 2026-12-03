@@ -22,24 +22,27 @@ export const Hero: React.FC = () => {
           <div className="w-full lg:max-w-xl xl:max-w-2xl flex flex-col items-start text-left z-10 shrink-0 lg:translate-y-8">
             {/* Section Eyebrow Label */}
             <div className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#8E92A8] mb-3 sm:mb-4">
-              // PERSONAL PORTFOLIO
+              // AI-NATIVE DEVELOPER &amp; BUILDER
             </div>
 
             {/* Primary Headline with Editorial Serif Italic Purple Treatment */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] xl:text-[62px] font-bold tracking-tight text-[#F5F2FF] leading-[1.12] mb-3.5 sm:mb-4">
               Building{' '}
               <span className="italic font-serif font-normal text-[#A66BFF] drop-shadow-[0_0_25px_rgba(166,107,255,0.4)]">
-                Sustainable Businesses
+                Sustainable Ventures
               </span>{' '}
               with AI.
             </h1>
 
             {/* Supporting Introduction with Editorial Left Accent Line */}
-            <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed mb-5 sm:mb-6 max-w-lg pl-3.5 border-l-2 border-[#A66BFF]/60 py-0.5">
-              I'm <span className="text-[#F5F2FF] font-medium">Madhav Bhamardiwala</span> — an AI-native web developer and business-oriented builder interested in how intelligent technologies can create practical solutions, enable better business models, and shape more sustainable ventures.
-
-I enjoy exploring ideas, experimenting with emerging technologies, and translating concepts into functional digital experiences.
-            </p>
+            <div className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed mb-5 sm:mb-6 max-w-lg pl-3.5 border-l-2 border-[#A66BFF]/60 py-0.5 space-y-2">
+              <p>
+                I&apos;m <span className="text-[#F5F2FF] font-medium">Madhav Bhamardiwala</span> — an AI-native web developer, independent builder, and business-oriented technology explorer.
+              </p>
+              <p>
+                My work spans web software, multi-agent automation, and digital commerce — turning practical ideas into working products and real online ventures.
+              </p>
+            </div>
 
             {/* Compact CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3">

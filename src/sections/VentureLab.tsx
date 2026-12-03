@@ -29,10 +29,10 @@ export const VentureLab: React.FC = () => {
       <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
         <SectionIntro
           index="04"
-          label="IDEA STUDIO"
+          label="VENTURE LAB"
           titlePrefix="Ideas before they"
           titleEmphasis="become businesses."
-          subtitle="Working notes from an independent idea studio—where observations turn into hypotheses, small experiments, and deliberate next steps."
+          subtitle="Working notes from an independent venture lab—where observations turn into hypotheses, hands-on prototypes, and deliberate next steps."
           rightMeta={
             <span className="font-mono text-[11px] uppercase tracking-wider text-[#8E92A8]">
               {ideaStudioConcepts.length} Working Concepts
@@ -71,8 +71,8 @@ export const VentureLab: React.FC = () => {
                     </span>
 
                     <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E92A8] truncate">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E92A8]">
                           {concept.domain}
                         </span>
                         <span className="font-mono text-[10px] text-[#B8B8C8] shrink-0">

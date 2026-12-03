@@ -6,23 +6,23 @@ export interface ImpactStat {
 
 export const impactStatsData: ImpactStat[] = [
   {
-    value: '3+',
-    label: 'Selected Builds',
-    sublabel: 'Software & Digital Experiences',
+    value: '4',
+    label: 'Live Web Properties',
+    sublabel: 'Deployed Apps & Sites',
   },
   {
-    value: '2+',
-    label: 'Live Projects',
-    sublabel: 'Deployed Digital Products',
+    value: '3',
+    label: 'Active Builds',
+    sublabel: 'AI, Commerce & Prototypes',
   },
   {
-    value: '1+',
-    label: 'In Development',
-    sublabel: 'AI-Powered Software',
+    value: '4',
+    label: 'Core Disciplines',
+    sublabel: 'AI, Web, Commerce & R&D',
   },
   {
-    value: '∞',
-    label: 'Ideas Explored',
-    sublabel: 'An Ongoing Learning Process',
+    value: '10',
+    label: 'Documented Initiatives',
+    sublabel: 'Products, Brands & Concepts',
   },
 ];

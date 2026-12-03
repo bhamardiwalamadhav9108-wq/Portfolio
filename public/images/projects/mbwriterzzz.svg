@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F20"/>
+      <stop offset="100%" stop-color="#050810"/>
+    </linearGradient>
+    <linearGradient id="mrose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#A66BFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="560" fill="url(#mbg)"/>
+  <circle cx="760" cy="140" r="240" fill="#F43F5E" fill-opacity="0.08"/>
+  <circle cx="140" cy="440" r="210" fill="#347DFF" fill-opacity="0.09"/>
+
+  <!-- Browser-style editorial frame -->
+  <g transform="translate(56, 52)">
+    <rect width="788" height="456" rx="18" fill="#090E1C" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+
+    <!-- Top publication header -->
+    <rect width="788" height="62" rx="18" fill="#0D1428"/>
+    <text x="32" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#F5F2FF">MB Writers</text>
+    <text x="170" y="37" font-family="Consolas, monospace" font-size="11" fill="#F43F5E">mbwriterzzz.com</text>
+    <text x="756" y="37" font-family="Consolas, monospace" font-size="11" fill="#8E92A8" text-anchor="end">HOME  ·  REVIEWS  ·  THEORIES  ·  SEARCH</text>
+    <line x1="0" y1="62" x2="788" y2="62" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+    <!-- Tagline Banner -->
+    <rect x="32" y="88" width="724" height="42" rx="10" fill="#111A33" stroke="#F43F5E" stroke-opacity="0.3"/>
+    <rect x="44" y="99" width="110" height="20" rx="10" fill="url(#mrose)"/>
+    <text x="99" y="113" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">TOP STORIES</text>
+    <text x="172" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#E2E8F0">Smart Content for Curious Minds — Cinema, Pop Culture &amp; Long-Form Analysis</text>
+
+    <!-- Main Feature Article Block -->
+    <g transform="translate(32, 152)">
+      <rect width="460" height="266" rx="14" fill="#0E162B" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <rect x="24" y="24" width="108" height="24" rx="12" fill="#F43F5E" fill-opacity="0.16"/>
+      <text x="78" y="40" font-family="Consolas, monospace" font-size="10" fill="#FDA4AF" text-anchor="middle">FILM REVIEWS</text>
+      <text x="24" y="84" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#F5F2FF">Pop-Culture &amp; Cinema</text>
+      <text x="24" y="114" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#F5F2FF">Editorial Publication</text>
+      <text x="24" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#94A3B8">Long-form reviews, box office breakdowns, and</text>
+      <text x="24" y="174" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#94A3B8">franchise theories with structured TOCs and FAQs.</text>
+      <line x1="24" y1="208" x2="436" y2="208" stroke="#FFFFFF" stroke-opacity="0.07"/>
+      <text x="24" y="238" font-family="Consolas, monospace" font-size="11" fill="#A66BFF">WORDPRESS  ·  BLOGHASH  ·  ARCHIVES  ·  DARK MODE</text>
+    </g>
+
+    <!-- Sidebar Content Pillars -->
+    <g transform="translate(514, 152)">
+      <rect width="242" height="124" rx="14" fill="#0E162B" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text x="20" y="30" font-family="Consolas, monospace" font-size="11" fill="#38BDF8">COVERAGE VERTICALS</text>
+      <text x="20" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#F5F2FF">• Film Reviews &amp; Verdicts</text>
+      <text x="20" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#F5F2FF">• MCU &amp; Series Theories</text>
+      <text x="20" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#F5F2FF">• Pop-Culture Commentary</text>
+
+      <rect y="142" width="242" height="124" rx="14" fill="#0E162B" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text x="20" y="172" font-family="Consolas, monospace" font-size="11" fill="#34D399">READER FEATURES</text>
+      <text x="20" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#F5F2FF">• Search &amp; Monthly Archives</text>
+      <text x="20" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#F5F2FF">• Table of Contents &amp; FAQs</text>
+      <text x="20" y="248" font-family="Consolas, monospace" font-size="11" fill="#8E92A8">STATUS: LIVE PUBLICATION</text>
+    </g>
+  </g>
+</svg>
