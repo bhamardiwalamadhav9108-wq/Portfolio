@@ -36,7 +36,9 @@ export const Hero: React.FC = () => {
 
             {/* Supporting Introduction with Editorial Left Accent Line */}
             <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed mb-5 sm:mb-6 max-w-lg pl-3.5 border-l-2 border-[#A66BFF]/60 py-0.5">
-              I'm <span className="text-[#F5F2FF] font-medium">Madhav Bhamardiwala</span> — a business developer and interdisciplinary builder exploring how Artificial Intelligence, emerging technologies, and entrepreneurial innovation can create sustainable businesses and scalable solutions.
+              I'm <span className="text-[#F5F2FF] font-medium">Madhav Bhamardiwala</span> — an AI-native web developer and business-oriented builder interested in how intelligent technologies can create practical solutions, enable better business models, and shape more sustainable ventures.
+
+I enjoy exploring ideas, experimenting with emerging technologies, and translating concepts into functional digital experiences.
             </p>
 
             {/* Compact CTA Buttons */}

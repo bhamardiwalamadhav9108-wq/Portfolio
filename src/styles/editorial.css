@@ -79,15 +79,72 @@
   transform: scaleX(1);
 }
 
+/* Redesigned Project Detail Showcase Transitions & Placeholder Surfaces */
+@keyframes editorialBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes editorialSurfaceIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-showcase-backdrop {
+  animation: editorialBackdropIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-showcase-backdrop.is-closing {
+  opacity: 0;
+}
+
+.editorial-showcase-surface {
+  animation: editorialSurfaceIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-showcase-backdrop.is-closing .editorial-showcase-surface {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.editorial-placeholder-frame {
+  background-color: #080d1b;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(166, 107, 255, 0.14), transparent 52%),
+    radial-gradient(circle at 18% 82%, rgba(52, 125, 255, 0.12), transparent 55%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .editorial-reveal,
   .editorial-reveal.is-visible,
   .editorial-image-reveal > img,
   .editorial-reveal.is-visible .editorial-image-reveal > img,
-  .group:hover .editorial-image-reveal > img {
+  .group:hover .editorial-image-reveal > img,
+  .editorial-showcase-backdrop,
+  .editorial-showcase-backdrop.is-closing,
+  .editorial-showcase-surface,
+  .editorial-showcase-backdrop.is-closing .editorial-showcase-surface {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 
   .editorial-link::after {

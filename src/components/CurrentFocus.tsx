@@ -1,33 +1,28 @@
 import React from 'react';
 import { sounds } from '../utils/soundEffects';
-import { Activity, Leaf, Bot, Rocket, Compass } from 'lucide-react';
+import { Compass } from 'lucide-react';
 
 interface FocusArea {
   title: string;
   subtitle: string;
-  icon: React.ElementType;
 }
 
 const focusAreas: FocusArea[] = [
   {
-    title: 'Astronaut Health Systems',
-    subtitle: 'Monitoring · Wellness · Longevity',
-    icon: Activity,
+    title: 'AI-Native Development',
+    subtitle: 'Intelligent Systems · AI Integration',
   },
   {
-    title: 'Bio-inspired Products',
-    subtitle: 'Sustainable · Functional · Scalable',
-    icon: Leaf,
+    title: 'Multi-Agent Workflows',
+    subtitle: 'Automation · Orchestration · Research',
   },
   {
-    title: 'AI Automation & Agents',
-    subtitle: 'Content · Research · Business Ops',
-    icon: Bot,
+    title: 'Sustainable Businesses',
+    subtitle: 'Business Models · Digital Innovation',
   },
   {
-    title: 'New Ventures',
-    subtitle: 'From Prototype to Market',
-    icon: Rocket,
+    title: 'Digital Experiences',
+    subtitle: 'Web Development · Product Building',
   },
 ];
 
@@ -50,7 +45,7 @@ export const CurrentFocus: React.FC = () => {
         {/* Four Focus Items in a Single Horizontal Arrangement Across Viewport */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-white/[0.12]">
           {focusAreas.map((area: FocusArea, index: number) => {
-            const Icon = area.icon;
+
             return (
               <div
                 key={area.title}
@@ -60,7 +55,6 @@ export const CurrentFocus: React.FC = () => {
               >
                 {/* Small Icon matching Image 2 */}
                 <div className="text-[#A66BFF] group-hover:text-white transition-colors shrink-0">
-                  <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
                 </div>
 
                 {/* Content: Heading & Supporting Label */}

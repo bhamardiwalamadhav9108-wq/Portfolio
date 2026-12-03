@@ -246,5 +246,37 @@ export const projectsData: Project[] = [
       ]
     },
     isVisible: true
-  }
+  },
+  {
+    id: 'literate-guacamole',
+    name: 'Literate Guacamole',
+    tagline: 'Interactive Web Experience',
+    description: 'A web-based digital experience built to explore creative frontend development and interactive web design.',
+    shortDescription: 'An interactive web experience.',
+    category: 'Software & Open Source',
+    status: 'Live',
+    image: '/images/projects/literate-guacamole.png',
+    accentColor: '#A66BFF',
+    isFeatured: false,
+    tags: [
+      'Web Development',
+      'Frontend',
+      'Interactive Design',
+      'Creative Development'
+    ],
+    technologies: ['React', 'TypeScript', 'Vite', 'CSS'],
+    liveDeployment: {
+      provider: 'Netlify',
+      url: 'https://literate-guacamole-rho.vercel.app/',
+      isVerified: true
+    },
+    caseStudy: {
+      keyHighlights: [
+        'Interactive web experience',
+        'Frontend implementation',
+        'Exploration of web design and development'
+      ]
+    },
+    isVisible: true
+  },
 ];

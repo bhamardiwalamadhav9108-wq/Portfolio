@@ -1,35 +1,51 @@
 import type { Project, ProjectCategory, ProjectDevelopmentStatus } from './projects';
 
-/**
- * NOTE ON EXAMPLE URLS:
- * Project repository and live preview URLs below are structured placeholder examples
- * following the repository owner namespace (bhamardiwalamadhav9108-wq) and RFC 2606
- * example domains (*.example.com). Replace them with final published URLs when live.
- */
+export interface ShowcaseDetailContent {
+  projectNumber: string;
+  subtitle: string;
+  shortDescription: string;
+  overviewHeading: string;
+  overviewParagraphs: string[];
+  contextHeading: string;
+  contextLead: string;
+  contextParagraphs: string[];
+  approachHeading: string;
+  approachIntro: string;
+  approachPillars: { index: string; title: string; body: string }[];
+  galleryHeading: string;
+  galleryItems: { label: string; caption: string; aspect: 'wide' | 'square' | 'portrait'; src?: string }[];
+  additionalHeading: string;
+  additionalQuote: string;
+  additionalNotes: string[];
+  externalLink?: { url: string; label: string } | null;
+  linkPlaceholderNote?: string;
+}
+
+export type ShowcaseProject = Omit<Project, 'category'> & {
+  category: string;
+  showcase?: ShowcaseDetailContent;
+};
 
 export interface FeaturedWorkEntry {
   id: string;
   index: string;
   title: string;
   subtitle: string;
-  category: ProjectCategory;
+  category: string;
   status: ProjectDevelopmentStatus;
   overview: string;
   problemOrOpportunity: string;
   contribution: string;
   technologies: string[];
-  primaryVisual: string;
-  primaryVisualAlt: string;
-  secondaryVisual?: string;
-  secondaryVisualAlt?: string;
-  emblemVisual?: string;
+  primaryPlaceholderLabel: string;
+  secondaryPlaceholderLabel?: string;
+  identityPlaceholderLabel?: string;
   accent: string;
-  layoutVariant: 'vitalis' | 'swaflibs' | 'knotique';
-  liveUrl: string;
-  liveLabel: string;
-  repoUrl: string;
-  repoLabel: string;
-  modalProject: Project;
+  layoutVariant: 'spread-1' | 'spread-2' | 'spread-3';
+  liveUrl?: string;
+  liveLabel?: string;
+  linkPlaceholder?: string;
+  modalProject: ShowcaseProject;
 }
 
 export interface SecondaryWorkEntry {
@@ -43,7 +59,7 @@ export interface SecondaryWorkEntry {
   visual: string;
   liveUrl: string;
   repoUrl: string;
-  modalProject: Project;
+  modalProject: ShowcaseProject;
 }
 
 export interface ResearchJournalEntry {
@@ -77,191 +93,323 @@ export interface IdeaStudioConcept {
 
 export const featuredWorkEntries: FeaturedWorkEntry[] = [
   {
-    id: 'vitalis',
+    id: 'multi-agent-ai-blogging-software',
     index: '01',
-    title: 'VITALIS',
-    subtitle: 'Interplanetary Human Health & Telemetry Concept',
-    category: 'Research & Experimentation',
-    status: 'Research & Concept',
+    title: 'Multi-Agent AI Blogging Software',
+    subtitle: 'Placeholder Subtitle — Lorem Ipsum Dolor Sit Amet',
+    category: 'AI / Software',
+    status: 'In Development',
     overview:
-      'A conceptual human-centered health monitoring and survival interface exploring how biometric telemetry, environmental indicators, and circadian tracking could support crews operating in extreme or delayed-communication environments.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.',
     problemOrOpportunity:
-      'Long-duration spaceflight and remote off-grid environments compress physical stress, circadian disruption, and limited medical support into tight operational windows where calm, legible signal triage matters.',
+      'Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.',
     contribution:
-      'Conceived the VITALIS mission framing, designed the telemetry workstation and health monitor visual concepts, and mapped potential dual-use paths toward civilian remote care.',
-    technologies: ['React', 'SVG Data Visualization', 'Interface Architecture', 'Telemetry UX'],
-    primaryVisual: '/images/projects/vitalis-workstation.png',
-    primaryVisualAlt: 'VITALIS mission workstation visual concept in an orbital cockpit environment',
-    secondaryVisual: '/images/projects/vitalis-health-monitor.png',
-    secondaryVisualAlt: 'VITALIS astronaut health monitor interface concept displaying vitals and habitat status',
-    emblemVisual: '/images/projects/vitalis-emblem.png',
-    accent: '#00F0FF',
-    layoutVariant: 'vitalis',
-    liveUrl: 'https://vitalis.example.com',
-    liveLabel: 'Concept Preview (Example)',
-    repoUrl: 'https://github.com/bhamardiwalamadhav9108-wq/vitalis',
-    repoLabel: 'GitHub Repo (Example)',
+      'Placeholder contribution summary — Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor.',
+    technologies: ['Placeholder Tech 01', 'Placeholder Tech 02', 'Placeholder Tech 03', 'Placeholder Tech 04'],
+    primaryPlaceholderLabel: '01 / Primary Visual Placeholder',
+    secondaryPlaceholderLabel: '01 / Secondary Visual Placeholder',
+    identityPlaceholderLabel: 'Placeholder identity block ready for project visual replacement.',
+    accent: '#38BDF8',
+    layoutVariant: 'spread-1',
+    linkPlaceholder: 'Placeholder for future link',
     modalProject: {
-      id: 'space-health',
-      name: 'VITALIS — Space & Health',
-      tagline: 'Biometric Telemetry & Interplanetary Wellness Concept',
+      id: 'multi-agent-ai-blogging-software',
+      name: 'Multi-Agent AI Blogging Software',
+      tagline: 'Placeholder Tagline — Lorem Ipsum Dolor Sit Amet',
       description:
-        'A conceptual exploration into physiological monitoring, habitat awareness, and human resilience interfaces for astronauts and extreme environments.',
-      category: 'Research & Experimentation',
-      status: 'Research & Concept',
-      image: '/images/projects/vitalis-workstation.png',
-      accentColor: '#00F0FF',
-      isFeatured: true,
-      featuredOrder: 3,
-      tags: ['Space Health', 'Health Monitoring', 'Human-Centered Systems', 'Extreme Environments'],
-      technologies: ['React', 'SVG Data Visualization', 'Telemetry Interface Design', 'Tailwind CSS'],
-      github: {
-        repoName: 'bhamardiwalamadhav9108-wq/vitalis',
-        url: 'https://github.com/bhamardiwalamadhav9108-wq/vitalis',
-      },
-      liveDeployment: {
-        provider: 'Custom',
-        url: 'https://vitalis.example.com',
-        isVerified: false,
-      },
-      caseStudy: {
-        challenge:
-          'Extreme environments impose circadian drift, isolation, and delayed ground communication, requiring clear non-intrusive health visibility.',
-        solution:
-          'Conceived VITALIS as an interface study synthesizing vitals, habitat conditions, and early fatigue cues into a calm mission-ready overview.',
-        sustainabilityAspect:
-          'Focuses on preventative human durability and minimal-overhead monitoring adaptable to remote terrestrial care.',
-        keyHighlights: [
-          'Conceptual astronaut health monitor interface and mission workstation visuals',
-          'Integration of personal vitals alongside ambient habitat indicators',
-          'Dual-use framing connecting extreme-environment design with remote triage',
-        ],
-      },
-      isVisible: true,
-    },
-  },
-  {
-    id: 'swaflibs',
-    index: '02',
-    title: 'SWAFlibs',
-    subtitle: 'Dynamic Character & Procedural Web Engine',
-    category: 'Software & Open Source',
-    status: 'Active Prototype',
-    overview:
-      'An open-source creative technology initiative exploring trigonometric kinematics and canvas-driven procedural characters that respond fluidly to cursor movement and viewport presence.',
-    problemOrOpportunity:
-      'Expressive interactive characters on the web often depend on heavy pre-rendered video files or rigid sprite sheets that inflate page payloads and cannot react organically to user input.',
-    contribution:
-      'Initiated the open-source architecture, implemented procedural kinematic motion prototypes in TypeScript and HTML5 Canvas, and designed a modular API footprint.',
-    technologies: ['TypeScript', 'HTML5 Canvas 2D', 'Kinematic Math', 'Vite'],
-    primaryVisual: '/images/projects/swaf-character.svg',
-    primaryVisualAlt: 'SWAFlibs procedural wireframe character vector illustration',
-    accent: '#347DFF',
-    layoutVariant: 'swaflibs',
-    liveUrl: 'https://swaflibs.example.com',
-    liveLabel: 'Engine Sandbox (Example)',
-    repoUrl: 'https://github.com/bhamardiwalamadhav9108-wq/swaflibs',
-    repoLabel: 'GitHub Repo (Example)',
-    modalProject: {
-      id: 'swaflibs',
-      name: 'SWAFlibs',
-      tagline: 'Dynamic Character & Procedural Web Engine',
-      description:
-        'An open-source technology initiative exploring dynamic web animation, trigonometric kinematics, and interactive character systems.',
-      category: 'Software & Open Source',
-      status: 'Active Prototype',
-      image: '/images/projects/swaf-character.svg',
-      accentColor: '#347DFF',
-      isFeatured: true,
-      featuredOrder: 2,
-      tags: ['Open-source Development', 'Creative Technology', 'Interactive Canvas', 'Lightweight Systems'],
-      technologies: ['TypeScript', 'HTML5 Canvas 2D', 'Kinematic Math', 'Vite'],
-      github: {
-        repoName: 'bhamardiwalamadhav9108-wq/swaflibs',
-        url: 'https://github.com/bhamardiwalamadhav9108-wq/swaflibs',
-      },
-      liveDeployment: {
-        provider: 'Custom',
-        url: 'https://swaflibs.example.com',
-        isVerified: false,
-      },
-      caseStudy: {
-        challenge:
-          'Traditional web animations rely on heavy video media or static sprite sheets that cannot adapt dynamically to real-time pointer movement.',
-        solution:
-          'Built a procedural canvas prototype driven by trigonometric kinematics and generative vector states rather than pre-baked media.',
-        sustainabilityAspect:
-          'Replaces large video payloads with lightweight client-side math, reducing unnecessary data transfer.',
-        keyHighlights: [
-          'Procedural character kinematics responsive to viewport focal points',
-          'Zero-dependency runtime experiment built in TypeScript and Canvas 2D',
-          'Modular structure intended for open creative web experimentation',
-        ],
-      },
-      isVisible: true,
-    },
-  },
-  {
-    id: 'knotique',
-    index: '03',
-    title: 'Knotique',
-    subtitle: 'Handcrafted Crochet Brand & Made-to-Order Commerce',
-    category: 'Sustainable Innovation',
-    status: 'Active Prototype',
-    overview:
-      'A handcrafted crochet brand originating in Surat, exploring how bespoke artisanal craftsmanship, custom commissions, and zero-inventory made-to-order workflows can scale thoughtfully.',
-    problemOrOpportunity:
-      'Independent craft brands frequently struggle between losing personal authenticity through mass production or hitting growth ceilings with ad-hoc manual order handling.',
-    contribution:
-      'Shaped the brand direction, product catalogue structure (botanical florals, keepsakes, resort pieces), custom commission workflow, and storefront prototype.',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'E-Commerce UX'],
-    primaryVisual: '/images/projects/wildflower-bouquet.svg',
-    primaryVisualAlt: 'Knotique handcrafted wildflower and lavender crochet bouquet illustration',
-    secondaryVisual: '/images/projects/featured-editorial.svg',
-    secondaryVisualAlt: 'Knotique atelier editorial motif illustration',
-    accent: '#A66BFF',
-    layoutVariant: 'knotique',
-    liveUrl: 'https://knotique.example.com',
-    liveLabel: 'Atelier Storefront (Example)',
-    repoUrl: 'https://github.com/bhamardiwalamadhav9108-wq/knotique',
-    repoLabel: 'GitHub Repo (Example)',
-    modalProject: {
-      id: 'knotique',
-      name: 'Knotique',
-      tagline: 'Artisanal Craft & Made-to-Order Commerce',
-      description:
-        'A handcrafted product venture exploring creative entrepreneurship, bespoke customization, and sustainable on-demand commerce.',
-      category: 'Sustainable Innovation',
-      status: 'Active Prototype',
-      image: '/images/projects/wildflower-bouquet.svg',
-      accentColor: '#A66BFF',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      category: 'AI / Software',
+      status: 'In Development',
+      image: '',
+      accentColor: '#38BDF8',
       isFeatured: true,
       featuredOrder: 1,
-      tags: ['Product Development', 'Handcrafted Products', 'Brand Building', 'Responsible Products'],
-      technologies: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS'],
-      github: {
-        repoName: 'bhamardiwalamadhav9108-wq/knotique',
-        url: 'https://github.com/bhamardiwalamadhav9108-wq/knotique',
-      },
-      liveDeployment: {
-        provider: 'Custom',
-        url: 'https://knotique.example.com',
-        isVerified: false,
-      },
-      caseStudy: {
-        challenge:
-          'Growing an artisanal craft venture while preserving bespoke quality, clear customization briefs, and zero-overstock production discipline.',
-        solution:
-          'Designed an editorial direct-to-consumer storefront pairing curated product collections with structured custom commission intake.',
-        sustainabilityAspect:
-          'Centers on lasting heirloom pieces and made-to-order batching rather than speculative pre-manufactured inventory.',
-        keyHighlights: [
-          'Curated catalogue spans everlasting botanical florals, keepsakes, and resort pieces',
-          'Commission-first workflow aligning customer briefs with maker capacity',
-          'Made-to-order philosophy designed to avoid deadstock waste',
+      tags: ['AI', 'Software', 'Placeholder'],
+      technologies: ['Placeholder Stack A', 'Placeholder Stack B', 'Placeholder Stack C', 'Placeholder Stack D'],
+      isVisible: true,
+      showcase: {
+        projectNumber: '01',
+        subtitle: 'Placeholder Subtitle — Consectetur Adipiscing Elit',
+        shortDescription:
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        overviewHeading: 'Overview Placeholder Heading',
+        overviewParagraphs: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
         ],
+        contextHeading: 'Project Context & Idea Placeholder',
+        contextLead:
+          'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra.',
+        contextParagraphs: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.',
+          'Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante.',
+        ],
+        approachHeading: 'Development & Design Approach Placeholder',
+        approachIntro:
+          'Placeholder summary describing architecture, experimentation, and design methodology once added manually.',
+        approachPillars: [
+          {
+            index: '01',
+            title: 'Placeholder Pillar One',
+            body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.',
+          },
+          {
+            index: '02',
+            title: 'Placeholder Pillar Two',
+            body: 'Cras ultricies ligula sed magna dictum porta. Nulla porttitor accumsan tincidunt. Proin eget tortor risus.',
+          },
+          {
+            index: '03',
+            title: 'Placeholder Pillar Three',
+            body: 'Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Mauris blandit aliquet elit.',
+          },
+        ],
+        galleryHeading: 'Visual Showcase Placeholders',
+        galleryItems: [
+          {
+            label: 'Visual Frame 01 — Hero Interface',
+            caption: 'Placeholder caption — Replace with primary interface or workflow visual.',
+            aspect: 'wide',
+          },
+          {
+            label: 'Visual Frame 02 — System Architecture',
+            caption: 'Placeholder caption — Secondary system detail block.',
+            aspect: 'square',
+          },
+          {
+            label: 'Visual Frame 03 — Editorial View',
+            caption: 'Placeholder caption — Additional showcase canvas.',
+            aspect: 'wide',
+          },
+        ],
+        additionalHeading: 'Notes & Future Iterations',
+        additionalQuote:
+          '“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.”',
+        additionalNotes: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis.',
+          'Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum.',
+        ],
+        externalLink: null,
+        linkPlaceholderNote: 'Placeholder for future link — External deployment URL will be added here.',
+      },
+    },
+  },
+  {
+    id: 'knotique-business-manager',
+    index: '02',
+    title: 'Knotique Business Manager',
+    subtitle: 'Placeholder Subtitle — Sed Do Eiusmod Tempor',
+    category: 'Business Management / Software',
+    status: 'Live',
+    overview:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.',
+    problemOrOpportunity:
+      'Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.',
+    contribution:
+      'Placeholder contribution summary — Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor.',
+    technologies: ['Placeholder Tech 01', 'Placeholder Tech 02', 'Placeholder Tech 03', 'Placeholder Tech 04'],
+    primaryPlaceholderLabel: '02 / Knotique Business Manager Visual Placeholder',
+    accent: '#A66BFF',
+    layoutVariant: 'spread-2',
+    liveUrl: 'https://knotiquebusinessmanager.netlify.app/',
+    liveLabel: 'Visit Live Project',
+    modalProject: {
+      id: 'knotique-business-manager',
+      name: 'Knotique Business Manager',
+      tagline: 'Placeholder Tagline — Business Management / Software',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      category: 'Business Management / Software',
+      status: 'Live',
+      image: '',
+      accentColor: '#A66BFF',
+      isFeatured: true,
+      featuredOrder: 2,
+      tags: ['Business Management', 'Software', 'Placeholder'],
+      technologies: ['Placeholder Stack A', 'Placeholder Stack B', 'Placeholder Stack C', 'Placeholder Stack D'],
+      liveDeployment: {
+        provider: 'Netlify',
+        url: 'https://knotiquebusinessmanager.netlify.app/',
+        isVerified: true,
       },
       isVisible: true,
+      showcase: {
+        projectNumber: '02',
+        subtitle: 'Placeholder Subtitle — Ut Enim Ad Minim Veniam',
+        shortDescription:
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+        overviewHeading: 'Overview Placeholder Heading',
+        overviewParagraphs: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+        ],
+        contextHeading: 'Project Context & Opportunity Placeholder',
+        contextLead:
+          'Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.',
+        contextParagraphs: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.',
+          'Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.',
+        ],
+        approachHeading: 'Development & Design Approach Placeholder',
+        approachIntro:
+          'Placeholder summary describing system workflows, interface structure, and implementation details once added manually.',
+        approachPillars: [
+          {
+            index: '01',
+            title: 'Placeholder Pillar One',
+            body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In enim justo, rhoncus ut, imperdiet a, venenatis vitae.',
+          },
+          {
+            index: '02',
+            title: 'Placeholder Pillar Two',
+            body: 'Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.',
+          },
+          {
+            index: '03',
+            title: 'Placeholder Pillar Three',
+            body: 'Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim.',
+          },
+        ],
+        galleryHeading: 'Visual Showcase Placeholders',
+        galleryItems: [
+          {
+            label: 'Visual Frame 01 — Primary Workspace',
+            caption: 'Placeholder caption — Replace with primary Knotique Business Manager screen.',
+            aspect: 'wide',
+          },
+          {
+            label: 'Visual Frame 02 — Workflow Module',
+            caption: 'Placeholder caption — Secondary operational detail block.',
+            aspect: 'square',
+          },
+          {
+            label: 'Visual Frame 03 — Responsive Preview',
+            caption: 'Placeholder caption — Additional layout showcase block.',
+            aspect: 'wide',
+          },
+        ],
+        additionalHeading: 'Notes & Reflections Placeholder',
+        additionalQuote:
+          '“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.”',
+        additionalNotes: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.',
+          'Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa.',
+        ],
+        externalLink: {
+          url: 'https://knotiquebusinessmanager.netlify.app/',
+          label: 'Open Knotique Business Manager',
+        },
+      },
+    },
+  },
+  {
+    id: 'literate-guacamole',
+    index: '03',
+    title: 'Literate Guacamole',
+    subtitle: 'Placeholder Subtitle — Tempor Incididunt Ut Labore',
+    category: 'Software / Digital Project',
+    status: 'Live',
+    overview:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.',
+    problemOrOpportunity:
+      'Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.',
+    contribution:
+      'Placeholder contribution summary — Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor.',
+    technologies: ['Placeholder Tech 01', 'Placeholder Tech 02', 'Placeholder Tech 03', 'Placeholder Tech 04'],
+    primaryPlaceholderLabel: '03 / Primary Visual Placeholder',
+    secondaryPlaceholderLabel: '03 / Secondary Detail',
+    identityPlaceholderLabel: 'Placeholder caption — Replace with project details.',
+    accent: '#347DFF',
+    layoutVariant: 'spread-3',
+    liveUrl: 'https://literate-guacamole-rho.vercel.app/',
+    liveLabel: 'Visit Live Project',
+    modalProject: {
+      id: 'literate-guacamole',
+      name: 'Literate Guacamole',
+      tagline: 'Placeholder Tagline — Software / Digital Project',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      category: 'Software / Digital Project',
+      status: 'Live',
+      image: '',
+      accentColor: '#347DFF',
+      isFeatured: true,
+      featuredOrder: 3,
+      tags: ['Software', 'Digital Project', 'Placeholder'],
+      technologies: ['Placeholder Stack A', 'Placeholder Stack B', 'Placeholder Stack C', 'Placeholder Stack D'],
+      liveDeployment: {
+        provider: 'Vercel',
+        url: 'https://literate-guacamole-rho.vercel.app/',
+        isVerified: true,
+      },
+      isVisible: true,
+      showcase: {
+        projectNumber: '03',
+        subtitle: 'Placeholder Subtitle — Magnis Dis Parturient Montes',
+        shortDescription:
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        overviewHeading: 'Overview Placeholder Heading',
+        overviewParagraphs: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+        ],
+        contextHeading: 'Project Context & Idea Placeholder',
+        contextLead:
+          'Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus.',
+        contextParagraphs: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum.',
+          'Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus.',
+        ],
+        approachHeading: 'Development & Design Approach Placeholder',
+        approachIntro:
+          'Placeholder summary describing engineering decisions, experiments, and implementation notes once added manually.',
+        approachPillars: [
+          {
+            index: '01',
+            title: 'Placeholder Pillar One',
+            body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt.',
+          },
+          {
+            index: '02',
+            title: 'Placeholder Pillar Two',
+            body: 'Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales.',
+          },
+          {
+            index: '03',
+            title: 'Placeholder Pillar Three',
+            body: 'Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis.',
+          },
+        ],
+        galleryHeading: 'Visual Showcase Placeholders',
+        galleryItems: [
+          {
+            label: 'Visual Frame 01 — Primary Interface',
+            caption: 'Placeholder caption — Replace with Literate Guacamole main visual.',
+            aspect: 'wide',
+          },
+          {
+            label: 'Visual Frame 02 — Component Study',
+            caption: 'Placeholder caption — Secondary interface study block.',
+            aspect: 'square',
+          },
+          {
+            label: 'Visual Frame 03 — Extended View',
+            caption: 'Placeholder caption — Full-width showcase placeholder.',
+            aspect: 'wide',
+          },
+        ],
+        additionalHeading: 'Notes & Reflections Placeholder',
+        additionalQuote:
+          '“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas nec odio et ante tincidunt tempus.”',
+        additionalNotes: [
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum.',
+          'Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui.',
+        ],
+        externalLink: {
+          url: 'https://literate-guacamole-rho.vercel.app/',
+          label: 'Open Literate Guacamole',
+        },
+      },
     },
   },
 ];

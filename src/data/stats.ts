@@ -7,22 +7,22 @@ export interface ImpactStat {
 export const impactStatsData: ImpactStat[] = [
   {
     value: '3+',
-    label: 'Active Projects',
-    sublabel: 'Ventures & Tech Platforms',
+    label: 'Selected Builds',
+    sublabel: 'Software & Digital Experiences',
   },
   {
     value: '2+',
-    label: 'Ventures / Brands',
-    sublabel: 'Commercial & Open Initiatives',
+    label: 'Live Projects',
+    sublabel: 'Deployed Digital Products',
   },
   {
-    value: '10K+',
-    label: 'Students Mentored',
-    sublabel: 'Workshops & Technical Guidance',
+    value: '1+',
+    label: 'In Development',
+    sublabel: 'AI-Powered Software',
   },
   {
     value: '∞',
-    label: 'Ideas in Progress',
-    sublabel: 'Continuous Innovation Pipeline',
+    label: 'Ideas Explored',
+    sublabel: 'An Ongoing Learning Process',
   },
 ];

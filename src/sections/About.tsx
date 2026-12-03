@@ -26,22 +26,22 @@ const principles: Principle[] = [
     num: '01',
     title: 'Understand',
     summary:
-      'Start by observing the real constraint beneath the surface. Strip away hype to look at human behavior, unit reality, and why an existing system falls short.',
-    cue: 'First principles · Problem clarity',
+      'Every meaningful solution begins with understanding the problem. I like to examine existing systems, identify overlooked constraints, and understand what people actually need before considering what technology can offer.',
+    cue: 'First Principles · Problem Clarity',
   },
   {
     num: '02',
     title: 'Connect',
     summary:
-      'Look across boundaries rather than staying inside one silo. Useful ideas often emerge where market needs meet software leverage or patterns from nature.',
-    cue: 'Cross-domain synthesis · Systems view',
+      'Interesting possibilities often emerge when different disciplines intersect. I enjoy connecting business thinking with software capabilities and emerging AI technologies to discover approaches that might otherwise remain unexplored.',
+    cue: 'Interdisciplinary Thinking · Systems View',
   },
   {
     num: '03',
     title: 'Build',
     summary:
-      'Test understanding in the real world through prototypes, brands, and working code. Let real feedback refine what belongs in the product and what does not.',
-    cue: 'Iterative execution · Practical craft',
+      'Ideas become more valuable when they are tested. I enjoy translating concepts into working prototypes, digital experiences, and practical experiments, learning from the process and refining the outcome.',
+    cue: 'Experimentation · Practical Execution',
   },
 ];
 
@@ -125,10 +125,12 @@ export const About: React.FC = () => {
 
             <div className="lg:col-span-5 space-y-4 pl-4 sm:pl-5 border-l border-[#A66BFF]/45">
               <p className="text-sm sm:text-base text-[#F5F2FF] leading-relaxed">
-                I&apos;m Madhav Bhamardiwala — a business developer, builder, and curious generalist working at the crossroads of commercial strategy, AI, and software.
+                I&apos;m Madhav Bhamardiwala — an AI-native web developer, business-oriented thinker, and independent builder exploring the intersection of artificial intelligence, software, and business.
               </p>
               <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
-                Rather than treating technology as an end in itself, I explore how emerging tools, disciplined product thinking, and interdisciplinary ideas—including ongoing interests in biology and physics—can shape ventures that are practical, durable, and human.
+                I'm particularly interested in what happens when emerging technologies meet real-world problems. Whether it's developing intelligent workflows, building digital products, or exploring new business possibilities, I enjoy understanding the underlying problem before thinking about the solution.
+
+For me, technology is a means of creating possibilities, not an objective in itself.
               </p>
             </div>
           </div>
