@@ -3,6 +3,7 @@ import { navigationData } from '../data/navigation';
 import type { SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
 import { WhatsAppIcon, GmailIcon, LinkedInIcon } from './Icons';
+import { Button, TextLink, ThemeToggle } from './ui';
 import { ArrowUp } from 'lucide-react';
 
 const currentYear = 2026;
@@ -10,7 +11,8 @@ const currentYear = 2026;
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     sounds.playButtonClick();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   };
 
   const renderSocialIcon = (icon: SocialLink['icon']) => {
@@ -25,48 +27,50 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative pt-16 pb-12 border-t border-white/[0.08] bg-[#050810] text-[#B8B8C8] z-10">
+    <footer className="relative pt-16 pb-12 border-t border-line bg-canvas text-ink-secondary z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
         {/* Top Footer Row */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/[0.06] text-left">
-
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-line text-left">
           {/* Brand Info */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#080D1B] border border-[#A66BFF]/40 text-white font-mono font-bold text-sm">
+              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-accent-border text-ink font-mono font-bold text-sm">
                 {navigationData.brand.monogram}
               </div>
-              <span className="text-lg font-bold text-white tracking-tight">
+              <span className="text-lg font-bold text-ink tracking-tight">
                 {navigationData.brand.name}
               </span>
             </div>
 
-            <p className="font-mono text-xs uppercase tracking-wider text-[#A66BFF]">
+            <p className="font-mono text-xs uppercase tracking-wider text-accent">
               {navigationData.brand.descriptor}
             </p>
 
-            <p className="text-xs sm:text-sm text-[#8E92A8] max-w-md leading-relaxed">
+            <p className="text-sm text-ink-muted max-w-md leading-relaxed">
               Independent builder crafting AI-native web software, multi-agent workflows, and business-oriented digital products.
             </p>
+
+            <div className="pt-1">
+              <ThemeToggle showLabel />
+            </div>
           </div>
 
           {/* Navigation Quick Links */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-[#F5F2FF]">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-ink font-semibold">
               NAVIGATION
-            </h4>
-            <ul className="space-y-2 text-xs sm:text-sm font-mono">
+            </h2>
+            <ul className="space-y-2 text-sm font-mono">
               {navigationData.links.map((link) => (
                 <li key={link.id}>
-                  <a
+                  <TextLink
                     href={link.href}
                     onClick={() => sounds.playNavClick()}
                     onMouseEnter={() => sounds.playNavHover()}
-                    className="hover:text-[#A66BFF] transition-colors"
+                    className="min-h-[36px]"
                   >
                     {link.name}
-                  </a>
+                  </TextLink>
                 </li>
               ))}
             </ul>
@@ -74,9 +78,9 @@ export const Footer: React.FC = () => {
 
           {/* Social Channels & Back to Top */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-[#F5F2FF]">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-ink font-semibold">
               CONNECT
-            </h4>
+            </h2>
 
             <div className="flex items-center gap-2">
               {navigationData.socials.map((social) => (
@@ -89,7 +93,7 @@ export const Footer: React.FC = () => {
                   title={social.tooltip}
                   onClick={() => sounds.playNavClick()}
                   onMouseEnter={() => sounds.playNavHover()}
-                  className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#080D1B] border border-white/10 hover:border-[#A66BFF]/50 hover:text-white transition-all text-[#B8B8C8]"
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-surface border border-line-strong hover:border-accent-border hover:text-accent transition-colors text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {renderSocialIcon(social.icon)}
                 </a>
@@ -97,28 +101,31 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="pt-2">
-              <button
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={scrollToTop}
                 onMouseEnter={() => sounds.playNavHover()}
-                className="inline-flex items-center gap-2 text-xs font-mono text-[#8E92A8] hover:text-[#A66BFF] transition-colors"
+                className="font-mono text-xs px-3"
               >
                 <span>Back to top</span>
-                <ArrowUp className="w-3.5 h-3.5" />
-              </button>
+                <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+              </Button>
             </div>
           </div>
-
         </div>
 
         {/* Bottom Sub-footer */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8E92A8]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
           <p>© {currentYear} Madhav Bhamardiwala. All rights reserved.</p>
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full bg-[var(--color-success)] motion-safe:animate-pulse"
+            />
             <span>Operational &amp; Open to Collaboration</span>
           </div>
         </div>
-
       </div>
     </footer>
   );

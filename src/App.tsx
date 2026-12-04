@@ -42,7 +42,8 @@ export function App() {
   }, []);
 
   const handleReturnToWork = useCallback(() => {
-    document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('#work')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   }, []);
 
   const handleCloseModal = useCallback(() => {
@@ -54,14 +55,13 @@ export function App() {
       sounds.playMouseMove();
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
 
-  // IntersectionObserver to dynamically detect current viewing section for Navbar highlight
   useEffect(() => {
     const sectionIds = ['home', 'about', 'work', 'research', 'venture-lab', 'contact'];
     const elements = sectionIds
@@ -87,15 +87,15 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050810] text-[#F5F2FF] selection:bg-[#A66BFF]/30 selection:text-white">
-      {/* Live Floating Binary Digits Layer */}
+    <div className="relative min-h-screen bg-canvas text-ink selection:bg-accent/25 selection:text-ink">
+      {/* Background layer */}
       <BinaryBackground />
 
       {/* Persistent Navigation */}
       <Navbar activeSection={activeSection} />
 
       {/* Main Content Layout */}
-      <main className="relative z-10 flex flex-col">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex flex-col focus:outline-none">
         <Hero />
         <ImpactStats />
         <FeaturedProjects

@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { navigationData } from '../data/navigation';
 import type { NavItem, SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
 import { WhatsAppIcon, GmailIcon, LinkedInIcon } from './Icons';
+import { ThemeToggle } from './ui/ThemeToggle';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
@@ -12,6 +13,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +22,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
 
   const renderSocialIcon = (icon: SocialLink['icon']) => {
     switch (icon) {
@@ -39,125 +53,148 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
     const target = document.querySelector(href);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#050810]/95 backdrop-blur-xl border-b border-[#A66BFF]/20 py-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]'
-          : 'bg-[#050810]/80 backdrop-blur-md py-3 sm:py-3.5 border-b border-white/[0.08]'
-      }`}
-    >
-      <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-        {/* Left Brand Identity: Elegant Editorial Typographic Treatment */}
-        <a
-          href="#home"
-          onClick={(e) => handleLinkClick(e, '#home')}
-          onMouseEnter={() => sounds.playNavHover()}
-          className="flex items-center group text-left cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#A66BFF]/50"
-        >
-          <span className="font-serif text-2xl sm:text-3xl font-light text-[#F5F2FF] group-hover:text-white tracking-tight leading-none">
-            {navigationData.brand.monogram}
-          </span>
-          <span className="h-5 sm:h-6 w-[1px] bg-white/20 mx-3 sm:mx-3.5" />
-          <div className="flex flex-col">
-            <span className="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F2FF] group-hover:text-white transition-colors leading-tight">
-              {navigationData.brand.name}
-            </span>
-            <span className="text-[8.5px] sm:text-[10px] font-mono tracking-[0.06em] sm:tracking-wider text-[#A66BFF] uppercase mt-0.5 leading-tight whitespace-nowrap">
-              {navigationData.brand.descriptor}
-            </span>
-          </div>
-        </a>
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
 
-        {/* Right Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
-          {navigationData.links.map((link: NavItem) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                onMouseEnter={() => sounds.playNavHover()}
-                className={`relative py-1 text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-[#8E92A8] hover:text-[#F5F2FF]'
-                }`}
-              >
-                {link.name}
-                {isActive && (
-                  <>
-                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#A66BFF] shadow-[0_0_8px_#A66BFF]" />
-                    <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-3 bg-[#A66BFF]/30 blur-sm rounded-full pointer-events-none" />
-                  </>
-                )}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Mobile Menu Hamburger Toggle */}
-        <div className="flex lg:hidden items-center gap-2">
-          <button
-            onClick={() => {
-              sounds.playButtonClick();
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            aria-label="Toggle navigation menu"
-            className="p-2 rounded-lg bg-[#080D1B] border border-white/10 text-[#F5F2FF] hover:border-[#A66BFF]/40 focus:outline-none"
+      <header
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-[background-color,border-color,padding,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out)] border-b ${
+          isScrolled
+            ? 'bg-[var(--bg-header-scrolled)] border-accent-border py-2 shadow-[var(--shadow-md)]'
+            : 'bg-[var(--bg-header)] border-line py-2.5 sm:py-3'
+        }`}
+      >
+        <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16 flex items-center justify-between gap-4">
+          {/* Left Brand Identity */}
+          <a
+            href="#home"
+            onClick={(e) => handleLinkClick(e, '#home')}
+            onMouseEnter={() => sounds.playNavHover()}
+            className="min-h-[44px] flex items-center group text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#A66BFF]" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <span className="font-serif text-2xl sm:text-3xl font-normal text-ink tracking-tight leading-none">
+              {navigationData.brand.monogram}
+            </span>
+            <span className="h-5 sm:h-6 w-[1px] bg-line-strong mx-3 sm:mx-3.5" />
+            <div className="flex flex-col">
+              <span className="text-xs sm:text-sm font-semibold tracking-wide text-ink group-hover:text-accent transition-colors leading-tight">
+                {navigationData.brand.name}
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono tracking-[0.04em] sm:tracking-wider text-accent uppercase mt-0.5 leading-tight whitespace-nowrap">
+                {navigationData.brand.descriptor}
+              </span>
+            </div>
+          </a>
+
+          {/* Desktop Navigation & Theme Toggle */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-7">
+            <nav aria-label="Primary navigation" className="flex items-center gap-6 xl:gap-7">
+              {navigationData.links.map((link: NavItem) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    onMouseEnter={() => sounds.playNavHover()}
+                    className={`relative min-h-[44px] inline-flex items-center px-1 text-sm font-medium tracking-wide transition-colors duration-[var(--duration-fast)] cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                      isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {link.name}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 left-1 right-1 h-[2px] bg-accent rounded-full"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <ThemeToggle />
+          </div>
+
+          {/* Mobile Controls: Theme Toggle + Menu Button (>= 44px targets) */}
+          <div className="flex lg:hidden items-center gap-2">
+            <ThemeToggle />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => {
+                sounds.playButtonClick();
+                setMobileMenuOpen((prev) => !prev);
+              }}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-surface border border-line-strong text-ink hover:border-accent-border hover:bg-accent-soft transition-colors cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5 text-accent" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden mx-4 mt-3 pt-4 pb-6 px-4 rounded-2xl bg-[#080D1B]/95 border border-[#A66BFF]/20 backdrop-blur-xl shadow-2xl space-y-4">
-          <nav className="flex flex-col space-y-2">
-            {navigationData.links.map((link: NavItem) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                    isActive
-                      ? 'text-white bg-[#A66BFF]/20 border border-[#A66BFF]/40'
-                      : 'text-[#B8B8C8] hover:text-white hover:bg-white/[0.04]'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
-          </nav>
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div
+            id="mobile-nav-drawer"
+            className="lg:hidden mx-4 mt-2 mb-3 pt-4 pb-5 px-4 rounded-2xl bg-surface border border-accent-border shadow-[var(--shadow-lg)] space-y-4"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1.5">
+              {navigationData.links.map((link: NavItem) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                      isActive
+                        ? 'text-ink bg-accent-soft border border-accent-border'
+                        : 'text-ink-secondary hover:text-ink hover:bg-surface-subtle'
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
+            </nav>
 
-          <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-            <span className="text-xs font-mono text-[#B8B8C8]">CONNECT DIRECTLY:</span>
-            <div className="flex items-center gap-2">
-              {navigationData.socials.map((social: SocialLink) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.ariaLabel}
-                  className="p-2 rounded-lg bg-[#050810] border border-white/10 text-[#F5F2FF] hover:border-[#A66BFF]/50"
-                >
-                  {renderSocialIcon(social.icon)}
-                </a>
-              ))}
+            <div className="pt-4 border-t border-line flex items-center justify-between">
+              <span className="text-xs font-mono text-ink-muted">CONNECT DIRECTLY:</span>
+              <div className="flex items-center gap-2">
+                {navigationData.socials.map((social: SocialLink) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.ariaLabel}
+                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-surface-elevated border border-line-strong text-ink hover:border-accent-border hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {renderSocialIcon(social.icon)}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </header>
+        )}
+      </header>
+    </>
   );
 };

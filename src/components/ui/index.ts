@@ -1,5 +1,7 @@
-export { Button, ButtonLink, getButtonClasses } from './Button';
-export type { ButtonProps, ButtonLinkProps, ButtonVariant, ButtonSize } from './Button';
+export { Button, ButtonLink } from './Button';
+export type { ButtonProps, ButtonLinkProps } from './Button';
+export { getButtonClasses } from './buttonStyles';
+export type { ButtonVariant, ButtonSize } from './buttonStyles';
 export { Card } from './Card';
 export type { CardProps, CardVariant } from './Card';
 export { Tag } from './Tag';

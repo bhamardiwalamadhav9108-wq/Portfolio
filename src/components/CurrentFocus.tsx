@@ -28,42 +28,41 @@ const focusAreas: FocusArea[] = [
 
 export const CurrentFocus: React.FC = () => {
   return (
-    <section className="relative pt-6 pb-8 sm:pt-4 sm:pb-10 z-10">
-      <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
-
-        {/* Horizontal Divider Above the Section with CURRENT FOCUS Heading */}
+    <section aria-labelledby="current-focus-heading" className="relative pt-6 pb-8 sm:pt-4 sm:pb-10 z-10">
+      <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
         <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-5 text-left">
-          <div className="flex items-center gap-2 text-[#A66BFF]">
-            <Compass className="w-3.5 h-3.5 animate-spin-slow" />
-            <span className="font-mono text-xs uppercase tracking-widest text-[#F5F2FF] font-semibold whitespace-nowrap">
+          <div className="flex items-center gap-2 text-accent">
+            <Compass className="w-4 h-4" aria-hidden="true" />
+            <h2
+              id="current-focus-heading"
+              className="font-mono text-xs uppercase tracking-widest text-ink font-semibold whitespace-nowrap"
+            >
               CURRENT FOCUS
-            </span>
+            </h2>
           </div>
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-[#A66BFF]/60 via-[#347DFF]/40 to-transparent" />
+          <div className="editorial-hairline flex-1" />
         </div>
 
-        {/* Four Focus Items in a Single Horizontal Arrangement Across Viewport */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-white/[0.12]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-line">
           {focusAreas.map((area: FocusArea, index: number) => (
             <div
               key={area.title}
               onMouseEnter={() => sounds.playNavHover()}
-              className={`flex items-center gap-3 text-left group transition-transform hover:-translate-y-0.5 duration-200 ${
+              className={`flex items-center gap-3 text-left group ${
                 index > 0 ? 'lg:pl-6 xl:pl-8' : ''
               }`}
             >
               <div className="flex flex-col min-w-0">
-                <h3 className="text-xs sm:text-[13px] font-semibold text-[#F5F2FF] group-hover:text-white transition-colors truncate">
+                <h3 className="text-sm font-semibold text-ink leading-snug">
                   {area.title}
                 </h3>
-                <p className="text-[10px] sm:text-[11px] font-mono text-[#8E92A8] mt-0.5 leading-snug truncate">
+                <p className="text-xs font-mono text-ink-muted mt-0.5 leading-snug">
                   {area.subtitle}
                 </p>
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

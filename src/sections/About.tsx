@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import '../styles/editorial.css';
 import { Reveal } from '../components/editorial/Reveal';
 import { sounds } from '../utils/soundEffects';
+import { Button, Card } from '../components/ui';
 
 interface Principle {
   num: string;
@@ -52,7 +53,7 @@ const intersectionDomains: IntersectionDomain[] = [
     shortLabel: 'Business',
     angle: 'Digital commerce & operations',
     note: 'Applying business thinking to real operations and brand launches—from managing production costing in Knotique Business Manager to building the Clothzie streetwear venture.',
-    accent: '#A66BFF',
+    accent: 'var(--color-accent)',
     cx: 220,
     cy: 118,
   },
@@ -62,7 +63,7 @@ const intersectionDomains: IntersectionDomain[] = [
     shortLabel: 'AI Systems',
     angle: 'Multi-agent workflows',
     note: 'Designing inspectable multi-agent pipelines for research, SEO structuring, editorial drafting, and discovery—using multi-provider LLM routing to automate repetitive bottlenecks.',
-    accent: '#347DFF',
+    accent: 'var(--color-info)',
     cx: 342,
     cy: 220,
   },
@@ -72,7 +73,7 @@ const intersectionDomains: IntersectionDomain[] = [
     shortLabel: 'Software',
     angle: 'Web engineering & publishing',
     note: 'Shipping responsive web interfaces and backend tools across React, Node.js, static HTML/JS builds (Literate Guacamole), live WordPress publications (MBWriterzzz), and Canvas experiments (SWAFlibs).',
-    accent: '#38BDF8',
+    accent: 'var(--color-accent)',
     cx: 220,
     cy: 322,
   },
@@ -82,7 +83,7 @@ const intersectionDomains: IntersectionDomain[] = [
     shortLabel: 'Science & Tech',
     angle: 'Curiosity-led inquiry',
     note: 'Exploring systems ideas drawn from biology, physics, and telemetry interfaces—including the VITALIS 3D anatomy prototype and bio-inspired routing studies—kept strictly honest about their experimental scope.',
-    accent: '#10B981',
+    accent: 'var(--color-success)',
     cx: 98,
     cy: 220,
   },
@@ -96,86 +97,81 @@ export const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="editorial-section relative pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32 overflow-hidden"
+      className="editorial-section relative pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24 overflow-hidden"
     >
-      <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Top editorial transition rule */}
-        <div className="flex items-center gap-4 mb-10 sm:mb-14">
-          <span className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#A66BFF] shrink-0">
+      <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
+        <div className="flex items-center gap-4 mb-10 sm:mb-12">
+          <span className="font-mono text-xs tracking-[0.2em] uppercase text-accent font-medium shrink-0">
             01 / ABOUT
           </span>
           <div className="editorial-hairline flex-1" />
-          <span className="hidden sm:inline font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E92A8]">
+          <span className="hidden sm:inline font-mono text-xs tracking-[0.16em] uppercase text-ink-muted">
             THE PERSPECTIVE
           </span>
         </div>
 
         {/* 1. The Perspective */}
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end pb-16 sm:pb-20 border-b border-white/[0.08] text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end pb-14 sm:pb-16 border-b border-line text-left">
             <div className="lg:col-span-7">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[56px] font-semibold tracking-[-0.03em] text-[#F5F2FF] leading-[1.08]">
+              <h2 className="text-[length:var(--text-3xl)] font-semibold tracking-[-0.03em] text-ink leading-[1.08]">
                 Thinking across disciplines to build{' '}
-                <span className="font-serif italic font-normal text-[#A66BFF]">
+                <span className="font-serif italic font-normal text-accent">
                   meaningful
                 </span>{' '}
                 ventures.
               </h2>
             </div>
 
-            <div className="lg:col-span-5 space-y-3 pl-4 sm:pl-5 border-l border-[#A66BFF]/45">
-              <p className="text-sm sm:text-base text-[#F5F2FF] leading-relaxed">
+            <div className="lg:col-span-5 space-y-3 pl-4 sm:pl-5 border-l-2 border-accent-border">
+              <p className="text-[length:var(--text-sm)] sm:text-[length:var(--text-base)] text-ink leading-relaxed font-medium">
                 I&apos;m Madhav Bhamardiwala — an AI-native web developer, independent builder, and business-oriented technology explorer working across AI systems, web software, and digital ventures.
               </p>
-              <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+              <p className="text-sm text-ink-secondary leading-relaxed">
                 I enjoy looking closely at how products and small businesses actually operate before writing code—whether designing multi-agent content pipelines, shipping operations portals, or building digital commerce storefronts.
               </p>
-              <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+              <p className="text-sm text-ink-secondary leading-relaxed">
                 For me, technology is most rewarding when it turns an idea into something practical, durable, and genuinely useful.
               </p>
             </div>
           </div>
         </Reveal>
 
-        {/* 2. How I Approach Problems: Understand, Connect, Build */}
+        {/* 2. How I Approach Problems */}
         <Reveal delayMs={80}>
-          <div className="py-16 sm:py-20 border-b border-white/[0.08] text-left">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10 sm:mb-12">
-              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8E92A8]">
+          <div className="py-14 sm:py-16 border-b border-line text-left">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10">
+              <span className="font-mono text-xs tracking-[0.2em] uppercase text-ink-muted">
                 HOW I APPROACH PROBLEMS
               </span>
-              <span className="font-serif italic text-base sm:text-lg text-[#B8B8C8]">
+              <span className="font-serif italic text-base sm:text-lg text-ink-secondary">
                 Three working principles
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.1]">
+            <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-line">
               {principles.map((item, idx) => (
                 <div
                   key={item.title}
                   onMouseEnter={() => sounds.playNavHover()}
-                  className={`group py-7 lg:py-2 transition-colors ${
-                    idx === 0
-                      ? 'lg:pr-10'
-                      : idx === 1
-                        ? 'lg:px-10'
-                        : 'lg:pl-10'
+                  className={`group py-6 lg:py-2 ${
+                    idx === 0 ? 'lg:pr-10' : idx === 1 ? 'lg:px-10' : 'lg:pl-10'
                   }`}
                 >
-                  <div className="flex items-baseline justify-between gap-4 mb-4">
-                    <span className="font-mono text-xs tracking-[0.2em] text-[#A66BFF]">
+                  <div className="flex items-baseline justify-between gap-4 mb-3">
+                    <span className="font-mono text-xs tracking-[0.2em] text-accent font-semibold">
                       {item.num}
                     </span>
-                    <span className="font-mono text-[10px] tracking-wider uppercase text-[#8E92A8]">
+                    <span className="font-mono text-xs tracking-wider uppercase text-ink-muted">
                       {item.cue}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#F5F2FF] group-hover:text-white transition-colors mb-3">
+                  <h3 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-ink mb-3">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#B8B8C8] leading-relaxed">
+                  <p className="text-sm text-ink-secondary leading-relaxed">
                     {item.summary}
                   </p>
                 </div>
@@ -184,23 +180,22 @@ export const About: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* 3. The Intersection: Visual Composition */}
+        {/* 3. The Intersection */}
         <Reveal delayMs={120}>
-          <div className="py-16 sm:py-20 border-b border-white/[0.08] text-left">
+          <div className="py-14 sm:py-16 border-b border-line text-left">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Left: Editorial Intersection Diagram */}
               <div className="lg:col-span-6">
-                <div className="relative rounded-2xl bg-[#080D1B]/65 backdrop-blur-md border border-white/[0.08] p-5 sm:p-8 overflow-hidden">
+                <Card variant="default" className="p-5 sm:p-8 overflow-hidden">
                   <div className="flex items-center justify-between gap-4 mb-4">
-                    <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E92A8]">
+                    <span className="font-mono text-xs tracking-[0.18em] uppercase text-ink-muted">
                       THE INTERSECTION
                     </span>
-                    <span className="font-mono text-[10px] text-[#A66BFF] tracking-wider uppercase">
+                    <span className="font-mono text-xs text-accent tracking-wider uppercase">
                       SELECT NODE TO EXPLORE
                     </span>
                   </div>
 
-                  <div className="relative w-full max-w-[440px] mx-auto aspect-square">
+                  <div className="relative w-full max-w-[420px] mx-auto aspect-square">
                     <svg
                       viewBox="0 0 440 440"
                       className="w-full h-full select-none"
@@ -209,22 +204,19 @@ export const About: React.FC = () => {
                     >
                       <defs>
                         <radialGradient id="aboutCenterGlow" cx="50%" cy="50%" r="50%">
-                          <stop offset="0%" stopColor="rgba(166, 107, 255, 0.22)" />
-                          <stop offset="70%" stopColor="rgba(52, 125, 255, 0.06)" />
-                          <stop offset="100%" stopColor="rgba(5, 8, 16, 0)" />
+                          <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.18" />
+                          <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
                         </radialGradient>
                       </defs>
 
-                      {/* Ambient center pulse */}
                       <circle cx="220" cy="220" r="150" fill="url(#aboutCenterGlow)" />
 
-                      {/* Orbital rings */}
                       <circle
                         cx="220"
                         cy="220"
                         r="142"
                         fill="none"
-                        stroke="rgba(255, 255, 255, 0.07)"
+                        stroke="var(--border-subtle)"
                         strokeWidth="1"
                         strokeDasharray="4 6"
                       />
@@ -233,11 +225,10 @@ export const About: React.FC = () => {
                         cy="220"
                         r="102"
                         fill="none"
-                        stroke="rgba(166, 107, 255, 0.18)"
+                        stroke="var(--color-accent-border)"
                         strokeWidth="1"
                       />
 
-                      {/* Cross-connecting lines between all 4 nodes */}
                       {intersectionDomains.map((a, i) =>
                         intersectionDomains.slice(i + 1).map((b) => {
                           const isHighlighted =
@@ -251,55 +242,46 @@ export const About: React.FC = () => {
                               y2={b.cy}
                               stroke={
                                 isHighlighted
-                                  ? 'rgba(166, 107, 255, 0.45)'
-                                  : 'rgba(255, 255, 255, 0.08)'
+                                  ? 'var(--color-accent)'
+                                  : 'var(--border-subtle)'
                               }
+                              strokeOpacity={isHighlighted ? 0.55 : 1}
                               strokeWidth={isHighlighted ? 1.5 : 1}
-                              className="transition-all duration-300"
                             />
                           );
                         })
                       )}
 
-                      {/* Center nexus */}
                       <circle
                         cx="220"
                         cy="220"
-                        r="32"
-                        fill="#050810"
-                        stroke="rgba(166, 107, 255, 0.45)"
-                        strokeWidth="1.2"
+                        r="34"
+                        fill="var(--bg-canvas)"
+                        stroke="var(--color-accent-border)"
+                        strokeWidth="1.5"
                       />
                       <text
                         x="220"
                         y="216"
                         textAnchor="middle"
-                        className="fill-[#F5F2FF] text-[10px] font-mono tracking-widest uppercase"
+                        fill="var(--text-primary)"
+                        className="text-[11px] font-mono tracking-widest uppercase"
                       >
                         SYNTHESIS
                       </text>
                       <text
                         x="220"
-                        y="231"
+                        y="232"
                         textAnchor="middle"
-                        className="fill-[#A66BFF] text-[9px] font-serif italic"
+                        fill="var(--color-accent)"
+                        className="text-[11px] font-serif italic"
                       >
                         applied
                       </text>
 
-                      {/* 4 Interactive Domain Nodes */}
                       {intersectionDomains.map((domain) => {
                         const isActive = domain.id === activeDomainId;
-                        const labelOffsetY =
-                          domain.cy < 180 ? -36 : domain.cy > 260 ? 44 : 0;
-                        const labelOffsetX =
-                          domain.cx < 160 ? 0 : domain.cx > 280 ? 0 : 0;
-                        const textY =
-                          domain.cy < 180
-                            ? domain.cy - 34
-                            : domain.cy > 260
-                              ? domain.cy + 42
-                              : domain.cy + 42;
+                        const textY = domain.cy < 180 ? domain.cy - 34 : domain.cy + 42;
 
                         return (
                           <g
@@ -307,6 +289,7 @@ export const About: React.FC = () => {
                             role="button"
                             tabIndex={0}
                             aria-label={`Inspect ${domain.label}`}
+                            aria-pressed={isActive}
                             onClick={() => {
                               sounds.playNavClick();
                               setActiveDomainId(domain.id);
@@ -319,27 +302,22 @@ export const About: React.FC = () => {
                               }
                             }}
                             onMouseEnter={() => sounds.playNavHover()}
-                            className="cursor-pointer focus:outline-none"
+                            className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
                           >
-                            {/* Halo */}
                             <circle
                               cx={domain.cx}
                               cy={domain.cy}
-                              r={isActive ? 28 : 20}
+                              r={isActive ? 28 : 22}
                               fill={domain.accent}
-                              fillOpacity={isActive ? 0.14 : 0.04}
-                              className="transition-all duration-300"
+                              fillOpacity={isActive ? 0.16 : 0.06}
                             />
-                            {/* Node circle */}
                             <circle
                               cx={domain.cx}
                               cy={domain.cy}
                               r={isActive ? 17 : 13}
-                              fill="#050810"
+                              fill="var(--bg-surface)"
                               stroke={domain.accent}
-                              strokeWidth={isActive ? 2 : 1.2}
-                              strokeOpacity={isActive ? 1 : 0.65}
-                              className="transition-all duration-300"
+                              strokeWidth={isActive ? 2.2 : 1.4}
                             />
                             <circle
                               cx={domain.cx}
@@ -348,14 +326,14 @@ export const About: React.FC = () => {
                               fill={domain.accent}
                             />
 
-                            {/* Label */}
                             <text
-                              x={domain.cx + labelOffsetX}
-                              y={labelOffsetY !== 0 ? textY : domain.cy + 40}
+                              x={domain.cx}
+                              y={textY}
                               textAnchor="middle"
-                              className={`text-[11px] font-mono tracking-wider uppercase transition-colors ${
-                                isActive ? 'fill-[#F5F2FF]' : 'fill-[#8E92A8]'
-                              }`}
+                              fill={
+                                isActive ? 'var(--text-primary)' : 'var(--text-muted)'
+                              }
+                              className="text-[12px] font-mono tracking-wider uppercase font-medium"
                             >
                               {domain.shortLabel}
                             </text>
@@ -364,69 +342,69 @@ export const About: React.FC = () => {
                       })}
                     </svg>
                   </div>
-                </div>
+                </Card>
               </div>
 
-              {/* Right: Domain Reading & Interactive Tabs */}
-              <div className="lg:col-span-6 space-y-8">
+              <div className="lg:col-span-6 space-y-6">
                 <div>
-                  <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#A66BFF] block mb-3">
+                  <span className="font-mono text-xs tracking-[0.2em] uppercase text-accent block mb-3">
                     WHERE THE THREADS MEET
                   </span>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#F5F2FF] leading-tight">
+                  <h3 className="text-[length:var(--text-2xl)] font-semibold tracking-tight text-ink leading-tight">
                     Connecting{' '}
-                    <span className="font-serif italic font-normal text-[#A66BFF]">
+                    <span className="font-serif italic font-normal text-accent">
                       market sense
                     </span>{' '}
                     with technical curiosity.
                   </h3>
                 </div>
 
-                {/* Minimal selector tabs */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Interdisciplinary domains">
                   {intersectionDomains.map((domain) => {
                     const isActive = domain.id === activeDomainId;
                     return (
-                      <button
+                      <Button
                         key={domain.id}
-                        type="button"
+                        size="sm"
+                        variant={isActive ? 'secondary' : 'ghost'}
+                        aria-pressed={isActive}
                         onClick={() => {
                           sounds.playNavClick();
                           setActiveDomainId(domain.id);
                         }}
                         onMouseEnter={() => sounds.playNavHover()}
-                        className={`px-3.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
+                        className={`font-mono text-xs ${
                           isActive
-                            ? 'bg-[#080D1B] text-[#F5F2FF] border-[#A66BFF]/60'
-                            : 'bg-transparent text-[#8E92A8] border-white/[0.08] hover:text-[#F5F2FF] hover:border-white/20'
+                            ? 'border-accent-border bg-accent-soft text-ink'
+                            : 'border border-line text-ink-muted'
                         }`}
                       >
                         {domain.label}
-                      </button>
+                      </Button>
                     );
                   })}
                 </div>
 
-                {/* Active Domain Editorial Detail */}
-                <div className="pt-6 border-t border-white/[0.08] space-y-3 min-h-[130px]">
+                <div className="pt-6 border-t border-line space-y-3 min-h-[120px]">
                   <div className="flex items-center gap-3">
                     <span
-                      className="w-2 h-2 rounded-full shrink-0"
+                      aria-hidden="true"
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: activeDomain.accent }}
                     />
-                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#F5F2FF]">
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink font-semibold">
                       {activeDomain.label}
                     </span>
-                    <span className="text-xs font-serif italic text-[#8E92A8]">
+                    <span className="text-sm font-serif italic text-ink-muted">
                       — {activeDomain.angle}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base text-[#B8B8C8] leading-relaxed">
+                  <p className="text-[length:var(--text-sm)] sm:text-[length:var(--text-base)] text-ink-secondary leading-relaxed">
                     {activeDomain.note}
                   </p>
                 </div>
 
-                <p className="text-xs font-mono text-[#8E92A8] pt-2 border-t border-white/[0.05]">
+                <p className="text-xs font-mono text-ink-muted pt-3 border-t border-line">
                   Interdisciplinary curiosity: Biology · Physics · Systems Thinking · Venture Craft
                 </p>
               </div>
@@ -436,20 +414,20 @@ export const About: React.FC = () => {
 
         {/* 4. The Philosophy */}
         <Reveal delayMs={150}>
-          <div className="pt-14 sm:pt-18 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
+          <div className="pt-14 sm:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
             <div className="lg:col-span-3">
-              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8E92A8]">
+              <span className="font-mono text-xs tracking-[0.2em] uppercase text-ink-muted">
                 THE PHILOSOPHY
               </span>
             </div>
 
-            <div className="lg:col-span-9 space-y-6">
-              <blockquote className="font-serif italic text-2xl sm:text-3xl lg:text-[34px] text-[#F5F2FF] leading-[1.35] font-normal">
+            <div className="lg:col-span-9 space-y-5">
+              <blockquote className="font-serif italic text-2xl sm:text-3xl lg:text-[34px] text-ink leading-[1.35] font-normal">
                 “Good software doesn&apos;t just automate tasks—it helps independent builders and businesses operate{' '}
-                <span className="text-[#A66BFF]">with greater clarity, durability, and purpose</span>.”
+                <span className="text-accent">with greater clarity, durability, and purpose</span>.”
               </blockquote>
 
-              <p className="text-sm sm:text-base text-[#B8B8C8] leading-relaxed max-w-2xl">
+              <p className="text-[length:var(--text-sm)] sm:text-[length:var(--text-base)] text-ink-secondary leading-relaxed max-w-2xl">
                 Curiosity opens the right questions; cross-disciplinary exploration connects software with economics; consistent shipping tests which ideas actually work.
               </p>
             </div>

@@ -5,6 +5,7 @@ import { navigationData } from '../data/navigation';
 import { WhatsAppIcon, GmailIcon, LinkedInIcon } from '../components/Icons';
 import { Reveal } from '../components/editorial/Reveal';
 import { SectionIntro } from '../components/editorial/SectionIntro';
+import { Button } from '../components/ui';
 import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
 
 export const Contact: React.FC = () => {
@@ -51,12 +52,15 @@ export const Contact: React.FC = () => {
     window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
+  const inputClassName =
+    'w-full min-h-[44px] px-4 py-3 rounded-xl bg-surface border border-line-strong text-sm text-ink placeholder:text-[var(--text-placeholder)] focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 transition-colors';
+
   return (
     <section
       id="contact"
-      className="editorial-section relative py-20 sm:py-24 lg:py-32 bg-[#080D1B]/30 border-t border-white/[0.06] overflow-hidden"
+      className="editorial-section relative py-20 sm:py-24 bg-surface-subtle border-t border-line overflow-hidden"
     >
-      <div className="w-full max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
         <SectionIntro
           index="05"
           label="CONTACT"
@@ -67,104 +71,100 @@ export const Contact: React.FC = () => {
 
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-left">
-            {/* Left Column: Direct Channels List */}
             <div className="lg:col-span-5">
-              <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                {/* LinkedIn */}
+              <div className="divide-y divide-line border-y border-line">
                 <a
                   href={linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => sounds.playNavHover()}
                   onClick={() => sounds.playNavClick()}
-                  className="py-5 flex items-center justify-between gap-4 group"
+                  className="py-5 min-h-[64px] flex items-center justify-between gap-4 group rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <LinkedInIcon className="w-4.5 h-4.5 text-[#38BDF8] shrink-0" />
+                    <LinkedInIcon className="w-5 h-5 text-[var(--color-info)] shrink-0" />
                     <div className="min-w-0">
-                      <div className="text-sm sm:text-base font-medium text-[#F5F2FF] group-hover:text-white transition-colors">
+                      <div className="text-base font-medium text-ink group-hover:text-accent transition-colors">
                         LinkedIn
                       </div>
-                      <div className="text-xs font-mono text-[#8E92A8] truncate">
+                      <div className="text-xs font-mono text-ink-muted truncate">
                         /in/madhav-bhamardiwala
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#8E92A8] group-hover:text-[#A66BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true" />
                 </a>
 
-                {/* Email */}
                 <div className="py-5 flex items-center justify-between gap-4">
                   <a
                     href={`mailto:${emailAddress}`}
                     onMouseEnter={() => sounds.playNavHover()}
                     onClick={() => sounds.playNavClick()}
-                    className="flex items-center gap-4 min-w-0 group flex-1"
+                    className="flex items-center gap-4 min-w-0 group flex-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    <GmailIcon className="w-4.5 h-4.5 text-[#A66BFF] shrink-0" />
+                    <GmailIcon className="w-5 h-5 text-accent shrink-0" />
                     <div className="min-w-0">
-                      <div className="text-sm sm:text-base font-medium text-[#F5F2FF] group-hover:text-white transition-colors">
+                      <div className="text-base font-medium text-ink group-hover:text-accent transition-colors">
                         Email
                       </div>
-                      <div className="text-xs font-mono text-[#8E92A8] truncate">
+                      <div className="text-xs font-mono text-ink-muted truncate">
                         {emailAddress}
                       </div>
                     </div>
                   </a>
 
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-[#B8B8C8] hover:text-white border border-white/[0.1] hover:border-[#A66BFF]/50 transition-colors cursor-pointer shrink-0"
+                    aria-label={copiedEmail ? 'Email copied to clipboard' : 'Copy email address'}
+                    className="font-mono text-xs shrink-0"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                        <Check className="w-3.5 h-3.5 text-[var(--color-success)]" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Copy</span>
                       </>
                     )}
-                  </button>
+                  </Button>
                 </div>
 
-                {/* WhatsApp */}
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => sounds.playNavHover()}
                   onClick={() => sounds.playNavClick()}
-                  className="py-5 flex items-center justify-between gap-4 group"
+                  className="py-5 min-h-[64px] flex items-center justify-between gap-4 group rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <WhatsAppIcon className="w-4.5 h-4.5 text-[#34D399] shrink-0" />
+                    <WhatsAppIcon className="w-5 h-5 text-[var(--color-success)] shrink-0" />
                     <div className="min-w-0">
-                      <div className="text-sm sm:text-base font-medium text-[#F5F2FF] group-hover:text-white transition-colors">
+                      <div className="text-base font-medium text-ink group-hover:text-accent transition-colors">
                         WhatsApp
                       </div>
-                      <div className="text-xs font-mono text-[#8E92A8]">
+                      <div className="text-xs font-mono text-ink-muted">
                         Direct conversation
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#8E92A8] group-hover:text-[#34D399] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-[var(--color-success)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            {/* Right Column: Clean Message Composer */}
             <div className="lg:col-span-7">
-              <form onSubmit={handleEmailSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <form onSubmit={handleEmailSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E92A8] mb-2"
+                      className="block font-mono text-xs uppercase tracking-[0.16em] text-ink-muted mb-2"
                     >
                       Name
                     </label>
@@ -174,14 +174,14 @@ export const Contact: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full px-4 py-3 rounded-xl bg-[#050810]/80 border border-white/[0.1] text-sm text-[#F5F2FF] placeholder-white/25 focus:outline-none focus:border-[#A66BFF] transition-colors"
+                      className={inputClassName}
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E92A8] mb-2"
+                      className="block font-mono text-xs uppercase tracking-[0.16em] text-ink-muted mb-2"
                     >
                       Email
                     </label>
@@ -191,7 +191,7 @@ export const Contact: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@domain.com"
-                      className="w-full px-4 py-3 rounded-xl bg-[#050810]/80 border border-white/[0.1] text-sm text-[#F5F2FF] placeholder-white/25 focus:outline-none focus:border-[#A66BFF] transition-colors"
+                      className={inputClassName}
                     />
                   </div>
                 </div>
@@ -199,7 +199,7 @@ export const Contact: React.FC = () => {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E92A8] mb-2"
+                    className="block font-mono text-xs uppercase tracking-[0.16em] text-ink-muted mb-2"
                   >
                     Topic
                   </label>
@@ -209,14 +209,14 @@ export const Contact: React.FC = () => {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="What would you like to explore together?"
-                    className="w-full px-4 py-3 rounded-xl bg-[#050810]/80 border border-white/[0.1] text-sm text-[#F5F2FF] placeholder-white/25 focus:outline-none focus:border-[#A66BFF] transition-colors"
+                    className={inputClassName}
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E92A8] mb-2"
+                    className="block font-mono text-xs uppercase tracking-[0.16em] text-ink-muted mb-2"
                   >
                     Message
                   </label>
@@ -226,29 +226,31 @@ export const Contact: React.FC = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share a brief note..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#050810]/80 border border-white/[0.1] text-sm text-[#F5F2FF] placeholder-white/25 focus:outline-none focus:border-[#A66BFF] transition-colors resize-none"
+                    className={`${inputClassName} resize-none`}
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-                  <button
+                  <Button
                     type="submit"
+                    variant="primary"
+                    size="md"
                     onMouseEnter={() => sounds.playNavHover()}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-white bg-gradient-to-r from-[#A66BFF] to-[#347DFF] hover:opacity-95 transition-opacity cursor-pointer"
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Send via Email</span>
-                  </button>
+                  </Button>
 
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                    size="md"
                     onClick={handleWhatsAppDirect}
                     onMouseEnter={() => sounds.playNavHover()}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-mono text-[#F5F2FF] bg-[#050810]/80 border border-white/15 hover:border-[#34D399]/60 transition-colors cursor-pointer"
+                    className="font-mono text-xs"
                   >
-                    <WhatsAppIcon className="w-4 h-4 text-[#34D399]" />
+                    <WhatsAppIcon className="w-4 h-4 text-[var(--color-success)]" />
                     <span>Send via WhatsApp</span>
-                  </button>
+                  </Button>
                 </div>
               </form>
             </div>
