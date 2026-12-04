@@ -71,23 +71,23 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             : 'bg-[var(--bg-header)] border-line py-2.5 sm:py-3'
         }`}
       >
-        <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1700px] mx-auto px-4 sm:px-10 lg:px-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left Brand Identity */}
           <a
             href="#home"
             onClick={(e) => handleLinkClick(e, '#home')}
             onMouseEnter={() => sounds.playNavHover()}
-            className="min-h-[44px] flex items-center group text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="min-h-[44px] min-w-0 flex-1 lg:flex-initial flex items-center group text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="font-serif text-2xl sm:text-3xl font-normal text-ink tracking-tight leading-none">
+            <span className="font-serif text-xl sm:text-3xl font-normal text-ink tracking-tight leading-none shrink-0">
               {navigationData.brand.monogram}
             </span>
-            <span className="h-5 sm:h-6 w-[1px] bg-line-strong mx-3 sm:mx-3.5" />
-            <div className="flex flex-col">
-              <span className="text-xs sm:text-sm font-semibold tracking-wide text-ink group-hover:text-accent transition-colors leading-tight">
+            <span className="h-5 sm:h-6 w-[1px] bg-line-strong mx-2.5 sm:mx-3.5 shrink-0" />
+            <div className="flex flex-col min-w-0">
+              <span className="text-xs sm:text-sm font-semibold tracking-wide text-ink group-hover:text-accent transition-colors leading-tight truncate">
                 {navigationData.brand.name}
               </span>
-              <span className="text-[10px] sm:text-xs font-mono tracking-[0.04em] sm:tracking-wider text-accent uppercase mt-0.5 leading-tight whitespace-nowrap">
+              <span className="text-[10px] sm:text-xs font-mono tracking-[0.03em] sm:tracking-wider text-accent uppercase mt-0.5 leading-tight truncate">
                 {navigationData.brand.descriptor}
               </span>
             </div>
@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           </div>
 
           {/* Mobile Controls: Theme Toggle + Menu Button (>= 44px targets) */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <ThemeToggle />
             <button
               ref={menuButtonRef}
