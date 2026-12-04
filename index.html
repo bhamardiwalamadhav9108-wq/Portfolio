@@ -1,12 +1,35 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060913" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('mb-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'dark');
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#060913' : '#F8FAFC');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin.woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://bonny-white-panther-86.hostingersite.com/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Madhav Bhamardiwala — AI-native web developer, independent builder, and business-oriented technology explorer creating web software, intelligent workflows, and digital ventures." />
     <meta name="keywords" content="Madhav Bhamardiwala, AI-Native Web Developer, Independent Builder, Multi-Agent AI Workflows, Software Development, Digital Commerce, Clothzie, MBWriterzzz, Knotique" />
     <meta property="og:title" content="Madhav Bhamardiwala | AI-Native Web Developer &amp; Independent Builder" />
@@ -22,13 +45,8 @@
     <meta name="twitter:description" content="AI-native web development, software projects, multi-agent AI workflows, and digital commerce ventures by Madhav Bhamardiwala." />
     <meta name="twitter:image" content="https://bonny-white-panther-86.hostingersite.com/og-image.png" />
     <title>Madhav Bhamardiwala | AI-Native Web Developer &amp; Independent Builder</title>
-    
-    <!-- Google Fonts: Playfair Display, Inter, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#050810] text-[#F5F2FF] selection:bg-[#A66BFF]/30 selection:text-white antialiased overflow-x-hidden min-h-screen">
+  <body class="bg-canvas text-ink selection:bg-accent/25 selection:text-ink antialiased min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
