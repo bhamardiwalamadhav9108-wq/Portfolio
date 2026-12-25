@@ -2,6 +2,7 @@ import React from 'react';
 import type { Project, ProjectDevelopmentStatus } from '../data/projects';
 import { sounds } from '../utils/soundEffects';
 import { Card, Tag, type TagTone } from './ui';
+import { GitHubIcon } from './Icons';
 import { ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react';
 
 interface ProjectCardProps {
@@ -35,7 +36,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         as="article"
         variant="interactive"
         onMouseEnter={() => sounds.playCardHover()}
-        className="group relative flex flex-col h-full rounded-xl overflow-hidden text-left focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+        className="gradient-border-card group relative flex flex-col h-full rounded-xl overflow-hidden text-left focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
       >
         <div className="relative w-full aspect-[16/8] overflow-hidden bg-surface-elevated">
           <img
@@ -81,7 +82,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       as="article"
       variant="interactive"
       onMouseEnter={() => sounds.playCardHover()}
-      className="group relative flex flex-col overflow-hidden focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+      className="gradient-border-card group relative flex flex-col overflow-hidden focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
     >
       {/* Thumbnail Area */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-surface-elevated border-b border-line">
@@ -164,14 +165,27 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 onClick={() => sounds.playButtonClick()}
                 title={`Visit ${project.name}`}
                 aria-label={`Open live website for ${project.name}`}
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--color-success-soft)] hover:bg-accent-soft text-[var(--color-success)] border border-[var(--color-success-border)] hover:border-accent-border transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl bg-[var(--color-success-soft)] hover:bg-accent-soft text-[var(--color-success)] border border-[var(--color-success-border)] hover:border-accent-border transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
             )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sounds.playButtonClick()}
+                title={`View ${project.name} source on GitHub`}
+                aria-label={`View ${project.name} source repository on GitHub`}
+                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl bg-surface-elevated hover:bg-accent-soft text-ink-secondary hover:text-accent border border-line hover:border-accent-border transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <GitHubIcon className="w-4 h-4" />
+              </a>
+            )}
 
             <span className="text-xs font-mono text-ink-muted truncate">
-              {project.liveDeployment ? project.liveDeployment.provider : project.status}
+              {project.liveDeployment ? project.liveDeployment.provider : project.repoUrl ? 'GitHub' : project.status}
             </span>
           </div>
 

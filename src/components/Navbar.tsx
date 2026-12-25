@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { navigationData } from '../data/navigation';
 import type { NavItem, SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
-import { WhatsAppIcon, GmailIcon, LinkedInIcon } from './Icons';
+import { WhatsAppIcon, GmailIcon, LinkedInIcon, GitHubIcon } from './Icons';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { Menu, X } from 'lucide-react';
 
@@ -37,6 +37,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
   const renderSocialIcon = (icon: SocialLink['icon']) => {
     switch (icon) {
+      case 'github':
+        return <GitHubIcon className="w-4 h-4" />;
       case 'whatsapp':
         return <WhatsAppIcon className="w-4 h-4" />;
       case 'gmail':

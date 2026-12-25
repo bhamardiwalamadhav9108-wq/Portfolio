@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import '../styles/editorial.css';
 import { sounds } from '../utils/soundEffects';
 import { navigationData } from '../data/navigation';
-import { WhatsAppIcon, GmailIcon, LinkedInIcon } from '../components/Icons';
+import { WhatsAppIcon, GmailIcon, LinkedInIcon, GitHubIcon } from '../components/Icons';
 import { Reveal } from '../components/editorial/Reveal';
 import { SectionIntro } from '../components/editorial/SectionIntro';
 import { Button } from '../components/ui';
-import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
+import { auditedGitHubAccounts } from '../data/githubRepos';
+import { ArrowUpRight, Check, Copy, FileText, Send } from 'lucide-react';
 
 export const Contact: React.FC = () => {
   const [name, setName] = useState('');
@@ -62,7 +63,7 @@ export const Contact: React.FC = () => {
     >
       <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
         <SectionIntro
-          index="05"
+          index="09"
           label="CONTACT"
           titlePrefix="Let's build something"
           titleEmphasis="meaningful."
@@ -154,6 +155,64 @@ export const Contact: React.FC = () => {
                     </div>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-[var(--color-success)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true" />
+                </a>
+
+                <div className="py-5 space-y-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <a
+                      href="https://github.com/Itisnotme9108"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => sounds.playNavHover()}
+                      onClick={() => sounds.playNavClick()}
+                      className="flex items-center gap-4 min-w-0 group flex-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <GitHubIcon className="w-5 h-5 text-accent shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                          GitHub
+                        </div>
+                        <div className="text-xs font-mono text-ink-muted truncate">
+                          Public profiles across 5 audited accounts
+                        </div>
+                      </div>
+                    </a>
+                    <ArrowUpRight className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pl-9">
+                    {auditedGitHubAccounts.map((acct) => (
+                      <a
+                        key={acct.account}
+                        href={acct.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => sounds.playNavClick()}
+                        className="px-2.5 py-1 rounded-full bg-surface border border-line hover:border-accent-border font-mono text-[11px] text-ink-secondary hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      >
+                        {acct.account} ({acct.publicRepoCount})
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <a
+                  href={`mailto:${emailAddress}?subject=Resume%20Request%20%7C%20Madhav%20Bhamardiwala`}
+                  onMouseEnter={() => sounds.playNavHover()}
+                  onClick={() => sounds.playNavClick()}
+                  className="py-5 min-h-[64px] flex items-center justify-between gap-4 group rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <FileText className="w-5 h-5 text-[var(--color-warning)] shrink-0" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <div className="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                        Resume
+                      </div>
+                      <div className="text-xs font-mono text-ink-muted truncate">
+                        PDF pending upload · Request via email
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-[var(--color-warning)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </div>

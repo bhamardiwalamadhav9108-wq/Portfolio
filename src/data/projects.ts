@@ -51,6 +51,20 @@ export interface ShowcaseDetailContent {
   statusNote?: string;
 }
 
+export interface StructuredCaseStudyDetail {
+  statusLabel: string;
+  implementedScope: string[];
+  plannedScope: string[];
+  problem: string;
+  vision: string;
+  personalContribution: string;
+  architecture: string;
+  stackRationale: string;
+  challenges: string;
+  validationEvidence: string;
+  resultsAndFutureDirection: string;
+}
+
 export interface Project {
   id: string;
   index: string;
@@ -73,8 +87,10 @@ export interface Project {
   layoutVariant?: 'spread-1' | 'spread-2' | 'spread-3';
   tags: string[];
   technologies: string[];
+  repoUrl?: string;
   liveDeployment?: ProjectLiveDeployment;
   caseStudy?: ProjectCaseStudySection;
+  caseStudyDetail?: StructuredCaseStudyDetail;
   showcase: ShowcaseDetailContent;
   isVisible: boolean;
 }
@@ -233,6 +249,7 @@ export const projectsData: Project[] = [
       'Node.js / Express',
       'SQLite / Knex.js',
     ],
+    repoUrl: 'https://github.com/knotiqueoffic-max/nsfb-9108',
     liveDeployment: {
       provider: 'Netlify',
       url: 'https://knotiquebusinessmanager.netlify.app/',
@@ -673,6 +690,7 @@ export const projectsData: Project[] = [
       'BodyParts3D',
       'Tailwind CSS',
     ],
+    repoUrl: 'https://github.com/Itisnotme9108/VITALIS-Frontend',
     caseStudy: {
       challenge:
         'Presenting multi-system physiological charts alongside 3D anatomical structures without cluttering the operator or obscuring whether readings are live or simulated.',
@@ -787,6 +805,7 @@ export const projectsData: Project[] = [
       'Trigonometric Kinematics',
       'Vector Geometry',
     ],
+    repoUrl: 'https://github.com/knotiqueoffic-max/SWAFlibs-Character-design',
     caseStudy: {
       challenge:
         'Creating organic, responsive character motion directly in the browser with minimal asset weight.',
@@ -1149,6 +1168,90 @@ export const projectsData: Project[] = [
       ],
       externalLink: null,
       statusNote: 'Conceptual Exploration — No Live Deployment',
+    },
+    isVisible: true,
+  },
+  {
+    id: 'local-bulk-email-studio',
+    index: '11',
+    name: 'Local Bulk Email Marketing Studio',
+    tagline: 'FastAPI + SQLite Local SMTP & Optional Mailchimp Studio',
+    description:
+      'A locally hosted Windows email marketing application built with FastAPI, SQLAlchemy, SQLite, Vanilla JS, Quill.js, and Chart.js supporting local SMTP infrastructure and optional Mailchimp Marketing API integration.',
+    shortDescription:
+      'Local FastAPI email studio with dual SMTP and optional Mailchimp provider support.',
+    problemOrOpportunity:
+      'Small operators often want local control over contact lists, email templates, and sending queues without mandatory Docker setups or paid cloud marketing suites.',
+    contribution:
+      'Published source repository `Itisnotme9108/legendary-meme` implementing FastAPI backend, SQLite persistence, SMTP/Mailchimp adapters, and browser UI.',
+    category: 'AI & Intelligent Systems',
+    status: 'Prototype',
+    image: '/images/projects/market-agent.svg',
+    imageAlt:
+      'System architecture illustration representing Local Bulk Email Marketing Studio provider routing',
+    accentColor: '#38BDF8',
+    isFeatured: false,
+    tags: ['Email Marketing', 'FastAPI', 'SMTP', 'Local First'],
+    technologies: ['Python', 'FastAPI', 'SQLAlchemy / SQLite', 'Vanilla JS', 'Quill.js'],
+    repoUrl: 'https://github.com/Itisnotme9108/legendary-meme',
+    caseStudy: {
+      challenge:
+        'Supporting both direct SMTP infrastructure (Hostinger/Gmail/compatible SMTP) and optional Mailchimp API inside one local Windows interface.',
+      solution:
+        'Built a FastAPI + SQLAlchemy/SQLite studio with 15 documented data tables, background lifespan tasks, and a lightweight Vanilla JS frontend.',
+      keyHighlights: [
+        'Public repository Itisnotme9108/legendary-meme updated 2026-12-25',
+        'No Docker or mandatory cloud service required; Mailchimp API is optional',
+        'Serves as a public building block related to Marketing Machine',
+      ],
+    },
+    showcase: {
+      projectNumber: '11',
+      subtitle: 'Local Windows Bulk Email Studio (Itisnotme9108/legendary-meme)',
+      shortDescription:
+        'Public Python/FastAPI application unifying local SMTP and optional Mailchimp API workflows inside a local-first Windows interface.',
+      overviewHeading: 'Dual-Provider Local Email Tooling',
+      overviewParagraphs: [
+        'Local Bulk Email Marketing Studio runs locally on 127.0.0.1:8000 using FastAPI, SQLAlchemy, SQLite, Vanilla JS, Quill.js, and Chart.js.',
+        'It supports local SMTP servers (such as Hostinger SMTP or Gmail SMTP) alongside optional Mailchimp Marketing API integration.',
+      ],
+      contextHeading: 'Public Scope & Evidence',
+      contextLead:
+        'Source code and README are publicly inspectable at github.com/Itisnotme9108/legendary-meme.',
+      contextParagraphs: [
+        'No external SaaS hosting, user count, or deliverability performance metrics are claimed; the repository is documented as a local Windows prototype.',
+      ],
+      approachHeading: 'Core Components',
+      approachIntro:
+        'Documented structure inside the public repository.',
+      approachPillars: [
+        {
+          index: '01',
+          title: 'FastAPI Backend',
+          body: 'Manages lifespan initialization, database seeding, worker/scheduler loops, and security headers.',
+        },
+        {
+          index: '02',
+          title: 'SQLite Persistence',
+          body: 'SQLAlchemy engine with WAL mode, foreign keys, and tables for contacts, lists, campaigns, queues, logs, and suppressions.',
+        },
+        {
+          index: '03',
+          title: 'Provider Abstraction',
+          body: 'Switches cleanly between local SMTP servers and optional Mailchimp Marketing API without requiring cloud services.',
+        },
+      ],
+      additionalHeading: 'Verification Notes',
+      additionalQuote:
+        '“Local-first tools keep small campaign workflows transparent and independent.”',
+      additionalNotes: [
+        'No public benchmark or production deliverability metrics are claimed — Evidence pending.',
+      ],
+      externalLink: {
+        url: 'https://github.com/Itisnotme9108/legendary-meme',
+        label: 'View Itisnotme9108/legendary-meme on GitHub',
+      },
+      statusNote: 'Public GitHub Repository — Local Prototype',
     },
     isVisible: true,
   },

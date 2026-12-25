@@ -4,12 +4,15 @@ import type { ProjectDevelopmentStatus } from '../data/projects';
 import type { ShowcaseDetailContent, ShowcaseProject } from '../data/editorialContent';
 import { sounds } from '../utils/soundEffects';
 import { Button, ButtonLink, Tag, type TagTone } from './ui';
+import { GitHubIcon } from './Icons';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Clock,
   ExternalLink,
   Layers,
   X,
@@ -353,7 +356,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 {detail.shortDescription}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 {externalUrl ? (
                   <ButtonLink href={externalUrl} external variant="primary" size="md" onClick={() => sounds.playButtonClick()}>
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -365,6 +368,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     <Layers className="w-4 h-4 text-[var(--color-info)]" aria-hidden="true" />
                     <span>{detail.statusNote || `${project.status} — Local / Internal Build`}</span>
                   </span>
+                )}
+                {project.repoUrl && project.repoUrl !== externalUrl && (
+                  <ButtonLink href={project.repoUrl} external variant="secondary" size="md" onClick={() => sounds.playButtonClick()}>
+                    <GitHubIcon className="w-4 h-4 text-accent" />
+                    <span>View on GitHub</span>
+                  </ButtonLink>
                 )}
               </div>
             </div>
@@ -394,7 +403,90 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
         </section>
 
-        {/* B. OVERVIEW */}
+        {/* B. STRUCTURED 8-PART CASE STUDY (Featured Systems) OR CLASSIC EDITORIAL SECTIONS */}
+        {project.caseStudyDetail ? (
+          <section className="py-12 sm:py-16 border-b border-line space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="font-mono text-xs tracking-[0.2em] uppercase text-accent block mb-1">
+                  STRUCTURED CASE STUDY
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+                  8-Part Engineering &amp; Product Breakdown
+                </h3>
+              </div>
+              <Tag tone="accent" dot>{project.caseStudyDetail.statusLabel}</Tag>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="p-5 rounded-xl bg-surface border border-line space-y-2.5">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--color-success)] font-semibold">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Implemented / Documented</span>
+                </div>
+                <ul className="space-y-2 text-sm text-ink-secondary leading-relaxed">
+                  {project.caseStudyDetail.implementedScope.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)] mt-2 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="p-5 rounded-xl bg-surface border border-line space-y-2.5">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--color-warning)] font-semibold">
+                  <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Planned / Pending Evidence</span>
+                </div>
+                <ul className="space-y-2 text-sm text-ink-secondary leading-relaxed">
+                  {project.caseStudyDetail.plannedScope.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)] mt-2 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                ['01 / Problem', project.caseStudyDetail.problem],
+                ['02 / Vision', project.caseStudyDetail.vision],
+                ['03 / Personal Contribution', project.caseStudyDetail.personalContribution],
+                ['04 / Architecture', project.caseStudyDetail.architecture],
+                ['05 / Stack Rationale', project.caseStudyDetail.stackRationale],
+                ['06 / Challenges', project.caseStudyDetail.challenges],
+                ['07 / Validation Evidence', project.caseStudyDetail.validationEvidence],
+                ['08 / Results & Future Direction', project.caseStudyDetail.resultsAndFutureDirection],
+              ].map(([title, body]) => (
+                <div key={title} className="p-5 rounded-xl bg-surface border border-line space-y-2">
+                  <h4 className="font-mono text-xs uppercase tracking-[0.16em] text-accent font-semibold">
+                    {title}
+                  </h4>
+                  <p className="text-sm text-ink-secondary leading-relaxed">{body}</p>
+                </div>
+              ))}
+            </div>
+
+            {project.technologies.length > 0 && (
+              <div className="pt-4 flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs uppercase tracking-wider text-ink-muted mr-2">
+                  Technologies &amp; Stack:
+                </span>
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1 rounded-lg text-xs font-mono bg-surface border border-line text-ink-secondary"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
+          </section>
+        ) : (
+        <>
         <section className="py-12 sm:py-16 border-b border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           <div className="lg:col-span-4 space-y-2">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-accent block">
@@ -608,6 +700,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
           </div>
         </section>
+        </>
+        )}
 
         {/* H. PROJECT NAVIGATION */}
         <nav aria-label="Project showcase navigation" className="pt-12 sm:pt-14">
