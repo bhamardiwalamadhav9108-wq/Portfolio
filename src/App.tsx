@@ -1,26 +1,18 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { BinaryBackground } from './components/BinaryBackground';
 import { Navbar } from './components/Navbar';
-import { StickySectionNav } from './components/StickySectionNav';
 import { Hero } from './components/Hero';
 import { ImpactStats } from './components/ImpactStats';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { CurrentFocus } from './components/CurrentFocus';
 import { About } from './sections/About';
 import { Work } from './sections/Work';
-import { RepoLab } from './sections/RepoLab';
-import { BuildLog } from './sections/BuildLog';
 import { Research } from './sections/Research';
 import { VentureLab } from './sections/VentureLab';
-import { Writing } from './sections/Writing';
-import { Experience } from './sections/Experience';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
-import {
-  featuredSystems,
-  featuredSystemToShowcaseProject,
-} from './data/featuredSystems';
+import { projectsData } from './data/projects';
 import {
   allProjects,
   type ShowcaseProject,
@@ -28,28 +20,21 @@ import {
 import { sounds } from './utils/soundEffects';
 
 export function App() {
-  const featuredSystemProjects = useMemo<ShowcaseProject[]>(
-    () => featuredSystems.map(featuredSystemToShowcaseProject),
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const [selectedProject, setSelectedProject] = useState<ShowcaseProject | null>(null);
+  const [showcaseGroup, setShowcaseGroup] = useState<'home' | 'work'>('work');
+
+  const homepageFeaturedProjects = useMemo<ShowcaseProject[]>(
+    () =>
+      projectsData
+        .filter((p) => p.isFeatured && p.isVisible)
+        .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0))
+        .slice(0, 3),
     []
   );
 
-  const [activeSection, setActiveSection] = useState<string>('home');
-  const [selectedProject, setSelectedProject] = useState<ShowcaseProject | null>(() => {
-    if (typeof window === 'undefined') return null;
-    const hash = window.location.hash;
-    if (!hash.startsWith('#case-study-')) return null;
-    const targetId = hash.replace('#case-study-', '');
-    return featuredSystemProjects.find((p) => p.id === targetId) ?? null;
-  });
-  const [showcaseGroup, setShowcaseGroup] = useState<'featured' | 'work'>('featured');
-
   const activeShowcaseList =
-    showcaseGroup === 'featured' ? featuredSystemProjects : allProjects;
-
-  const handleSelectFeaturedSystem = useCallback((project: ShowcaseProject) => {
-    setShowcaseGroup('featured');
-    setSelectedProject(project);
-  }, []);
+    showcaseGroup === 'home' ? homepageFeaturedProjects : allProjects;
 
   const handleSelectWorkProject = useCallback((project: ShowcaseProject) => {
     setShowcaseGroup('work');
@@ -71,40 +56,14 @@ export function App() {
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (hash.startsWith('#case-study-')) {
-        const targetId = hash.replace('#case-study-', '');
-        const matched = featuredSystemProjects.find((p) => p.id === targetId);
-        if (matched) {
-          setShowcaseGroup('featured');
-          setSelectedProject(matched);
-        }
-      }
-    };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [featuredSystemProjects]);
-
-  useEffect(() => {
-    const sectionIds = [
-      'home',
-      'about',
-      'work',
-      'repo-lab',
-      'build-log',
-      'research',
-      'venture-lab',
-      'writing',
-      'experience',
-      'contact',
-    ];
+    const sectionIds = ['home', 'about', 'work', 'research', 'venture-lab', 'contact'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -119,7 +78,7 @@ export function App() {
       },
       {
         threshold: 0.05,
-        rootMargin: '-12% 0px -45% 0px',
+        rootMargin: '-10% 0px -40% 0px',
       }
     );
 
@@ -129,40 +88,34 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-canvas text-ink selection:bg-accent/25 selection:text-ink">
-      {/* Preserved Background Binary Animation */}
+      {/* Background layer */}
       <BinaryBackground />
 
-      {/* Persistent Primary Navigation */}
+      {/* Persistent Navigation */}
       <Navbar activeSection={activeSection} />
 
       {/* Main Content Layout */}
       <main id="main-content" tabIndex={-1} className="relative z-10 flex flex-col focus:outline-none">
         <Hero />
         <ImpactStats />
-        <FeaturedProjects onSelectProject={handleSelectFeaturedSystem} />
-        <CurrentFocus />
-
-        {/* Sticky Section Quick Navigation */}
-        <StickySectionNav activeSection={activeSection} />
-
-        <About />
-        <Work
-          onSelectProject={handleSelectWorkProject}
-          onSelectFeaturedSystem={handleSelectFeaturedSystem}
+        <FeaturedProjects
+          onSelectProject={(project) => {
+            setShowcaseGroup('home');
+            setSelectedProject(project);
+          }}
         />
-        <RepoLab />
-        <BuildLog />
+        <CurrentFocus />
+        <About />
+        <Work onSelectProject={handleSelectWorkProject} />
         <Research />
         <VentureLab />
-        <Writing />
-        <Experience />
         <Contact />
       </main>
 
       {/* Footer */}
       <Footer />
 
-      {/* Immersive Case Study / Project Showcase Overlay */}
+      {/* Immersive Project Showcase Overlay */}
       <ProjectModal
         project={selectedProject}
         projects={activeShowcaseList}

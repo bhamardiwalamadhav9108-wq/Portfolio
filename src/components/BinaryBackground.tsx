@@ -29,13 +29,9 @@ export const BinaryBackground: React.FC = () => {
     let height = 0;
     let dpr = 1;
     let isDark = document.documentElement.dataset.theme === 'dark';
-    let isPageVisible = !document.hidden;
 
     const themeObserver = new MutationObserver(() => {
       isDark = document.documentElement.dataset.theme === 'dark';
-      if (reducedMotion) {
-        drawFrame(performance.now());
-      }
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -44,6 +40,11 @@ export const BinaryBackground: React.FC = () => {
 
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = mediaQuery.matches;
+
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+    };
+    mediaQuery.addEventListener('change', handleMotionChange);
 
     const streams: BinaryStream[] = [];
     const getRandomChar = (): string => (Math.random() > 0.5 ? '1' : '0');
@@ -80,17 +81,11 @@ export const BinaryBackground: React.FC = () => {
       };
     };
 
-    const resize = (force = false) => {
+    const resize = () => {
       if (!canvas) return;
-      const nextWidth = window.innerWidth;
-      const nextHeight = window.innerHeight;
-      if (!force && nextWidth === width && Math.abs(nextHeight - height) < 80) {
-        return;
-      }
-
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = nextWidth;
-      height = nextHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -111,31 +106,26 @@ export const BinaryBackground: React.FC = () => {
         const initY = Math.random() * height * 1.5 - height * 0.5;
         streams.push(createStream(colX, initY));
       }
-      if (reducedMotion) {
-        drawFrame(performance.now());
-      }
     };
+
+    resize();
+    window.addEventListener('resize', resize);
 
     let lastTime = performance.now();
 
-    function drawFrame(now: number) {
-      if (!ctx) return;
+    const drawFrame = (now: number) => {
       const dt = Math.min((now - lastTime) / 16.67, 2.5);
       lastTime = now;
 
       ctx.clearRect(0, 0, width, height);
       ctx.textBaseline = 'top';
 
-      let lastFontSize = -1;
       for (let sIdx = 0; sIdx < streams.length; sIdx++) {
         const stream = streams[sIdx];
         const streamTotalHeight = stream.length * stream.charSpacing;
-        if (stream.fontSize !== lastFontSize) {
-          ctx.font = `500 ${stream.fontSize}px "JetBrains Mono", monospace`;
-          lastFontSize = stream.fontSize;
-        }
+        ctx.font = `500 ${stream.fontSize}px "JetBrains Mono", monospace`;
 
-        if (!reducedMotion && isPageVisible) {
+        if (!reducedMotion) {
           stream.y += stream.speed * dt;
           stream.mutationTimer += dt;
           if (stream.mutationTimer >= stream.mutationInterval) {
@@ -182,56 +172,17 @@ export const BinaryBackground: React.FC = () => {
         }
       }
 
-      if (!reducedMotion && isPageVisible) {
-        animationFrameId = requestAnimationFrame(drawFrame);
-      } else {
-        animationFrameId = 0;
-      }
-    }
-
-    const handleMotionChange = (e: MediaQueryListEvent) => {
-      reducedMotion = e.matches;
-      if (reducedMotion) {
-        if (animationFrameId) {
-          cancelAnimationFrame(animationFrameId);
-          animationFrameId = 0;
-        }
-        drawFrame(performance.now());
-      } else if (isPageVisible && !animationFrameId) {
-        lastTime = performance.now();
+      if (!reducedMotion) {
         animationFrameId = requestAnimationFrame(drawFrame);
       }
     };
 
-    const handleVisibilityChange = () => {
-      isPageVisible = !document.hidden;
-      if (!isPageVisible && animationFrameId) {
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = 0;
-      } else if (isPageVisible && !reducedMotion && !animationFrameId) {
-        lastTime = performance.now();
-        animationFrameId = requestAnimationFrame(drawFrame);
-      }
-    };
-
-    const handleResize = () => resize(false);
-
-    resize(true);
-    window.addEventListener('resize', handleResize);
-    mediaQuery.addEventListener('change', handleMotionChange);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    if (!reducedMotion && isPageVisible) {
-      animationFrameId = requestAnimationFrame(drawFrame);
-    }
+    animationFrameId = requestAnimationFrame(drawFrame);
 
     return () => {
-      if (animationFrameId) {
-        cancelAnimationFrame(animationFrameId);
-      }
-      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', resize);
       mediaQuery.removeEventListener('change', handleMotionChange);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
       themeObserver.disconnect();
     };
   }, []);

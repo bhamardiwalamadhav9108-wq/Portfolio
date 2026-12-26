@@ -2,7 +2,7 @@ import React from 'react';
 import { navigationData } from '../data/navigation';
 import type { SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
-import { WhatsAppIcon, GmailIcon, LinkedInIcon, GitHubIcon } from './Icons';
+import { WhatsAppIcon, GmailIcon, LinkedInIcon } from './Icons';
 import { Button, TextLink, ThemeToggle } from './ui';
 import { ArrowUp } from 'lucide-react';
 
@@ -17,8 +17,6 @@ export const Footer: React.FC = () => {
 
   const renderSocialIcon = (icon: SocialLink['icon']) => {
     switch (icon) {
-      case 'github':
-        return <GitHubIcon className="w-4 h-4" />;
       case 'whatsapp':
         return <WhatsAppIcon className="w-4 h-4" />;
       case 'gmail':

@@ -6,23 +6,23 @@ export interface ImpactStat {
 
 export const impactStatsData: ImpactStat[] = [
   {
-    value: '13',
-    label: 'Public GitHub Repos',
-    sublabel: 'Verified private: false',
+    value: '4',
+    label: 'Live Web Properties',
+    sublabel: 'Deployed Apps & Sites',
+  },
+  {
+    value: '3',
+    label: 'Active Builds',
+    sublabel: 'AI, Commerce & Prototypes',
   },
   {
     value: '4',
-    label: 'Featured Systems',
-    sublabel: '8-Part Case Studies',
+    label: 'Core Disciplines',
+    sublabel: 'AI, Web, Commerce & R&D',
   },
   {
-    value: '5',
-    label: 'Accounts Audited',
-    sublabel: 'API Checked Dec 2026',
-  },
-  {
-    value: '4',
-    label: 'Verified Live Sites',
-    sublabel: 'HTTP 200 Checked',
+    value: '10',
+    label: 'Documented Initiatives',
+    sublabel: 'Products, Brands & Concepts',
   },
 ];

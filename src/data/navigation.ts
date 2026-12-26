@@ -6,7 +6,7 @@ export interface NavItem {
 
 export interface SocialLink {
   name: string;
-  icon: 'whatsapp' | 'gmail' | 'linkedin' | 'github';
+  icon: 'whatsapp' | 'gmail' | 'linkedin';
   href: string;
   ariaLabel: string;
   tooltip: string;
@@ -26,25 +26,7 @@ export const navigationData = {
     { name: 'Venture Lab', href: '#venture-lab', id: 'venture-lab' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ] as NavItem[],
-  sectionRailLinks: [
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Featured', href: '#work', id: 'work' },
-    { name: 'Repo Lab', href: '#repo-lab', id: 'repo-lab' },
-    { name: 'Build Log', href: '#build-log', id: 'build-log' },
-    { name: 'Research', href: '#research', id: 'research' },
-    { name: 'Venture Lab', href: '#venture-lab', id: 'venture-lab' },
-    { name: 'Writing', href: '#writing', id: 'writing' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
-  ] as NavItem[],
   socials: [
-    {
-      name: 'GitHub',
-      icon: 'github',
-      href: 'https://github.com/Itisnotme9108',
-      ariaLabel: 'Madhav Bhamardiwala on GitHub',
-      tooltip: 'GitHub Profile',
-    },
     {
       name: 'WhatsApp',
       icon: 'whatsapp',

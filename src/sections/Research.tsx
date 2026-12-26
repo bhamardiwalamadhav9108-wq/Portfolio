@@ -42,8 +42,8 @@ export const Research: React.FC = () => {
     >
       <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
         <SectionIntro
-          index="05"
-          label="RESEARCH & EXPLORATION"
+          index="03"
+          label="RESEARCH"
           titlePrefix="Questions worth"
           titleEmphasis="exploring."
           subtitle="An ongoing archive of open questions, conceptual frameworks, and honest notes on what remains untested."

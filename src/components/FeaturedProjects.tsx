@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  featuredSystems,
-  featuredSystemToShowcaseProject,
-} from '../data/featuredSystems';
+import { projectsData } from '../data/projects';
 import type { Project } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
 import { sounds } from '../utils/soundEffects';
@@ -14,9 +11,10 @@ interface FeaturedProjectsProps {
 }
 
 export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProject }) => {
-  const topSystems = featuredSystems
-    .slice(0, 3)
-    .map(featuredSystemToShowcaseProject);
+  const featuredProjects = projectsData
+    .filter((p) => p.isFeatured && p.isVisible)
+    .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0))
+    .slice(0, 3);
 
   const handleExploreAll = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -37,7 +35,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
               id="featured-projects-heading"
               className="font-mono text-xs uppercase tracking-wider text-ink font-semibold whitespace-nowrap"
             >
-              FEATURED SYSTEMS
+              FEATURED PROJECTS
             </h2>
             <div className="editorial-hairline flex-1" />
             <TextLink
@@ -52,7 +50,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5 lg:gap-4">
-            {topSystems.map((project: Project) => (
+            {featuredProjects.map((project: Project) => (
               <ProjectCard
                 key={project.id}
                 project={project}

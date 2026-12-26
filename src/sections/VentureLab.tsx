@@ -29,7 +29,7 @@ export const VentureLab: React.FC = () => {
     >
       <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
         <SectionIntro
-          index="06"
+          index="04"
           label="VENTURE LAB"
           titlePrefix="Ideas before they"
           titleEmphasis="become businesses."
@@ -94,7 +94,7 @@ export const VentureLab: React.FC = () => {
             </div>
 
             <div className="lg:col-span-8">
-              <Card variant="default" className="glass-surface p-6 sm:p-10 space-y-8">
+              <Card variant="default" className="p-6 sm:p-10 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-line">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
