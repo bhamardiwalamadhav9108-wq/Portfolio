@@ -1,6 +1,6 @@
 /* ==========================================================================
    Design System Tokens — Madhav Bhamardiwala Portfolio
-   WCAG 2.2 AA verified across both Dark and Light themes.
+   WCAG 2.2 AA verified on the permanent Dark theme.
    ========================================================================== */
 
 /* --- 1. Self-Hosted Subsetted WOFF2 Typography & Metric-Matched Fallbacks --- */
@@ -94,64 +94,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Light Theme Defaults (also explicitly mapped under [data-theme="light"]) */
-  color-scheme: light;
-  --bg-canvas: #F8FAFC;
-  --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #F1F5F9;
-  --bg-surface-subtle: rgba(15, 23, 42, 0.035);
-  --bg-header: rgba(248, 250, 252, 0.96);
-  --bg-header-scrolled: #FFFFFF;
-  --bg-overlay: #F8FAFC;
-
-  --border-subtle: rgba(15, 23, 42, 0.11);
-  --border-strong: rgba(15, 23, 42, 0.22);
-
-  --text-primary: #0F172A;      /* 17.06:1 on #F8FAFC */
-  --text-secondary: #334155;    /* 9.90:1 on #F8FAFC */
-  --text-muted: #475569;        /* 7.24:1 on #F8FAFC */
-  --text-placeholder: #64748B;  /* 4.76:1 on #FFFFFF */
-
-  /* Single Confident Accent (Violet-Indigo) */
-  --color-accent: #6D28D9;          /* 6.79:1 on #F8FAFC, 7.10:1 on #FFFFFF */
-  --color-accent-hover: #5B21B6;
-  --color-accent-strong: #6D28D9;   /* 7.10:1 with #FFFFFF button text */
-  --color-accent-strong-hover: #5B21B6;
-  --color-accent-soft: rgba(109, 40, 217, 0.09);
-  --color-accent-border: rgba(109, 40, 217, 0.32);
-  --text-on-accent: #FFFFFF;
-
-  /* Semantic Colors (AA Verified on Light Surfaces) */
-  --color-success: #047857;
-  --color-success-soft: rgba(4, 120, 87, 0.10);
-  --color-success-border: rgba(4, 120, 87, 0.30);
-
-  --color-info: #0369A1;
-  --color-info-soft: rgba(3, 105, 161, 0.10);
-  --color-info-border: rgba(3, 105, 161, 0.30);
-
-  --color-warning: #B45309;
-  --color-warning-soft: rgba(180, 83, 9, 0.10);
-  --color-warning-border: rgba(180, 83, 9, 0.30);
-
-  --color-danger: #BE123C;
-  --color-danger-soft: rgba(190, 18, 60, 0.10);
-  --color-danger-border: rgba(190, 18, 60, 0.30);
-
-  /* Subtle Architectural Grid & Shadows */
-  --grid-line: rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.11);
-  --shadow-accent: 0 4px 16px rgba(109, 40, 217, 0.22);
-  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--color-accent);
-  --scrollbar-track: #F1F5F9;
-  --scrollbar-thumb: #CBD5E1;
-  --scrollbar-thumb-hover: #94A3B8;
-}
-
-/* --- 3. Dark Theme Tokens (AA Verified on Deep Obsidian) --- */
-:root[data-theme='dark'] {
+  /* Permanent Dark Theme Tokens (AA Verified on Deep Obsidian) */
   color-scheme: dark;
   --bg-canvas: #060913;
   --bg-surface: #0C1120;
@@ -195,11 +138,13 @@
   --color-danger-soft: rgba(251, 113, 133, 0.12);
   --color-danger-border: rgba(251, 113, 133, 0.34);
 
+  /* Subtle Architectural Grid & Shadows */
   --grid-line: rgba(167, 123, 255, 0.045);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.60);
   --shadow-accent: 0 4px 20px rgba(109, 40, 217, 0.38);
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--color-accent);
   --scrollbar-track: #060913;
   --scrollbar-thumb: #1E293B;
   --scrollbar-thumb-hover: #334155;

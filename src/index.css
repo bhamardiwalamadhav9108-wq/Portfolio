@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme inline {
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -53,8 +51,6 @@
     font-size: var(--text-base);
     letter-spacing: -0.011em;
     overflow-x: clip;
-    transition: background-color var(--duration-base) var(--ease-out),
-      color var(--duration-base) var(--ease-out);
   }
 
   h1,
@@ -82,7 +78,7 @@
   }
 }
 
-/* Custom scrollbar aligned to theme tokens */
+/* Custom scrollbar aligned to dark palette tokens */
 ::-webkit-scrollbar {
   width: 8px;
 }

@@ -3,6 +3,7 @@ import { MissionTimeline } from './MissionTimeline';
 import { sounds } from '../utils/soundEffects';
 import { ButtonLink } from './ui';
 import { ArrowUpRight, Play } from 'lucide-react';
+import { professionalPositioning } from '../data/profile';
 
 export const Hero: React.FC = () => {
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
@@ -22,23 +23,22 @@ export const Hero: React.FC = () => {
           {/* Left Column: Brand Message & Core CTA */}
           <div className="w-full lg:max-w-xl xl:max-w-2xl flex flex-col items-start text-left z-10 shrink-0 lg:translate-y-6">
             <div className="font-mono text-xs uppercase tracking-widest text-ink-muted mb-3 sm:mb-4">
-              // AI-NATIVE DEVELOPER &amp; BUILDER
+              // {professionalPositioning.descriptor}
             </div>
 
             <h1 className="text-[length:var(--text-display)] font-bold tracking-tight text-ink leading-[1.1] mb-4">
-              Building{' '}
+              Business-minded{' '}
               <span className="italic font-serif font-normal text-accent">
-                Sustainable Ventures
-              </span>{' '}
-              with AI.
+                technology builder.
+              </span>
             </h1>
 
             <div className="text-[length:var(--text-sm)] sm:text-[length:var(--text-base)] text-ink-secondary leading-relaxed mb-6 max-w-lg pl-4 border-l-2 border-accent-border py-0.5 space-y-2">
               <p>
-                I&apos;m <span className="text-ink font-semibold">Madhav Bhamardiwala</span> — an AI-native web developer, independent builder, and business-oriented technology explorer.
+                <span className="text-ink font-semibold">{professionalPositioning.name}</span> — {professionalPositioning.heroIntro}
               </p>
               <p>
-                My work spans web software, multi-agent automation, and digital commerce — turning practical ideas into working products and real online ventures.
+                {professionalPositioning.heroDetail}
               </p>
             </div>
 
@@ -51,7 +51,7 @@ export const Hero: React.FC = () => {
                 onMouseEnter={() => sounds.playNavHover()}
                 className="group"
               >
-                <span>Explore My Work</span>
+                <span>Browse Projects</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </ButtonLink>
 
@@ -63,7 +63,7 @@ export const Hero: React.FC = () => {
                 onMouseEnter={() => sounds.playNavHover()}
                 className="group"
               >
-                <span>The Mission</span>
+                <span>How I Work</span>
                 <Play className="w-3.5 h-3.5 text-accent fill-transparent stroke-[2.5] transition-transform duration-[var(--duration-fast)] group-hover:scale-110" aria-hidden="true" />
               </ButtonLink>
             </div>

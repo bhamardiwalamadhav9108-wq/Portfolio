@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="haBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070C18"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <radialGradient id="haGlow" cx="62%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="560" fill="url(#haBg)"/>
+  <rect width="900" height="560" fill="url(#haGlow)"/>
+
+  <g stroke="#38BDF8" stroke-opacity="0.055" stroke-width="1">
+    <line x1="0" y1="140" x2="900" y2="140"/>
+    <line x1="0" y1="280" x2="900" y2="280"/>
+    <line x1="0" y1="420" x2="900" y2="420"/>
+    <line x1="225" y1="0" x2="225" y2="560"/>
+    <line x1="450" y1="0" x2="450" y2="560"/>
+    <line x1="675" y1="0" x2="675" y2="560"/>
+  </g>
+
+  <text x="52" y="54" font-family="Consolas, monospace" font-size="13" letter-spacing="2.2" fill="#38BDF8">// HUMAN ATLAS · 3D ANATOMY FORK</text>
+  <text x="848" y="54" font-family="Consolas, monospace" font-size="12" fill="#9198AD" text-anchor="end">FORK OF ashemag/human-atlas</text>
+  <line x1="52" y1="74" x2="848" y2="74" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Left Info -->
+  <g transform="translate(52, 134)">
+    <text x="0" y="28" font-family="Consolas, monospace" font-size="11" letter-spacing="1.8" fill="#A77BFF">BODYPARTS3D 4.0 · CC BY 4.0</text>
+    <text x="0" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#F4F5FA">3D Anatomy</text>
+    <text x="0" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#38BDF8">Explorer Fork</text>
+    <text x="0" y="156" font-family="Consolas, monospace" font-size="13" fill="#C2C7D6">2,234 selectable meshes</text>
+    <text x="0" y="182" font-family="Consolas, monospace" font-size="13" fill="#C2C7D6">15 biological systems</text>
+    <text x="0" y="208" font-family="Consolas, monospace" font-size="13" fill="#C2C7D6">3,432 named FMA concepts</text>
+    <text x="0" y="252" font-family="Consolas, monospace" font-size="11" fill="#9198AD">React 19 · Three.js · shadcn/ui</text>
+  </g>
+
+  <!-- Right Geometric Orbital Mesh Schematic -->
+  <g transform="translate(610, 275)">
+    <circle cx="0" cy="0" r="140" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 6"/>
+    <circle cx="0" cy="0" r="102" fill="none" stroke="#A77BFF" stroke-opacity="0.3" stroke-width="1.2"/>
+    <ellipse cx="0" cy="0" rx="140" ry="52" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" transform="rotate(-22)"/>
+    <ellipse cx="0" cy="0" rx="140" ry="52" fill="none" stroke="#A77BFF" stroke-opacity="0.3" stroke-width="1.2" transform="rotate(34)"/>
+    <ellipse cx="0" cy="0" rx="48" ry="128" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="24" fill="#0C1120" stroke="#38BDF8" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="7" fill="#38BDF8"/>
+    <circle cx="-102" cy="0" r="5" fill="#A77BFF"/>
+    <circle cx="72" cy="-72" r="5" fill="#34D399"/>
+    <circle cx="62" cy="80" r="5" fill="#38BDF8"/>
+    <text x="0" y="172" font-family="Consolas, monospace" font-size="11" fill="#9198AD" text-anchor="middle">WEBGL MESH ISOLATION &amp; EXPLODED VIEW</text>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(52, 464)">
+    <rect width="796" height="52" rx="12" fill="#0A0F1E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="22" y="31" font-family="Consolas, monospace" font-size="12" fill="#C2C7D6">Itisnotme9108/human-atlas-components-for-the-VITALIS</text>
+    <rect x="614" y="12" width="164" height="28" rx="14" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-opacity="0.4"/>
+    <text x="696" y="30" font-family="Consolas, monospace" font-size="11" fill="#FBBF24" text-anchor="middle">PUBLIC FORK · DEMO 503</text>
+  </g>
+</svg>

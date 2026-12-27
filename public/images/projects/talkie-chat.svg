@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Talkie profile and chat concept</title>
+  <desc id="desc">Conceptual vector illustration of a profile card connected to a chat panel. It is not a screenshot.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101629"/>
+      <stop offset="1" stop-color="#070B16"/>
+    </linearGradient>
+    <linearGradient id="link" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A77BFF"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#A77BFF" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#A77BFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="560" fill="url(#background)"/>
+  <circle cx="455" cy="275" r="330" fill="url(#glow)"/>
+  <g stroke="#8EA2C8" stroke-opacity=".08" stroke-width="1">
+    <path d="M0 112h900M0 224h900M0 336h900M0 448h900"/>
+    <path d="M180 0v560M360 0v560M540 0v560M720 0v560"/>
+  </g>
+
+  <g fill="none" stroke="#A77BFF" stroke-opacity=".24">
+    <circle cx="246" cy="280" r="160"/>
+    <circle cx="246" cy="280" r="132" stroke-dasharray="2 12"/>
+  </g>
+
+  <g transform="translate(112 122)">
+    <rect width="250" height="316" rx="22" fill="#0C1222" stroke="#A77BFF" stroke-opacity=".55" stroke-width="2"/>
+    <circle cx="125" cy="112" r="61" fill="#171D34" stroke="#A77BFF" stroke-opacity=".45" stroke-width="2"/>
+    <circle cx="125" cy="98" r="22" fill="#A77BFF" fill-opacity=".7"/>
+    <path d="M82 153c7-26 23-39 43-39s36 13 43 39" fill="#A77BFF" fill-opacity=".48"/>
+    <rect x="60" y="208" width="130" height="9" rx="4.5" fill="#E8EAF2" fill-opacity=".75"/>
+    <rect x="82" y="229" width="86" height="6" rx="3" fill="#99A2BB" fill-opacity=".5"/>
+    <rect x="60" y="263" width="56" height="26" rx="13" fill="#A77BFF" fill-opacity=".16" stroke="#A77BFF" stroke-opacity=".45"/>
+    <rect x="128" y="263" width="62" height="26" rx="13" fill="#131A2E" stroke="#78839F" stroke-opacity=".35"/>
+    <circle cx="88" cy="276" r="3" fill="#C5A6FF"/>
+    <path d="M145 276h27" stroke="#99A2BB" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <path d="M365 280h111" stroke="url(#link)" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 10"/>
+  <circle cx="365" cy="280" r="6" fill="#A77BFF"/>
+  <circle cx="476" cy="280" r="6" fill="#38BDF8"/>
+
+  <g transform="translate(500 122)">
+    <rect width="286" height="316" rx="22" fill="#0C1222" stroke="#38BDF8" stroke-opacity=".55" stroke-width="2"/>
+    <rect x="24" y="24" width="238" height="34" rx="10" fill="#121A2D"/>
+    <circle cx="43" cy="41" r="5" fill="#38BDF8"/>
+    <path d="M60 41h74" stroke="#A9B4CB" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+    <path d="M24 79h238" stroke="#62708E" stroke-opacity=".22"/>
+    <rect x="24" y="101" width="154" height="48" rx="15" fill="#151D32" stroke="#A77BFF" stroke-opacity=".34"/>
+    <path d="M46 125h94" stroke="#B5BED2" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+    <rect x="106" y="166" width="156" height="48" rx="15" fill="#132337" stroke="#38BDF8" stroke-opacity=".4"/>
+    <path d="M128 190h102" stroke="#B5BED2" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+    <rect x="24" y="231" width="128" height="48" rx="15" fill="#151D32" stroke="#A77BFF" stroke-opacity=".34"/>
+    <circle cx="55" cy="255" r="4" fill="#A77BFF"/>
+    <circle cx="72" cy="255" r="4" fill="#A77BFF" fill-opacity=".7"/>
+    <circle cx="89" cy="255" r="4" fill="#A77BFF" fill-opacity=".42"/>
+  </g>
+
+  <g fill="#9AA4BA" font-family="Consolas, monospace" font-size="12" letter-spacing="2">
+    <text x="112" y="486">PROFILE</text>
+    <text x="500" y="486">CHAT UI · CONCEPT</text>
+  </g>
+</svg>

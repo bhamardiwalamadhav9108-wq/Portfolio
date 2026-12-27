@@ -3,6 +3,7 @@ import '../styles/editorial.css';
 import type { ProjectDevelopmentStatus } from '../data/projects';
 import type { ShowcaseDetailContent, ShowcaseProject } from '../data/editorialContent';
 import { sounds } from '../utils/soundEffects';
+import { GitHubIcon } from './Icons';
 import { Button, ButtonLink, Tag, type TagTone } from './ui';
 import {
   ArrowLeft,
@@ -10,8 +11,9 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Clock,
   ExternalLink,
-  Layers,
+  FolderGit2,
   X,
 } from 'lucide-react';
 
@@ -28,6 +30,7 @@ const statusToneMap: Record<ProjectDevelopmentStatus, TagTone> = {
   'In Development': 'info',
   Prototype: 'accent',
   Concept: 'neutral',
+  Placeholder: 'warning',
 };
 
 function buildFallbackShowcase(
@@ -35,7 +38,7 @@ function buildFallbackShowcase(
   projectIndex: number
 ): ShowcaseDetailContent {
   const num = String(projectIndex >= 0 ? projectIndex + 1 : 1).padStart(2, '0');
-  const liveUrl = project.liveDeployment?.url;
+  const liveUrl = project.previewAvailable ? project.previewUrl : undefined;
 
   return {
     projectNumber: num,
@@ -45,9 +48,7 @@ function buildFallbackShowcase(
     overviewParagraphs: [project.description],
     contextHeading: 'Problem & Opportunity',
     contextLead: project.caseStudy?.challenge || project.problemOrOpportunity,
-    contextParagraphs: [
-      project.caseStudy?.solution || project.contribution,
-    ].filter(Boolean),
+    contextParagraphs: [project.caseStudy?.solution || project.contribution].filter(Boolean),
     approachHeading: 'Approach & Scope',
     approachIntro: project.contribution,
     approachPillars: (project.caseStudy?.keyHighlights || []).map((item, idx) => ({
@@ -55,23 +56,13 @@ function buildFallbackShowcase(
       title: `Key Focus ${idx + 1}`,
       body: item,
     })),
-    galleryHeading: 'Visual Overview',
-    galleryItems: [
-      {
-        label: project.name,
-        caption: project.imageAlt || project.tagline,
-        aspect: 'wide',
-        src: project.image || undefined,
-      },
-    ],
     additionalHeading: 'Current Status & Notes',
     additionalQuote: `“${project.tagline}”`,
     additionalNotes: [
-      project.caseStudy?.sustainabilityAspect ||
-        `Current stage: ${project.status} under ${project.category}.`,
+      project.previewNote || `Current stage: ${project.status} under ${project.category}.`,
     ],
-    externalLink: liveUrl ? { url: liveUrl, label: `Visit ${project.name}` } : null,
-    statusNote: liveUrl ? undefined : `Stage: ${project.status} (No public URL)`,
+    externalLink: liveUrl ? { url: liveUrl, label: 'Live Preview' } : null,
+    statusNote: liveUrl ? undefined : project.previewNote || `Stage: ${project.status}`,
   };
 }
 
@@ -231,10 +222,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const detail =
     project.showcase ??
     buildFallbackShowcase(project, currentIndex >= 0 ? currentIndex : 0);
-  const externalUrl = detail.externalLink?.url || project.liveDeployment?.url;
-  const externalLabel = detail.externalLink?.label || `Visit ${project.name}`;
+  const previewUrl = project.previewAvailable ? project.previewUrl : undefined;
+  const previewLabel = detail.externalLink?.label || 'Live Preview';
   const isPortraitHero = project.image.includes('literate-guacamole');
-
   const hasGallery = Boolean(detail.galleryItems && detail.galleryItems.length > 0);
   const additionalSectionNum = hasGallery ? '05' : '04';
 
@@ -261,7 +251,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               className="font-mono text-xs px-2 shrink-0"
             >
               <ArrowLeft className="w-4 h-4 text-accent" aria-hidden="true" />
-              <span>Return to Work</span>
+              <span>Return to Projects</span>
             </Button>
 
             <span className="hidden sm:inline text-ink-muted">|</span>
@@ -333,6 +323,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <Tag tone={statusToneMap[project.status]} dot pulseDot={project.status === 'Live'}>
               {project.status}
             </Tag>
+            {project.isFork && project.forkParent && (
+              <Tag tone="info">Fork of {project.forkParent}</Tag>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end mb-10 sm:mb-12">
@@ -346,6 +339,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <p className="font-serif italic text-xl sm:text-2xl text-accent">
                 {detail.subtitle}
               </p>
+              {project.repoFullName && (
+                <p className="font-mono text-xs text-ink-muted pt-1">
+                  Repository: <span className="text-ink">{project.repoFullName}</span>
+                </p>
+              )}
             </div>
 
             <div className="lg:col-span-5 space-y-5 pl-4 sm:pl-5 border-l-2 border-accent-border">
@@ -353,33 +351,57 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 {detail.shortDescription}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                {externalUrl ? (
-                  <ButtonLink href={externalUrl} external variant="primary" size="md" onClick={() => sounds.playButtonClick()}>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                {project.repositoryUrl && (
+                  <ButtonLink
+                    href={project.repositoryUrl}
+                    external
+                    variant="secondary"
+                    size="md"
+                    onClick={() => sounds.playButtonClick()}
+                    className="font-mono text-xs"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                    <span>View Repository</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </ButtonLink>
+                )}
+
+                {previewUrl ? (
+                  <ButtonLink
+                    href={previewUrl}
+                    external
+                    variant="primary"
+                    size="md"
+                    onClick={() => sounds.playButtonClick()}
+                  >
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    <span>{externalLabel}</span>
+                    <span>{previewLabel}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </ButtonLink>
                 ) : (
-                  <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono text-ink-secondary bg-surface border border-line">
-                    <Layers className="w-4 h-4 text-[var(--color-info)]" aria-hidden="true" />
-                    <span>{detail.statusNote || `${project.status} — Local / Internal Build`}</span>
+                  <span
+                    title={project.previewNote || 'No public frontend deployment available yet'}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono text-ink-muted bg-surface border border-line"
+                  >
+                    <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Preview Coming Soon</span>
                   </span>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Clean Visual Frame (No overlapping text badges over graphic) */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
-              <span className="text-accent uppercase tracking-[0.18em]">PROJECT VISUAL</span>
-              <span>
-                {detail.projectNumber} · {project.category}
-              </span>
-            </div>
-            <div className="rounded-2xl border border-line overflow-hidden editorial-placeholder-frame aspect-[16/10] max-h-[560px] w-full relative">
-              {project.image && (
+          {/* Visual Frame */}
+          {project.image ? (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+                <span className="text-accent uppercase tracking-[0.18em]">PROJECT VISUAL</span>
+                <span>
+                  {detail.projectNumber} · {project.category}
+                </span>
+              </div>
+              <div className="rounded-2xl border border-line overflow-hidden editorial-placeholder-frame aspect-[16/10] max-h-[540px] w-full relative">
                 <img
                   src={project.image}
                   alt={project.imageAlt || project.name}
@@ -389,9 +411,28 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     isPortraitHero ? 'object-top' : 'object-center'
                   }`}
                 />
-              )}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="rounded-2xl border border-line editorial-placeholder-frame p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-accent-soft border border-accent-border flex items-center justify-center shrink-0">
+                  <FolderGit2 className="w-6 h-6 text-accent" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="font-mono text-xs uppercase tracking-wider text-accent">
+                    {project.entryKind === 'github-repo' ? 'PUBLIC REPOSITORY' : 'INITIATIVE'}
+                  </div>
+                  <div className="font-mono text-base sm:text-lg font-semibold text-ink break-all">
+                    {project.repoFullName || project.name}
+                  </div>
+                </div>
+              </div>
+              <div className="font-mono text-xs text-ink-muted max-w-sm">
+                {project.previewNote || 'No visual screenshot published in this repository yet.'}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* B. OVERVIEW */}
@@ -431,9 +472,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                 {detail.contextHeading}
               </h3>
-              <blockquote className="pl-4 sm:pl-5 border-l-2 border-accent-border font-serif italic text-lg sm:text-xl text-ink leading-relaxed">
-                “{detail.contextLead}”
-              </blockquote>
+              <p className="pl-4 sm:pl-5 border-l-2 border-accent-border font-serif italic text-lg sm:text-xl text-ink leading-relaxed">
+                {detail.contextLead}
+              </p>
             </div>
 
             <div className="lg:col-span-7 space-y-5">
@@ -557,7 +598,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </section>
         )}
 
-        {/* F. ADDITIONAL NOTES + G. EXTERNAL LINK BAR */}
+        {/* F. ADDITIONAL NOTES + LINKS */}
         <section className="py-12 sm:py-16 border-b border-line">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 space-y-4">
@@ -582,34 +623,48 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
 
               <div className="pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
+                <div className="min-w-0">
                   <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted block">
-                    {externalUrl ? 'LIVE DEPLOYMENT' : 'PROJECT STAGE'}
+                    {previewUrl ? 'PREVIEW LINK' : 'PREVIEW STATUS'}
                   </span>
                   <span className="text-xs sm:text-sm font-mono text-ink mt-1 block break-all">
-                    {externalUrl || detail.statusNote || `${project.status} — Internal Build`}
+                    {previewUrl || project.previewNote || detail.statusNote || 'No hosted preview listed'}
                   </span>
                 </div>
 
-                {externalUrl && (
-                  <ButtonLink
-                    href={externalUrl}
-                    external
-                    variant="primary"
-                    size="md"
-                    onClick={() => sounds.playButtonClick()}
-                    className="shrink-0"
-                  >
-                    <span>{externalLabel}</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </ButtonLink>
-                )}
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  {project.repositoryUrl && (
+                    <ButtonLink
+                      href={project.repositoryUrl}
+                      external
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => sounds.playButtonClick()}
+                      className="font-mono text-xs"
+                    >
+                      <GitHubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </ButtonLink>
+                  )}
+                  {previewUrl && (
+                    <ButtonLink
+                      href={previewUrl}
+                      external
+                      variant="primary"
+                      size="sm"
+                      onClick={() => sounds.playButtonClick()}
+                    >
+                      <span>{previewLabel}</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </ButtonLink>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* H. PROJECT NAVIGATION */}
+        {/* G. PROJECT NAVIGATION */}
         <nav aria-label="Project showcase navigation" className="pt-12 sm:pt-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div className="flex justify-start">
@@ -647,7 +702,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 onMouseEnter={() => sounds.playNavHover()}
                 className="font-mono text-xs"
               >
-                <span>Return to Work</span>
+                <span>Return to Projects</span>
               </Button>
             </div>
 

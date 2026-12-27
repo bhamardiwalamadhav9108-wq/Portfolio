@@ -19,10 +19,10 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
   const handleExploreAll = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     sounds.playNavClick();
-    const workSection = document.querySelector('#work');
-    if (workSection) {
+    const librarySection = document.querySelector('#project-library') || document.querySelector('#work');
+    if (librarySection) {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      workSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      librarySection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     }
   };
 
@@ -39,12 +39,12 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProj
             </h2>
             <div className="editorial-hairline flex-1" />
             <TextLink
-              href="#work"
+              href="#project-library"
               onClick={handleExploreAll}
               onMouseEnter={() => sounds.playNavHover()}
               className="min-h-[44px] px-1 text-xs font-mono shrink-0"
             >
-              <span>View All</span>
+              <span>View Library</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </TextLink>
           </div>

@@ -28,15 +28,6 @@ export const BinaryBackground: React.FC = () => {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let isDark = document.documentElement.dataset.theme === 'dark';
-
-    const themeObserver = new MutationObserver(() => {
-      isDark = document.documentElement.dataset.theme === 'dark';
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
 
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = mediaQuery.matches;
@@ -147,26 +138,18 @@ export const BinaryBackground: React.FC = () => {
 
           const trailFactor = Math.pow(1 - cIdx / stream.length, 1.35);
           const isHead = cIdx === 0;
-          const alphaScale = isDark ? 1 : 0.65;
           const alpha = isHead
-            ? Math.min(0.4, stream.baseAlpha * 2.2) * alphaScale
-            : Math.max(0.02, stream.baseAlpha * trailFactor) * alphaScale;
+            ? Math.min(0.4, stream.baseAlpha * 2.2)
+            : Math.max(0.02, stream.baseAlpha * trailFactor);
 
-          if (isDark) {
-            ctx.fillStyle =
-              stream.palette === 'accent'
-                ? isHead
-                  ? `rgba(221, 214, 254, ${alpha})`
-                  : `rgba(167, 123, 255, ${alpha})`
-                : stream.palette === 'neutral'
-                  ? `rgba(148, 163, 184, ${alpha})`
-                  : `rgba(56, 189, 248, ${alpha})`;
-          } else {
-            ctx.fillStyle =
-              stream.palette === 'accent'
-                ? `rgba(109, 40, 217, ${alpha})`
-                : `rgba(51, 65, 85, ${alpha * 0.8})`;
-          }
+          ctx.fillStyle =
+            stream.palette === 'accent'
+              ? isHead
+                ? `rgba(221, 214, 254, ${alpha})`
+                : `rgba(167, 123, 255, ${alpha})`
+              : stream.palette === 'neutral'
+                ? `rgba(148, 163, 184, ${alpha})`
+                : `rgba(56, 189, 248, ${alpha})`;
 
           ctx.fillText(stream.chars[cIdx], stream.x, charY);
         }
@@ -183,7 +166,6 @@ export const BinaryBackground: React.FC = () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
       mediaQuery.removeEventListener('change', handleMotionChange);
-      themeObserver.disconnect();
     };
   }, []);
 

@@ -2,9 +2,10 @@ import React from 'react';
 import { navigationData } from '../data/navigation';
 import type { SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
-import { WhatsAppIcon, GmailIcon, LinkedInIcon } from './Icons';
-import { Button, TextLink, ThemeToggle } from './ui';
+import { WhatsAppIcon, GmailIcon, LinkedInIcon, GitHubIcon } from './Icons';
+import { Button, TextLink } from './ui';
 import { ArrowUp } from 'lucide-react';
+import { professionalPositioning } from '../data/profile';
 
 const currentYear = 2026;
 
@@ -17,6 +18,8 @@ export const Footer: React.FC = () => {
 
   const renderSocialIcon = (icon: SocialLink['icon']) => {
     switch (icon) {
+      case 'github':
+        return <GitHubIcon className="w-4 h-4" />;
       case 'whatsapp':
         return <WhatsAppIcon className="w-4 h-4" />;
       case 'gmail':
@@ -47,12 +50,8 @@ export const Footer: React.FC = () => {
             </p>
 
             <p className="text-sm text-ink-muted max-w-md leading-relaxed">
-              Independent builder crafting AI-native web software, multi-agent workflows, and business-oriented digital products.
+              {professionalPositioning.footerSummary}
             </p>
-
-            <div className="pt-1">
-              <ThemeToggle showLabel />
-            </div>
           </div>
 
           {/* Navigation Quick Links */}
@@ -73,6 +72,26 @@ export const Footer: React.FC = () => {
                   </TextLink>
                 </li>
               ))}
+              <li>
+                <TextLink
+                  href="#research"
+                  onClick={() => sounds.playNavClick()}
+                  onMouseEnter={() => sounds.playNavHover()}
+                  className="min-h-[36px]"
+                >
+              Research Notes
+                </TextLink>
+              </li>
+              <li>
+                <TextLink
+                  href="#venture-lab"
+                  onClick={() => sounds.playNavClick()}
+                  onMouseEnter={() => sounds.playNavHover()}
+                  className="min-h-[36px]"
+                >
+                  Venture Lab
+                </TextLink>
+              </li>
             </ul>
           </div>
 
@@ -82,7 +101,7 @@ export const Footer: React.FC = () => {
               CONNECT
             </h2>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {navigationData.socials.map((social) => (
                 <a
                   key={social.name}
@@ -123,7 +142,7 @@ export const Footer: React.FC = () => {
               aria-hidden="true"
               className="w-2 h-2 rounded-full bg-[var(--color-success)] motion-safe:animate-pulse"
             />
-            <span>Operational &amp; Open to Collaboration</span>
+            <span>Open to relevant collaboration</span>
           </div>
         </div>
       </div>

@@ -7,7 +7,8 @@ interface RevealProps {
 }
 
 /**
- * Lightweight, reduced-motion-aware viewport reveal wrapper for redesigned sections.
+ * Lightweight, reduced-motion-aware viewport reveal wrapper.
+ * Ensures elements never stay stuck invisible after fast scroll or anchor jumps.
  */
 export const Reveal: React.FC<RevealProps> = ({
   children,
@@ -17,7 +18,10 @@ export const Reveal: React.FC<RevealProps> = ({
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    );
   });
 
   useEffect(() => {
@@ -25,21 +29,44 @@ export const Reveal: React.FC<RevealProps> = ({
     const node = ref.current;
     if (!node) return;
 
+    const revealIfInOrPastView = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.15) {
+        setIsVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInOrPastView()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             setIsVisible(true);
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
+      { threshold: 0, rootMargin: '120px 0px 120px 0px' }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (revealIfInOrPastView()) {
+        observer.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [isVisible]);
 
   return (

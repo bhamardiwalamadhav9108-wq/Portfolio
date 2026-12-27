@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import '../styles/editorial.css';
 import { sounds } from '../utils/soundEffects';
 import { navigationData } from '../data/navigation';
+import { professionalPositioning } from '../data/profile';
 import { WhatsAppIcon, GmailIcon, LinkedInIcon } from '../components/Icons';
 import { Reveal } from '../components/editorial/Reveal';
 import { SectionIntro } from '../components/editorial/SectionIntro';
@@ -62,16 +63,16 @@ export const Contact: React.FC = () => {
     >
       <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
         <SectionIntro
-          index="05"
+          index="07"
           label="CONTACT"
-          titlePrefix="Let's build something"
-          titleEmphasis="meaningful."
-          subtitle="Open to conversations around AI-native web development, multi-agent automation, product builds, and digital commerce collaborations."
+          titlePrefix="Open to"
+          titleEmphasis="useful conversations."
+          subtitle={professionalPositioning.contactIntro}
         />
 
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-left">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 space-y-6">
               <div className="divide-y divide-line border-y border-line">
                 <a
                   href={linkedInUrl}
@@ -149,12 +150,22 @@ export const Contact: React.FC = () => {
                         WhatsApp
                       </div>
                       <div className="text-xs font-mono text-ink-muted">
-                        Direct conversation
+                        Open WhatsApp with a message draft
                       </div>
                     </div>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-[var(--color-success)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true" />
                 </a>
+              </div>
+
+              {/* Context for a useful first message */}
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+                  <span>Helpful context</span>
+                </div>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  A short note about the problem, the people involved, and any current tools or constraints is a useful place to start.
+                </p>
               </div>
             </div>
 
@@ -238,7 +249,7 @@ export const Contact: React.FC = () => {
                     onMouseEnter={() => sounds.playNavHover()}
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Send via Email</span>
+                    <span>Open email draft</span>
                   </Button>
 
                   <Button
@@ -249,7 +260,7 @@ export const Contact: React.FC = () => {
                     className="font-mono text-xs"
                   >
                     <WhatsAppIcon className="w-4 h-4 text-[var(--color-success)]" />
-                    <span>Send via WhatsApp</span>
+                    <span>Prepare WhatsApp message</span>
                   </Button>
                 </div>
               </form>

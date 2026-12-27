@@ -15,7 +15,7 @@ const variantClasses: Record<CardVariant, string> = {
 };
 
 /**
- * Theme-aware surface container without GPU-heavy backdrop-filter passes.
+ * Surface container without GPU-heavy backdrop-filter passes.
  */
 export const Card: React.FC<CardProps> = ({
   variant = 'default',

@@ -11,9 +11,10 @@ import { sounds } from '../utils/soundEffects';
 import { ArrowRight } from 'lucide-react';
 
 const stageToneMap: Record<IdeaStudioConcept['currentStage'], TagTone> = {
-  'Active Prototype': 'accent',
-  'Concept Shaping': 'info',
-  'Early Exploration': 'neutral',
+  'Live Project': 'success',
+  'Pre-launch': 'info',
+  Prototype: 'accent',
+  Concept: 'neutral',
 };
 
 export const VentureLab: React.FC = () => {
@@ -29,14 +30,14 @@ export const VentureLab: React.FC = () => {
     >
       <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16">
         <SectionIntro
-          index="04"
-          label="VENTURE LAB"
-          titlePrefix="Ideas before they"
-          titleEmphasis="become businesses."
-          subtitle="Working notes from an independent venture lab—where observations turn into hypotheses, hands-on prototypes, and deliberate next steps."
+          index="06"
+          label="VENTURE & PRODUCT NOTES"
+          titlePrefix="Projects in motion and"
+          titleEmphasis="ideas under test."
+          subtitle="Stage labels separate a live project and pre-launch storefront from software prototypes and an early business concept."
           rightMeta={
             <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-              {ideaStudioConcepts.length} Working Concepts
+              {ideaStudioConcepts.length} Different Stages
             </span>
           }
         />
@@ -99,7 +100,7 @@ export const VentureLab: React.FC = () => {
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
                       <span className="text-accent tracking-[0.2em] font-semibold">
-                        CONCEPT {activeConcept.index}
+                        INITIATIVE {activeConcept.index}
                       </span>
                       <span className="text-ink-muted">/</span>
                       <span className="uppercase tracking-wider text-ink-muted">
@@ -158,16 +159,16 @@ export const VentureLab: React.FC = () => {
 
                   <div>
                     <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted block mb-2">
-                      ACTUAL EXPERIMENTS SO FAR
+                      WHAT EXISTS SO FAR
                     </span>
                     <ul className="space-y-2">
-                      {activeConcept.actualExperiments.map((exp) => (
+                      {activeConcept.whatExists.map((item) => (
                         <li
-                          key={exp}
+                          key={item}
                           className="flex items-start gap-2.5 text-sm text-ink-secondary leading-relaxed"
                         >
                           <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
-                          <span>{exp}</span>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>

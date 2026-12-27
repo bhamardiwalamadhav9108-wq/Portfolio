@@ -2,8 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { navigationData } from '../data/navigation';
 import type { NavItem, SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
-import { WhatsAppIcon, GmailIcon, LinkedInIcon } from './Icons';
-import { ThemeToggle } from './ui/ThemeToggle';
+import { WhatsAppIcon, GmailIcon, LinkedInIcon, GitHubIcon } from './Icons';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
@@ -37,6 +36,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
   const renderSocialIcon = (icon: SocialLink['icon']) => {
     switch (icon) {
+      case 'github':
+        return <GitHubIcon className="w-4 h-4" />;
       case 'whatsapp':
         return <WhatsAppIcon className="w-4 h-4" />;
       case 'gmail':
@@ -87,13 +88,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               <span className="text-xs sm:text-sm font-semibold tracking-wide text-ink group-hover:text-accent transition-colors leading-tight truncate">
                 {navigationData.brand.name}
               </span>
-              <span className="text-[10px] sm:text-xs font-mono tracking-[0.03em] sm:tracking-wider text-accent uppercase mt-0.5 leading-tight truncate">
+              <span className="hidden sm:block text-[11px] sm:text-xs font-mono tracking-wider text-accent uppercase mt-0.5 leading-tight truncate">
                 {navigationData.brand.descriptor}
+              </span>
+              <span className="sm:hidden text-[10px] font-mono tracking-[0.04em] text-accent uppercase mt-0.5 leading-tight truncate">
+                AI · SOFTWARE · VENTURES
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation & Theme Toggle */}
+          {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-6 xl:gap-7">
             <nav aria-label="Primary navigation" className="flex items-center gap-6 xl:gap-7">
               {navigationData.links.map((link: NavItem) => {
@@ -120,13 +124,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 );
               })}
             </nav>
-
-            <ThemeToggle />
           </div>
 
-          {/* Mobile Controls: Theme Toggle + Menu Button (>= 44px targets) */}
+          {/* Mobile Controls */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
-            <ThemeToggle />
             <button
               ref={menuButtonRef}
               type="button"
@@ -175,9 +176,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               })}
             </nav>
 
-            <div className="pt-4 border-t border-line flex items-center justify-between">
-              <span className="text-xs font-mono text-ink-muted">CONNECT DIRECTLY:</span>
-              <div className="flex items-center gap-2">
+            <div className="pt-4 border-t border-line flex items-center justify-between gap-2">
+              <span className="text-xs font-mono text-ink-muted shrink-0">CONNECT:</span>
+              <div className="flex items-center gap-1.5">
                 {navigationData.socials.map((social: SocialLink) => (
                   <a
                     key={social.name}

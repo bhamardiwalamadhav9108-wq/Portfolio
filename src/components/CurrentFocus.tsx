@@ -9,20 +9,20 @@ interface FocusArea {
 
 const focusAreas: FocusArea[] = [
   {
-    title: 'AI-Native Web Development',
-    subtitle: 'Full-Stack Apps · Modern Frontends',
+    title: 'Business workflows',
+    subtitle: 'Knotique · Operations software',
   },
   {
-    title: 'Multi-Agent Workflows',
-    subtitle: 'Editorial Pipelines · Research · Automation',
+    title: 'Applied AI workflows',
+    subtitle: 'Editorial tools · Opportunity discovery',
   },
   {
-    title: 'Digital Commerce & Ops',
-    subtitle: 'Storefronts · Brand Building · BOM Costing',
+    title: 'Web products and commerce',
+    subtitle: 'YourVideo · Editorial Resort · Clothzie',
   },
   {
-    title: 'Applied Exploration',
-    subtitle: 'Canvas Kinematics · 3D UI · Systems',
+    title: 'Interface experiments',
+    subtitle: 'VITALIS · Three.js · Canvas 2D',
   },
 ];
 

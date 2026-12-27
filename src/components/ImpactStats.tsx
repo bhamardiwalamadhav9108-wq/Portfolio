@@ -5,11 +5,11 @@ import { sounds } from '../utils/soundEffects';
 
 export const ImpactStats: React.FC = () => {
   return (
-    <section aria-label="Impact summary" className="relative py-3 sm:py-4 z-10">
+    <section aria-label="Portfolio overview" className="relative py-3 sm:py-4 z-10">
       <div className="w-full max-w-[1700px] mx-auto px-5 sm:px-10 lg:px-16 flex justify-end">
         <div className="w-full lg:w-auto flex flex-col sm:flex-row items-start sm:items-center justify-between sm:justify-end gap-3 sm:gap-0 sm:divide-x divide-line">
           <div className="font-mono text-xs font-bold tracking-widest text-ink-muted uppercase text-left sm:pr-5 lg:pr-6 shrink-0 leading-tight">
-            IMPACT
+            WORK
             <br className="hidden sm:block" />{' '}
             <span>AT A GLANCE</span>
           </div>

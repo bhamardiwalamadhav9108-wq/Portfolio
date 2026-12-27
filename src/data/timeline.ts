@@ -1,42 +1,42 @@
 export interface TimelineItem {
-  year: string;
+  stage: string;
   title: string;
   tags: string[];
   description: string;
-  status: 'foundation' | 'experiment' | 'active' | 'vision';
+  status: 'live' | 'development' | 'prototype' | 'concept';
 }
 
 export const missionTimelineData: TimelineItem[] = [
   {
-    year: '2023',
-    title: 'Foundations & Systems Curiosity',
-    tags: ['First Principles', 'Science', 'Logic'],
+    stage: 'LIVE / STAGED',
+    title: 'Public web properties',
+    tags: ['Knotique', 'Editorial Resort', 'MBWriterzzz'],
     description:
-      'Building a habit of cross-disciplinary questioning across science, computing fundamentals, and how systems operate in the real world.',
-    status: 'foundation',
+      'Live properties and storefronts, with pre-launch work labelled separately in the project details.',
+    status: 'live',
   },
   {
-    year: '2024',
-    title: 'Web Software & AI Tooling',
-    tags: ['Web Dev', 'Scripting', 'AI Workflows'],
+    stage: 'IN DEVELOPMENT',
+    title: 'Products and workflows',
+    tags: ['YourVideo', 'CLOTHZIE', 'AI content tools'],
     description:
-      'Moving from conceptual study into hands-on frontend engineering, backend logic, and early experiments with language model automation.',
-    status: 'experiment',
+      'Projects with code or a site in progress; no adoption or commercial outcome is implied.',
+    status: 'development',
   },
   {
-    year: '2025',
-    title: 'Shipping Products & Ventures',
-    tags: ['Web Apps', 'E-Commerce', 'Content Tech'],
+    stage: 'PROTOTYPES',
+    title: 'Tools and interface studies',
+    tags: ['VITALIS', 'Email Studio', 'SWAFlibs'],
     description:
-      'Turning ideas into live deployments—including operational tools for handmade commerce, digital storefronts, and editorial web properties.',
-    status: 'active',
+      'Working software explorations that are not presented as production services.',
+    status: 'prototype',
   },
   {
-    year: '2026+',
-    title: 'AI-Native Independent Building',
-    tags: ['Multi-Agent AI', 'Commerce', 'Products'],
+    stage: 'CONCEPTS',
+    title: 'Questions under exploration',
+    tags: ['Circular commerce', 'Bio-inspired routing'],
     description:
-      'Combining AI-native software engineering, multi-agent pipelines, and business thinking to build practical tools and sustainable ventures.',
-    status: 'vision',
+      'Early business and systems ideas without a finished product or validated outcome.',
+    status: 'concept',
   },
 ];

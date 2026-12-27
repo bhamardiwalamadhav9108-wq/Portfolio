@@ -27,8 +27,12 @@ export interface FeaturedWorkEntry {
   identityCaption?: string;
   accent: string;
   layoutVariant: 'spread-1' | 'spread-2' | 'spread-3';
+  repositoryUrl?: string;
+  repoFullName?: string;
   liveUrl?: string;
   liveLabel?: string;
+  previewAvailable: boolean;
+  previewNote?: string;
   statusNote?: string;
   modalProject: ShowcaseProject;
 }
@@ -53,12 +57,12 @@ export interface IdeaStudioConcept {
   index: string;
   title: string;
   domain: string;
-  currentStage: 'Active Prototype' | 'Concept Shaping' | 'Early Exploration';
+  currentStage: 'Live Project' | 'Pre-launch' | 'Prototype' | 'Concept';
   opportunity: string;
   problem: string;
   hypothesis: string;
   direction: string;
-  actualExperiments: string[];
+  whatExists: string[];
   nextStep: string;
 }
 
@@ -85,14 +89,18 @@ export const featuredWorkEntries: FeaturedWorkEntry[] = projectsData
     layoutVariant:
       project.layoutVariant ??
       (idx === 0 ? 'spread-1' : idx === 1 ? 'spread-2' : 'spread-3'),
-    liveUrl: project.liveDeployment?.url,
+    repositoryUrl: project.repositoryUrl,
+    repoFullName: project.repoFullName,
+    liveUrl: project.previewAvailable ? project.previewUrl : undefined,
     liveLabel: project.liveDeployment?.label,
+    previewAvailable: project.previewAvailable,
+    previewNote: project.previewNote,
     statusNote: project.showcase.statusNote,
     modalProject: project,
   }));
 
-export const directoryProjects: ShowcaseProject[] = projectsData.filter(
-  (project) => !project.isFeatured && project.isVisible
+export const githubRepoProjects: ShowcaseProject[] = projectsData.filter(
+  (project) => project.entryKind === 'github-repo' && project.isVisible
 );
 
 export const allProjects: ShowcaseProject[] = projectsData.filter(
@@ -103,102 +111,102 @@ export const researchJournalEntries: ResearchJournalEntry[] = [
   {
     id: 'res-multi-agent-editorial',
     index: '01',
-    domain: 'Multi-Agent AI & Content Systems',
-    timeframe: '2025 — Present',
+    domain: 'AI & Editorial Workflows',
+    timeframe: 'In development',
     statusLabel: 'Active Inquiry',
     question:
-      'How do role-separated AI agents improve structural reliability, SEO accuracy, and human tone compared to single-prompt generation?',
+      'Where does a multi-stage AI workflow make generated content easier to review?',
     context:
-      'Operating MBWriterzzz alongside developing Node.js blogging pipelines made clear where single-shot LLM articles fail: stiff phrasing, skipped headings, ungrounded links, and brittle JSON formatting.',
+      'A local Node.js pipeline is organized into research, planning, drafting, editorial checks, scoring, and CMS preparation. The staged design makes intermediate work visible.',
     approach:
-      'Decomposing generation into sequential CLI agents—separating keyword autocomplete research, editorial strategy, drafting, cliché checks, SEO scoring, and final HTML conversion—backed by a multi-provider model waterfall.',
+      'The prototype separates these tasks into command-line stages and can route between model providers. Human review remains part of the workflow.',
     observations:
-      'Splitting evaluation (mistake checking and 5-dimension scoring) from drafting consistently catches formatting defects and repetitive phrasing before export.',
+      'The stages expose checks and intermediate output. The project does not yet document a controlled comparison against a single-prompt workflow.',
     limitations:
-      'Fact verification and final editorial judgment still depend on human review, and external search snippets can vary in quality depending on the topic.',
+      'No controlled evaluation is published. Source quality, factual accuracy, and final editorial judgment still require human review.',
     furtherExploration:
-      'Tightening reference verification and testing lighter orchestration layers for selective agent re-runs.',
-    tags: ['Multi-Agent Pipelines', 'Editorial QA', 'Node.js CLI'],
+      'Compare a small set of outputs with and without each stage, then record the corrections that review actually catches.',
+    tags: ['AI Workflows', 'Editorial Review', 'Node.js'],
   },
   {
     id: 'res-ai-discovery',
     index: '02',
     domain: 'AI & Opportunity Discovery',
-    timeframe: '2024 — Present',
+    timeframe: 'Prototype',
     statusLabel: 'Ongoing Exploration',
     question:
-      'How can structured LLM pipelines surface verifiable market problems without fabricating relevance or user demand?',
+      'How can public-source research be organized without overstating what it says about demand?',
     context:
-      'Early product discovery easily drifts into confirmation bias. When language models summarize scattered threads or listings without guardrails, they often smooth over weak evidence.',
+      'The Venture Agent Matrix prototype organizes public listings, normalizes and deduplicates URLs, and applies an explicit scoring rubric to produce research notes.',
     approach:
-      'Building Python CLI discovery prototypes (Venture Agent Matrix) with explicit 0–100 scoring rubrics, URL canonicalization, deduplication, and strict anti-fabrication checks.',
+      'A Python command-line workflow uses structured scoring, source links, and cached reports around language-model summaries.',
     observations:
-      'Deterministic post-processing and rubric constraints produce far more honest opportunity briefs than open-ended brainstorming prompts.',
+      'These checks make the brief easier to inspect. A score or summary cannot establish that a problem is common or that anyone will pay to solve it.',
     limitations:
-      'Public web sources reflect what people post openly and miss private operational workflows; direct conversations remain essential before building.',
+      'Public sources miss private workflows and may be incomplete. Direct conversations and other primary evidence are still needed to validate an opportunity.',
     furtherExploration:
-      'Refining scoring calibration across niche service and software verticals.',
+      'Test the rubric against a few concrete examples and state the assumptions behind each score.',
     tags: ['Opportunity Discovery', 'Scoring Rubrics', 'Validation'],
   },
   {
     id: 'res-commerce-operations',
     index: '03',
-    domain: 'Digital Commerce & Craft Unit Economics',
-    timeframe: '2025 — Present',
+    domain: 'Commerce & Operations',
+    timeframe: 'Project context',
     statusLabel: 'Active Inquiry',
     question:
-      'What operational tooling keeps small-batch, handmade, and emerging D2C apparel brands lean without excess inventory?',
+      'Can one lightweight workflow connect materials, production, orders, and product costs for a small craft business?',
     context:
-      'Building Knotique Business Manager alongside launching the Clothzie storefront highlighted the gap between front-end e-commerce templates and real backend operations—material costing, artisan payouts, and multi-marketplace CSV chaos.',
+      'The Knotique Business Manager repository describes product recipes, production records, order imports, and worker payouts. CLOTHZIE is a separate pre-launch storefront project.',
     approach:
-      'Connecting Bill-of-Materials (BOM) recipes directly to daily production logs and marketplace order ingestion while exploring made-to-order pacing in Circular Commerce Model.',
+      'The project material links bill-of-materials costing with production and marketplace order data; a separate concept considers made-to-order pacing.',
     observations:
-      'Visibility into raw material usage per unit and transparent lead-time communication prevent silent margin erosion far earlier than ad optimization.',
+      'The portfolio documents software and storefront setup, not measured cost savings, customer use, or inventory outcomes.',
     limitations:
-      'Current operational testing centers on handmade crochet workflows and early storefront staging rather than high-volume warehouse fulfillment.',
+      'No published operator feedback or audited unit-cost data is available here. The work should not be described as validated for other business types.',
     furtherExploration:
-      'Applying structured SKU costing and care-longevity practices across both craft goods and apparel.',
+      'Record a real workflow and its costs before making claims about efficiency or margins.',
     tags: ['Unit Economics', 'BOM Costing', 'Digital Commerce'],
   },
   {
     id: 'res-space-health',
     index: '04',
-    domain: 'Biomedical Visualization & Telemetry UI',
-    timeframe: '2025 — Present',
+    domain: '3D Interfaces & Telemetry',
+    timeframe: 'Prototype',
     statusLabel: 'Ongoing Exploration',
     question:
-      'How should complex physiological telemetry and 3D anatomical context be structured so operators recognize anomalies without alarm fatigue?',
+      'How should an interface distinguish simulated readings from live sensor data while showing anatomical context?',
     context:
-      'Through the VITALIS prototype, studying aerospace-inspired health consoles where isolated crews or remote operators need fast situational clarity across multiple vital streams.',
+      'VITALIS is a software prototype combining a BodyParts3D anatomy viewer with telemetry panels and data-provenance labels.',
     approach:
-      'Pairing BodyParts3D 4.0 WebGL anatomy with 14 modular telemetry panels, explicit [LIVE]/[SIMULATED]/[SAMPLE] provenance badges, and workstation screen gates.',
+      'The repository describes a Three.js anatomy view, modular interface sections, telemetry examples, and a compatibility gate for the dense workstation layout.',
     observations:
-      'Explicit provenance labeling and structure isolation immediately clarify what a user is looking at, reducing ambiguity between simulated baselines and live streams.',
+      'The interface labels data provenance in the prototype. No usability or clinical outcome study is documented.',
     limitations:
-      'Strictly a local software and 3D UI engineering prototype—no clinical validation, hardware certification, or aerospace testing has been performed.',
+      'This is not clinically validated, hardware certified, or tested in an aerospace setting. Simulated readings are not medical measurements.',
     furtherExploration:
-      'Improving anomaly trend legibility and testing lightweight sensor adapter abstractions.',
+      'Keep simulated and live data paths explicit, and test interface comprehension before expanding the scope.',
     tags: ['VITALIS', 'Three.js', 'Telemetry Design'],
   },
   {
     id: 'res-procedural-systems',
     index: '05',
-    domain: 'Procedural Web & Bio-Inspired Heuristics',
-    timeframe: '2023 — Present',
+    domain: 'Browser Graphics & Systems Ideas',
+    timeframe: 'Concept',
     statusLabel: 'Conceptual Frame',
     question:
-      'Where do lightweight math-driven canvas kinematics and decentralized biological routing heuristics help software stay lean and adaptable?',
+      'When are procedural browser graphics or biology-inspired network ideas useful in software?',
     context:
-      'Drawn from ongoing curiosity in physics, biology, and creative frontend work (SWAFlibs and Bio-Algorithmic Optimizer): favoring mathematical rules over heavy static assets or brittle central trees.',
+      'SWAFlibs is a small Canvas sketch; the Bio-Algorithmic Optimizer is a conceptual note about adaptive routing. They are separate explorations.',
     approach:
-      'Writing browser-native Canvas 2D inverse-kinematics chains alongside conceptual graph-routing studies inspired by Physarum polycephalum path reinforcement.',
+      'One exploration draws curves in Canvas 2D. The other compares local feedback and path reinforcement as a systems metaphor.',
     observations:
-      'Minimal trigonometric constraints feel remarkably organic on screen, while biological path analogies clarify trade-offs between adaptability and deterministic predictability.',
+      'The Canvas sketch demonstrates browser-native drawing. The routing note is conceptual and does not implement or evaluate an algorithm.',
     limitations:
-      'Canvas simulations must respect device CPU budgets and reduced-motion preferences, and bio-inspired metaphors require strict bounds in production systems.',
+      'Neither exploration demonstrates production performance or a practical routing improvement. A biological analogy is not evidence that a software design will work.',
     furtherExploration:
-      'Packaging reusable reduced-motion-safe kinematics primitives for interactive web interfaces.',
-    tags: ['SWAFlibs', 'Kinematics', 'Systems Thinking'],
+      'Choose one small, testable use case before turning either exploration into a reusable tool.',
+    tags: ['Canvas 2D', 'Geometry', 'Systems Thinking'],
   },
 ];
 
@@ -206,85 +214,85 @@ export const ideaStudioConcepts: IdeaStudioConcept[] = [
   {
     id: 'idea-knotique-ops',
     index: '01',
-    title: 'Craft & Workshop Operating System',
+    title: 'Knotique Business Manager',
     domain: 'Business Software / Operations',
-    currentStage: 'Active Prototype',
+    currentStage: 'Live Project',
     opportunity:
-      'Small handmade and custom-order workshops outgrow spreadsheets quickly once raw materials, multiple marketplaces, and artisan piece rates overlap.',
+      'A small craft operation may need to keep product recipes, materials, production, orders, and payouts in view together.',
     problem:
-      'Manual tracking across Flipkart, Amazon, Etsy, and Meesho orders leads to miscounted yarn stock, delayed payouts, and unclear unit margins.',
+      'The linked project repository documents separate records for inventory, production, marketplace orders, and costing.',
     hypothesis:
-      'Tying Bill-of-Materials recipes directly to daily production logs and multi-platform CSV order ingestion keeps small workshops accurate without enterprise ERP overhead.',
+      'A focused operations portal can bring those records into one workflow without the scope of a general enterprise system.',
     direction:
-      'Continue refining Knotique Business Manager across Admin, Vendor, and Sub-Vendor workflows with clean costing and export tooling.',
-    actualExperiments: [
-      'Built and deployed Knotique Business Manager live on Netlify with React, Express, and Knex/SQLite.',
-      'Implemented CSV platform auto-detection, BOM costing, worker wage calculations, and PDF packing slips.',
+      'The project has a public source repository and a listed frontend preview. Real operator use and business outcomes are not documented here.',
+    whatExists: [
+      'The repository describes React and Vite on the frontend with Express, Knex, and SQLite on the backend.',
+      'Documented modules include product costing, order CSV imports, production records, materials, and worker payouts.',
     ],
     nextStep:
-      'Gather real workflow feedback from workshop operators and expand reporting and inventory alerts.',
+      'Document operator feedback and verify backend availability before adding claims about day-to-day use.',
   },
   {
     id: 'idea-clothzie-commerce',
     index: '02',
-    title: 'Clothzie — Direct Streetwear Storefront',
+    title: 'CLOTHZIE',
     domain: 'Apparel Brand / Digital Commerce',
-    currentStage: 'Concept Shaping',
+    currentStage: 'Pre-launch',
     opportunity:
-      'Launching an independent streetwear clothing brand provides hands-on learning across brand storytelling, merchandising, pricing, and digital retail.',
+      'A direct storefront gives the brand a place to present its products, sizing, policies, and point of view.',
     problem:
-      'Default e-commerce starter templates feel generic and break trust when product catalogs, sizing clarity, and contact pages are incomplete.',
+      'The project records a WordPress and WooCommerce setup with a catalog still in staging.',
     hypothesis:
-      'A focused streetwear storefront built around distinct brand identity, clear INR pricing, and cohesive product presentation establishes stronger customer confidence than bloated generic catalogs.',
+      'A focused product range and complete buying information can make the store easier to understand before launch.',
     direction:
-      'Transition clothziestore.com from its pre-launch WordPress/WooCommerce staging setup into a curated initial apparel drop.',
-    actualExperiments: [
-      'Provisioned clothziestore.com on Hostinger with WordPress, WooCommerce, and INR storefront setup.',
-      'Defined initial streetwear brand direction and pre-launch storefront layout.',
+      'Keep the site labelled pre-launch until the catalog and customer-facing information are ready.',
+    whatExists: [
+      'The project lists a WordPress and WooCommerce storefront at clothziestore.com.',
+      'The site is described as pre-launch, with an INR setup and product catalog in staging.',
     ],
     nextStep:
-      'Populate initial apparel SKUs, resolve incomplete template pages (/about, /contact), and prepare launch visuals.',
+      'Complete the first product range, sizing, shipping and returns information, and contact details before announcing a launch.',
   },
   {
-    id: 'idea-editorial-agent-ops',
+    id: 'idea-yourvideo-platform',
     index: '03',
-    title: 'Inspectable Multi-Agent Editorial Pipeline',
-    domain: 'AI Tooling / Content Systems',
-    currentStage: 'Active Prototype',
+    title: 'YourVideo Real-Time A/V Control Plane',
+    domain: 'Developer Infrastructure / WebRTC',
+    currentStage: 'Prototype',
     opportunity:
-      'Independent publications and content teams want AI research and formatting speed without sacrificing structure, SEO discipline, or factual clarity.',
+      'Developers building audio and video rooms may need account, room, and access controls alongside a separate media service.',
     problem:
-      'Single-prompt generators mix drafting, citation formatting, and proofreading into one opaque step that consistently produces robotic filler.',
+      'The repository is organized around separating application controls from LiveKit Cloud media transport.',
     hypothesis:
-      'Breaking writing into small, single-purpose agents with explicit QA audits and multi-provider fallbacks yields cleaner, easier-to-verify drafts.',
+      'A separate control plane, typed SDK, and developer console can make room integration easier to manage.',
     direction:
-      'Evolve the Node.js CLI blogging pipelines toward cleaner modular stages, stronger source attribution, and selective re-runs.',
-    actualExperiments: [
-      'Implemented 12+ sequential CLI agent modules covering research, strategy, drafting, humanization, SEO scoring, and WordPress/Blogger export.',
-      'Tested multi-provider LLM routing across Gemini, Groq, OpenRouter, and local Ollama.',
+      'The public repository documents a local prototype and tests with mocked providers; live cloud checks need credentials.',
+    whatExists: [
+      'Repository documentation lists a FastAPI control plane, TypeScript client SDK, React console, playground, and optional AI runtime.',
+      'The status note records local checks and says real LiveKit Cloud integration tests were skipped without credentials.',
     ],
     nextStep:
-      'Harden citation validation and evaluate lightweight web controls on top of the CLI runner.',
+      'Run the live integration checks with configured credentials before presenting a hosted demo.',
   },
   {
-    id: 'idea-vitalis-telemetry',
+    id: 'idea-circular-commerce',
     index: '04',
-    title: 'VITALIS Calm Telemetry Interface',
-    domain: '3D Visualization / Interface Study',
-    currentStage: 'Early Exploration',
+    title: 'Circular Commerce Model',
+    domain: 'Business Model / Concept',
+    currentStage: 'Concept',
     opportunity:
-      'Dense monitoring dashboards overwhelm operators with raw numbers instead of pairing spatial anatomy with clear status provenance.',
+      'Small product businesses can consider inventory exposure, product lifespan, material use, and unit economics together.',
     problem:
-      'Multi-signal health consoles rarely distinguish simulated baselines cleanly or guide attention smoothly between vitals and anatomical regions.',
+      'The idea is currently a planning note; it has no tested business model or software implementation.',
     hypothesis:
-      'Combining 3D anatomical isolation with provenance-tagged vitals and calm visual hierarchy makes complex physiological interfaces easier to scan.',
+      'Made-to-order pacing, repair options, and clear per-unit material costs may support a more deliberate small-batch model.',
     direction:
-      'Keep iterating on VITALIS as an engineering visualization study while respecting clear non-clinical safety boundaries.',
-    actualExperiments: [
-      'Integrated BodyParts3D 4.0 WebGL meshes (2,234 selectable parts) with 14 modular telemetry panels in React 19 + Three.js.',
-      'Built automated validation scripts for mesh integrity, exploded layout packing, and device viewport gating.',
+      'Treat the idea as a framework for questions, not as an operating venture or a proven sustainability model.',
+    whatExists: [
+      'A concept note links made-to-order production, material use, packaging, repair, and per-unit margins.',
+      'No operating data, customer research, or measured environmental outcomes are published here.',
     ],
     nextStep:
-      'Refine live-vs-simulated sensor adapter interfaces and simplify responsive diagnostic summaries.',
+      'Model one product example with explicit assumptions, then compare it with actual costs and lead times.',
   },
 ];

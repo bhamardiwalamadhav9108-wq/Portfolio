@@ -3,6 +3,7 @@ import '../styles/editorial.css';
 import { Reveal } from '../components/editorial/Reveal';
 import { sounds } from '../utils/soundEffects';
 import { Button, Card } from '../components/ui';
+import { professionalPositioning } from '../data/profile';
 
 interface Principle {
   num: string;
@@ -27,22 +28,22 @@ const principles: Principle[] = [
     num: '01',
     title: 'Understand',
     summary:
-      'Every useful product starts with clear problem framing. I examine existing workflows, hidden operational constraints, and user friction before choosing a technical stack.',
-    cue: 'First Principles · Problem Clarity',
+      'Map the task, the people involved, and the constraints before choosing a feature or a technical stack.',
+    cue: 'Workflow · Constraints',
   },
   {
     num: '02',
     title: 'Connect',
     summary:
-      'Practical breakthroughs often sit between disciplines. Connecting software engineering with business unit economics and AI workflows uncovers opportunities isolated specialists overlook.',
-    cue: 'Interdisciplinary Thinking · Systems View',
+      'Consider the business process, user needs, cost, and implementation together. A technical fix has to fit the work around it.',
+    cue: 'Business · Product · Technology',
   },
   {
     num: '03',
     title: 'Build',
     summary:
-      'Ideas only prove themselves through real execution. I focus on turning concepts into live web apps, storefronts, and working prototypes, then iterating from what actually holds up.',
-    cue: 'Experimentation · Practical Execution',
+      'Make a working version, check its key states, and keep open questions visible while the idea is still being tested.',
+    cue: 'Prototype · Check · Revise',
   },
 ];
 
@@ -51,8 +52,8 @@ const intersectionDomains: IntersectionDomain[] = [
     id: 'business',
     label: 'Business',
     shortLabel: 'Business',
-    angle: 'Digital commerce & operations',
-    note: 'Applying business thinking to real operations and brand launches—from managing production costing in Knotique Business Manager to building the Clothzie streetwear venture.',
+    angle: 'Products and operations',
+    note: 'Operations software and commerce projects explore how product records, costing, orders, and storefront choices fit together.',
     accent: 'var(--color-accent)',
     cx: 220,
     cy: 118,
@@ -61,8 +62,8 @@ const intersectionDomains: IntersectionDomain[] = [
     id: 'ai',
     label: 'Artificial Intelligence',
     shortLabel: 'AI Systems',
-    angle: 'Multi-agent workflows',
-    note: 'Designing inspectable multi-agent pipelines for research, SEO structuring, editorial drafting, and discovery—using multi-provider LLM routing to automate repetitive bottlenecks.',
+    angle: 'Language-model workflows',
+    note: 'Local prototypes explore staged research, editorial checks, and opportunity discovery. Outputs still need human review and fact checking.',
     accent: 'var(--color-info)',
     cx: 342,
     cy: 220,
@@ -71,8 +72,8 @@ const intersectionDomains: IntersectionDomain[] = [
     id: 'software',
     label: 'Software',
     shortLabel: 'Software',
-    angle: 'Web engineering & publishing',
-    note: 'Shipping responsive web interfaces and backend tools across React, Node.js, static HTML/JS builds (Literate Guacamole), live WordPress publications (MBWriterzzz), and Canvas experiments (SWAFlibs).',
+    angle: 'Web products and publishing',
+    note: 'The project library includes React and TypeScript apps, Python and Node backends, static storefront code, WordPress publishing, and a Canvas sketch.',
     accent: 'var(--color-accent)',
     cx: 220,
     cy: 322,
@@ -81,8 +82,8 @@ const intersectionDomains: IntersectionDomain[] = [
     id: 'science',
     label: 'Science & Tech Exploration',
     shortLabel: 'Science & Tech',
-    angle: 'Curiosity-led inquiry',
-    note: 'Exploring systems ideas drawn from biology, physics, and telemetry interfaces—including the VITALIS 3D anatomy prototype and bio-inspired routing studies—kept strictly honest about their experimental scope.',
+    angle: 'Personal technical interests',
+    note: 'Biology, physics, and systems ideas inform side explorations such as VITALIS and a bio-inspired routing concept. These are not academic research or clinical credentials.',
     accent: 'var(--color-success)',
     cx: 98,
     cy: 220,
@@ -115,23 +116,19 @@ export const About: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end pb-14 sm:pb-16 border-b border-line text-left">
             <div className="lg:col-span-7">
               <h2 className="text-[length:var(--text-3xl)] font-semibold tracking-[-0.03em] text-ink leading-[1.08]">
-                Thinking across disciplines to build{' '}
+                Start with the work, then{' '}
                 <span className="font-serif italic font-normal text-accent">
-                  meaningful
+                  choose the tools.
                 </span>{' '}
-                ventures.
               </h2>
             </div>
 
             <div className="lg:col-span-5 space-y-3 pl-4 sm:pl-5 border-l-2 border-accent-border">
               <p className="text-[length:var(--text-sm)] sm:text-[length:var(--text-base)] text-ink leading-relaxed font-medium">
-                I&apos;m Madhav Bhamardiwala — an AI-native web developer, independent builder, and business-oriented technology explorer working across AI systems, web software, and digital ventures.
+                {professionalPositioning.aboutLead}
               </p>
               <p className="text-sm text-ink-secondary leading-relaxed">
-                I enjoy looking closely at how products and small businesses actually operate before writing code—whether designing multi-agent content pipelines, shipping operations portals, or building digital commerce storefronts.
-              </p>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                For me, technology is most rewarding when it turns an idea into something practical, durable, and genuinely useful.
+                {professionalPositioning.aboutDetail}
               </p>
             </div>
           </div>
@@ -423,12 +420,11 @@ export const About: React.FC = () => {
 
             <div className="lg:col-span-9 space-y-5">
               <blockquote className="font-serif italic text-2xl sm:text-3xl lg:text-[34px] text-ink leading-[1.35] font-normal">
-                “Good software doesn&apos;t just automate tasks—it helps independent builders and businesses operate{' '}
-                <span className="text-accent">with greater clarity, durability, and purpose</span>.”
+                “{professionalPositioning.philosophy}”
               </blockquote>
 
               <p className="text-[length:var(--text-sm)] sm:text-[length:var(--text-base)] text-ink-secondary leading-relaxed max-w-2xl">
-                Curiosity opens the right questions; cross-disciplinary exploration connects software with economics; consistent shipping tests which ideas actually work.
+                I use this as a practical filter: what job should the tool do, what does it add to the process, and what still needs to be tested?
               </p>
             </div>
           </div>

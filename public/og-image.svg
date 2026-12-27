@@ -47,24 +47,24 @@
 
   <!-- Top-right descriptor -->
   <text x="1112" y="130" font-family="Consolas, monospace" font-size="16" letter-spacing="3" fill="#8E92A8" text-anchor="end">PERSONAL PORTFOLIO</text>
-  <text x="1112" y="156" font-family="Consolas, monospace" font-size="14" fill="#A66BFF" text-anchor="end">bonny-white-panther-86.hostingersite.com</text>
+  <text x="1112" y="156" font-family="Consolas, monospace" font-size="14" fill="#A66BFF" text-anchor="end">BUSINESS · SOFTWARE · APPLIED AI</text>
 
   <!-- Name & Role -->
   <text x="88" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.5" fill="#F5F2FF">Madhav Bhamardiwala</text>
-  <text x="88" y="344" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#A66BFF">AI-Native Web Developer &amp; Independent Builder</text>
+  <text x="88" y="344" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#A66BFF">Business-Minded Technology Builder</text>
 
   <!-- Left accent bar + summary -->
   <rect x="88" y="388" width="4" height="68" rx="2" fill="url(#accent)"/>
-  <text x="110" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#B8B8C8">Building practical software, intelligent multi-agent workflows,</text>
-  <text x="110" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#B8B8C8">and business-oriented digital products.</text>
+  <text x="110" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#B8B8C8">Working across business development, software, and AI;</text>
+  <text x="110" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#B8B8C8">testing practical ideas through products and automation.</text>
 
   <!-- Bottom capability strip -->
   <line x1="88" y1="504" x2="1112" y2="504" stroke="#FFFFFF" stroke-opacity="0.1"/>
-  <text x="88" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#38BDF8">AI &amp; INTELLIGENT SYSTEMS</text>
+  <text x="88" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#38BDF8">BUSINESS DEVELOPMENT</text>
   <text x="380" y="548" font-family="Consolas, monospace" font-size="15" fill="#8E92A8">·</text>
-  <text x="410" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#A66BFF">WEB SOFTWARE</text>
+  <text x="410" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#A66BFF">SOFTWARE</text>
   <text x="580" y="548" font-family="Consolas, monospace" font-size="15" fill="#8E92A8">·</text>
-  <text x="610" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#34D399">DIGITAL COMMERCE</text>
+  <text x="610" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#34D399">APPLIED AI</text>
   <text x="840" y="548" font-family="Consolas, monospace" font-size="15" fill="#8E92A8">·</text>
-  <text x="870" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#B8B8C8">EXPERIMENTS</text>
+  <text x="870" y="548" font-family="Consolas, monospace" font-size="15" letter-spacing="1.8" fill="#B8B8C8">PRODUCT EXPLORATION</text>
 </svg>
