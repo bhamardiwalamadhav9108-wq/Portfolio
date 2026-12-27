@@ -1259,9 +1259,9 @@ export const projectsData: Project[] = [
     category: 'Web Development',
     status: 'Live',
     entryKind: 'live-property',
-    previewUrl: 'https://mbwriterzzz.com/',
+    previewUrl: 'https://blogs.mbwriterzzz.com/',
     previewAvailable: true,
-    previewNote: 'Hosted WordPress property; no public source repository is listed.',
+    previewNote: 'Standalone editorial blog archive recovered from WordPress and prepared for blogs.mbwriterzzz.com (separate from the main portfolio at mbwriterzzz.com).',
     thumbnail: '/images/projects/mbwriterzzz.svg',
     image: '/images/projects/mbwriterzzz.svg',
     imageAlt: 'MBWriterzzz live WordPress editorial publication schematic',
@@ -1271,10 +1271,10 @@ export const projectsData: Project[] = [
     tags: ['Digital Publishing', 'WordPress', 'Editorial SEO', 'Live Site'],
     technologies: ['WordPress', 'Hostinger', 'SEO', 'HTML5', 'CSS3'],
     liveDeployment: {
-      provider: 'WordPress',
-      url: 'https://mbwriterzzz.com/',
+      provider: 'Hostinger',
+      url: 'https://blogs.mbwriterzzz.com/',
       label: 'Live Preview',
-      isVerified: true,
+      isVerified: false,
     },
     caseStudy: {
       challenge:
@@ -1282,7 +1282,7 @@ export const projectsData: Project[] = [
       solution:
         'The site is described as a WordPress publication with a Top Stories ticker, search, archives, dark-mode reading, and TOC/FAQ article layouts.',
       keyHighlights: [
-        'Hosted WordPress property at mbwriterzzz.com',
+        'Standalone editorial blog archive targeting blogs.mbwriterzzz.com (migrated from WordPress)',
         'Article structure includes headings, tables of contents, and FAQ blocks',
       ],
     },
@@ -1290,7 +1290,7 @@ export const projectsData: Project[] = [
       projectNumber: '13',
       subtitle: 'Film and pop-culture writing on WordPress',
       shortDescription:
-        'Live WordPress editorial publication hosted at mbwriterzzz.com.',
+        'Standalone editorial publication targeting blogs.mbwriterzzz.com (migrated from WordPress).',
       overviewHeading: 'Publication and article structure',
       overviewParagraphs: [
         'MBWriterzzz is a live WordPress publication focused on cinema commentary, film reviews, and pop-culture theories.',
@@ -1312,7 +1312,7 @@ export const projectsData: Project[] = [
       additionalHeading: 'Platform Note',
       additionalQuote: 'The project is a hosted publication rather than a public code repository.',
       additionalNotes: ['Hosted on WordPress/Hostinger; no public GitHub repository.'],
-      externalLink: { url: 'https://mbwriterzzz.com/', label: 'Live Preview' },
+      externalLink: { url: 'https://blogs.mbwriterzzz.com/', label: 'Open Blog' },
     },
     isVisible: true,
   },
