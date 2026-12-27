@@ -21,7 +21,7 @@
     <!-- Top publication header -->
     <rect width="788" height="62" rx="18" fill="#0D1428"/>
     <text x="32" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#F5F2FF">MB Writers</text>
-    <text x="170" y="37" font-family="Consolas, monospace" font-size="11" fill="#F43F5E">blogs.mbwriterzzz.com</text>
+    <text x="170" y="37" font-family="Consolas, monospace" font-size="11" fill="#F43F5E">blog.mbwriterzzz.com</text>
     <text x="756" y="37" font-family="Consolas, monospace" font-size="11" fill="#8E92A8" text-anchor="end">HOME  ·  REVIEWS  ·  THEORIES  ·  SEARCH</text>
     <line x1="0" y1="62" x2="788" y2="62" stroke="#FFFFFF" stroke-opacity="0.08"/>
 

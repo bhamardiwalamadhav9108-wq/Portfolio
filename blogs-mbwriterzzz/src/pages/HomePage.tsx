@@ -46,7 +46,7 @@ export const HomePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8 border-b border-line">
           <div className="lg:col-span-8 space-y-4">
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
-              // {siteConfig.name} · blogs.mbwriterzzz.com
+              // {siteConfig.name} · blog.mbwriterzzz.com
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.08] tracking-tight">
               Long-form writing on <span className="italic text-accent">cinema</span>, culture &amp; modern storytelling.

@@ -15,7 +15,7 @@ export const Footer: React.FC = () => (
             <div>
               <div className="font-semibold text-ink">{siteConfig.name}</div>
               <div className="font-mono text-[11px] uppercase tracking-wider text-accent">
-                blogs.mbwriterzzz.com
+                blog.mbwriterzzz.com
               </div>
             </div>
           </div>

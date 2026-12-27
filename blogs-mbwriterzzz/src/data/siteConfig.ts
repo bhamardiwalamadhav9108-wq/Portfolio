@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: 'Independent Editorial Archive & Essays',
   description:
     'Cinema reviews, box office breakdowns, streaming commentary, and long-form essays published by Madhav Bhamardiwala.',
-  siteUrl: 'https://blogs.mbwriterzzz.com',
+  siteUrl: 'https://blog.mbwriterzzz.com',
   portfolioUrl: 'https://mbwriterzzz.com/',
   legacyDomain: 'https://mbwriterzzz.com/',
   articlesPerPage: 12,

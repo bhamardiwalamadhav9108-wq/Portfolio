@@ -1,6 +1,6 @@
 # MBWriterzzz Blog Platform — Deployment & WordPress Recovery Guide
 
-Target domain: **https://blogs.mbwriterzzz.com**
+Target domain: **https://blog.mbwriterzzz.com**
 
 This application is completely independent from the main portfolio website.
 
@@ -19,7 +19,7 @@ cd blogs-mbwriterzzz
 node scripts/import-wordpress.mjs `
   --sql "<path-to-wordpress.sql>" `
   --uploads "<path-to-wp-content/uploads>" `
-  --site-url "https://blogs.mbwriterzzz.com"
+  --site-url "https://blog.mbwriterzzz.com"
 ```
 
 Useful flags:
@@ -41,12 +41,12 @@ npm run build
 ```
 Output directory: `blogs-mbwriterzzz/dist/` (includes `.htaccess` and `_redirects`).
 
-## 4. Subdomain Deployment Options for `blogs.mbwriterzzz.com`
+## 4. Subdomain Deployment Options for `blog.mbwriterzzz.com`
 
 ### Option A — Hostinger Subdomain (File Manager / FTP)
 1. In Hostinger hPanel → **Domains → Subdomains**, create subdomain `blogs` under `mbwriterzzz.com` (e.g., document root `domains/mbwriterzzz.com/public_html/blogs` or the dedicated path Hostinger assigns).
 2. Confirm DNS in Hostinger DNS Zone: ensure an `A` record exists for `blogs` pointing to your Hostinger server IP (Hostinger normally creates this automatically when creating a subdomain).
-3. Enable **Free SSL (HTTPS)** for `blogs.mbwriterzzz.com` in hPanel → **Security → SSL**.
+3. Enable **Free SSL (HTTPS)** for `blog.mbwriterzzz.com` in hPanel → **Security → SSL**.
 4. Upload the **contents** of `blogs-mbwriterzzz/dist/` (including hidden file `.htaccess`, `content/`, `media/`, `fonts/`, `sitemap.xml`, `robots.txt`) into the subdomain's document root. Do **not** upload into the main portfolio's root directory.
 
 ### Option B — Netlify / Vercel / Cloudflare Pages
@@ -54,9 +54,9 @@ Output directory: `blogs-mbwriterzzz/dist/` (includes `.htaccess` and `_redirect
 2. Set **Base directory**: `blogs-mbwriterzzz`.
 3. Set **Build command**: `npm run build`.
 4. Set **Publish / Output directory**: `dist`.
-5. Add custom domain `blogs.mbwriterzzz.com` in the host dashboard, then add the exact `CNAME` record provided by that host in `mbwriterzzz.com` DNS settings.
+5. Add custom domain `blog.mbwriterzzz.com` in the host dashboard, then add the exact `CNAME` record provided by that host in `mbwriterzzz.com` DNS settings.
 6. HTTPS/SSL is provisioned automatically once DNS propagates.
 7. SPA fallback is already included (`public/_redirects` for Netlify/Cloudflare Pages).
 
 ## 5. Optional Portfolio Integration (Not Auto-Applied)
-To keep the main portfolio isolated, no portfolio route or section was altered. When ready, add a simple external link pointing to `https://blogs.mbwriterzzz.com/` inside the portfolio's `navigation.ts` or `MBWriterzzz` project entry.
+To keep the main portfolio isolated, no portfolio route or section was altered. When ready, add a simple external link pointing to `https://blog.mbwriterzzz.com/` inside the portfolio's `navigation.ts` or `MBWriterzzz` project entry.

@@ -22,7 +22,7 @@ export const navigationData = {
   },
   blog: {
     name: 'Blog',
-    href: 'https://blogs.mbwriterzzz.com/',
+    href: 'https://blog.mbwriterzzz.com/',
     ariaLabel: 'Open MBWriterzzz Blog website (opens in a new tab)',
   },
   links: [
