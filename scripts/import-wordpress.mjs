@@ -4,8 +4,8 @@
  * Pure Node.js (zero external dependencies).
  *
  * Usage:
- *   node scripts/import-wordpress.mjs --sql "<path.sql>" [--uploads "<wp-content/uploads>"] [--inspect] [--site-url "https://blogs.mbwriterzzz.com"]
- *   node scripts/import-wordpress.mjs --regen-seo [--site-url "https://blogs.mbwriterzzz.com"]
+ *   node scripts/import-wordpress.mjs --sql "<path.sql>" [--uploads "<wp-content/uploads>"] [--inspect] [--site-url "https://blog.mbwriterzzz.com"]
+ *   node scripts/import-wordpress.mjs --regen-seo [--site-url "https://blog.mbwriterzzz.com"]
  *
  * Security:
  * - Never exports wp_users passwords, activation keys, or email addresses.
@@ -30,7 +30,7 @@ function parseArgs(argv) {
     inspect: false,
     regenSeo: false,
     includeDrafts: false,
-    siteUrl: 'https://blogs.mbwriterzzz.com',
+    siteUrl: 'https://blog.mbwriterzzz.com',
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
