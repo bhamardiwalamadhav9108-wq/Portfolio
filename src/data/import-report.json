@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-27T17:32:22.478Z",
+  "sourceSql": "u833302044_btYnK.sql",
+  "tablePrefix": "wpuv_",
+  "recoveredPosts": 156,
+  "categoriesCount": 41,
+  "tagsCount": 367,
+  "copiedMediaAssets": 28,
+  "missingMediaAssets": [],
+  "internalLinksRewritten": 0,
+  "skippedPostTypes": {
+    "wp_navigation:publish": 2,
+    "attachment:inherit": 622,
+    "revision:inherit": 369,
+    "page:publish": 4,
+    "wp_global_styles:publish": 4,
+    "wp_template_part:publish": 5,
+    "wp_template:publish": 12,
+    "adstxt:publish": 1,
+    "wp_block:publish": 4,
+    "product:draft": 1,
+    "elementor_library:publish": 1,
+    "nav_menu_item:publish": 8,
+    "nav_menu_item:draft": 3,
+    "rm_content_editor:draft": 1,
+    "oembed_cache:publish": 1,
+    "saswp:publish": 5,
+    "custom_css:publish": 1,
+    "post:publish": 156,
+    "post:draft": 14,
+    "page:draft": 1
+  }
+}
