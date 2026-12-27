@@ -20,6 +20,11 @@ export const navigationData = {
     name: professionalPositioning.name,
     descriptor: professionalPositioning.descriptor,
   },
+  blog: {
+    name: 'Blog',
+    href: 'https://blogs.mbwriterzzz.com/',
+    ariaLabel: 'Open MBWriterzzz Blog website (opens in a new tab)',
+  },
   links: [
     { name: 'Home', href: '#home', id: 'home' },
     { name: 'About', href: '#about', id: 'about' },

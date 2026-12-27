@@ -16,6 +16,7 @@ import {
 } from '../data/editorialContent';
 import { ProjectCard } from '../components/ProjectCard';
 import { GitHubIcon } from '../components/Icons';
+import { hasUsableImage, partitionByImage, useFailedImages } from '../utils/imageSorting';
 import { Reveal } from '../components/editorial/Reveal';
 import { SectionIntro } from '../components/editorial/SectionIntro';
 import { Button, Card, Tag, TextLink, type TagTone } from '../components/ui';
@@ -136,6 +137,7 @@ export const Work: React.FC<WorkProps> = ({
   const [sourceScope, setSourceScope] = useState<SourceScope>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [appliedRevision, setAppliedRevision] = useState<number>(0);
+  const { failedSrcs, markFailed } = useFailedImages();
 
   if (externalFilter && externalFilter.revision !== appliedRevision) {
     setAppliedRevision(externalFilter.revision);
@@ -255,6 +257,26 @@ export const Work: React.FC<WorkProps> = ({
     return sorted;
   }, [searchQuery, categoryFilter, techFilter, statusFilter, sourceScope, sortBy]);
 
+  const partitionedProjects = useMemo(
+    () =>
+      partitionByImage(
+        filteredProjects,
+        (project) => project.thumbnail || project.image,
+        failedSrcs
+      ),
+    [filteredProjects, failedSrcs]
+  );
+
+  const orderedFeaturedEntries = useMemo(
+    () =>
+      partitionByImage(
+        featuredWorkEntries,
+        (entry) => entry.image,
+        failedSrcs
+      ).combined,
+    [failedSrcs]
+  );
+
   const selectClassName =
     'min-h-[44px] w-full px-3 py-2 rounded-xl bg-surface border border-line-strong text-xs font-mono text-ink focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 transition-colors cursor-pointer';
 
@@ -293,27 +315,30 @@ export const Work: React.FC<WorkProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-stretch">
-        <button
-          type="button"
-          onClick={() => {
-            sounds.playButtonClick();
-            onSelectProject(entry.modalProject);
-          }}
-          aria-label={`Open architecture overview for ${entry.title}`}
-          className="lg:col-span-7 rounded-2xl border border-line hover:border-accent-border editorial-placeholder-frame editorial-image-reveal cursor-pointer min-h-[240px] sm:min-h-[340px] relative overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <img
-            src={entry.image}
-            alt={entry.imageAlt}
-            loading="lazy"
-            decoding="async"
-            width={800}
-            height={480}
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-        </button>
+        {hasUsableImage(entry.image, failedSrcs) && (
+          <button
+            type="button"
+            onClick={() => {
+              sounds.playButtonClick();
+              onSelectProject(entry.modalProject);
+            }}
+            aria-label={`Open architecture overview for ${entry.title}`}
+            className="lg:col-span-7 rounded-2xl border border-line hover:border-accent-border editorial-image-reveal cursor-pointer min-h-[240px] sm:min-h-[340px] relative overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <img
+              src={entry.image}
+              alt={entry.imageAlt}
+              loading="lazy"
+              decoding="async"
+              width={800}
+              height={480}
+              onError={() => markFailed(entry.image)}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          </button>
+        )}
 
-        <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+        <div className={`${hasUsableImage(entry.image, failedSrcs) ? 'lg:col-span-5' : 'lg:col-span-12'} flex flex-col justify-between gap-5`}>
           <Card variant="default" className="p-6 flex-1 flex flex-col justify-between gap-4">
             <div>
               <div className="font-mono text-xs tracking-[0.18em] uppercase text-accent font-medium mb-2">
@@ -386,7 +411,7 @@ export const Work: React.FC<WorkProps> = ({
   const renderSpreadTwo = (entry: FeaturedWorkEntry) => (
     <article key={entry.id} className="group py-12 sm:py-16 border-b border-line text-left">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div className="lg:col-span-5 space-y-6">
+        <div className={`${hasUsableImage(entry.image, failedSrcs) ? 'lg:col-span-5' : 'lg:col-span-12'} space-y-6`}>
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs text-accent tracking-[0.2em] font-semibold">
               {entry.index}
@@ -455,27 +480,30 @@ export const Work: React.FC<WorkProps> = ({
           />
         </div>
 
-        <div className="lg:col-span-7">
-          <button
-            type="button"
-            onClick={() => {
-              sounds.playButtonClick();
-              onSelectProject(entry.modalProject);
-            }}
-            aria-label={`Open overview for ${entry.title}`}
-            className="w-full rounded-2xl border border-line hover:border-accent-border editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[16/10] relative overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <img
-              src={entry.image}
-              alt={entry.imageAlt}
-              loading="lazy"
-              decoding="async"
-              width={800}
-              height={500}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            />
-          </button>
-        </div>
+        {hasUsableImage(entry.image, failedSrcs) && (
+          <div className="lg:col-span-7">
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playButtonClick();
+                onSelectProject(entry.modalProject);
+              }}
+              aria-label={`Open overview for ${entry.title}`}
+              className="w-full rounded-2xl border border-line hover:border-accent-border editorial-image-reveal cursor-pointer aspect-[16/10] relative overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <img
+                src={entry.image}
+                alt={entry.imageAlt}
+                loading="lazy"
+                decoding="async"
+                width={800}
+                height={500}
+                onError={() => markFailed(entry.image)}
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+            </button>
+          </div>
+        )}
       </div>
     </article>
   );
@@ -485,31 +513,34 @@ export const Work: React.FC<WorkProps> = ({
     return (
       <article key={entry.id} className="group py-12 sm:py-16 border-b border-line text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 order-2 lg:order-1">
-            <button
-              type="button"
-              onClick={() => {
-                sounds.playButtonClick();
-                onSelectProject(entry.modalProject);
-              }}
-              aria-label={`Open overview for ${entry.title}`}
-              className="w-full rounded-2xl border border-line hover:border-accent-border editorial-placeholder-frame editorial-image-reveal cursor-pointer aspect-[4/4] sm:aspect-[5/4] max-w-[540px] relative overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <img
-                src={entry.image}
-                alt={entry.imageAlt}
-                loading="lazy"
-                decoding="async"
-                width={540}
-                height={432}
-                className={`absolute inset-0 w-full h-full object-cover ${
-                  isPortraitPrimary ? 'object-top' : 'object-center'
-                }`}
-              />
-            </button>
-          </div>
+          {hasUsableImage(entry.image, failedSrcs) && (
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playButtonClick();
+                  onSelectProject(entry.modalProject);
+                }}
+                aria-label={`Open overview for ${entry.title}`}
+                className="w-full rounded-2xl border border-line hover:border-accent-border editorial-image-reveal cursor-pointer aspect-[4/4] sm:aspect-[5/4] max-w-[540px] relative overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <img
+                  src={entry.image}
+                  alt={entry.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  width={540}
+                  height={432}
+                  onError={() => markFailed(entry.image)}
+                  className={`absolute inset-0 w-full h-full object-cover ${
+                    isPortraitPrimary ? 'object-top' : 'object-center'
+                  }`}
+                />
+              </button>
+            </div>
+          )}
 
-          <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
+          <div className={`${hasUsableImage(entry.image, failedSrcs) ? 'lg:col-span-6' : 'lg:col-span-12'} order-1 lg:order-2 space-y-6`}>
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-xs text-accent tracking-[0.2em] font-semibold">
                 {entry.index}
@@ -604,7 +635,7 @@ export const Work: React.FC<WorkProps> = ({
 
         {/* Part 1: Featured Case Studies */}
         <div>
-          {featuredWorkEntries.map((entry, idx) => (
+          {orderedFeaturedEntries.map((entry, idx) => (
             <Reveal key={entry.id} delayMs={idx * 40}>
               {entry.layoutVariant === 'spread-1'
                 ? renderSpreadOne(entry)
@@ -855,18 +886,36 @@ export const Work: React.FC<WorkProps> = ({
             </div>
           </Card>
 
-          {/* Project Grid or Empty State */}
+          {/* Project Grids: items with valid images first, compact text-only items afterwards */}
           {filteredProjects.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-              {filteredProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  variant="full"
-                  onSelect={onSelectProject}
-                  onFilterTech={handleFilterByTechChip}
-                />
-              ))}
+            <div className="space-y-8">
+              {partitionedProjects.withImages.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  {partitionedProjects.withImages.map((project) => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      variant="full"
+                      onSelect={onSelectProject}
+                      onFilterTech={handleFilterByTechChip}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {partitionedProjects.withoutImages.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {partitionedProjects.withoutImages.map((project) => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      variant="full"
+                      onSelect={onSelectProject}
+                      onFilterTech={handleFilterByTechChip}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             <Card variant="default" className="p-10 sm:p-14 text-center space-y-4">

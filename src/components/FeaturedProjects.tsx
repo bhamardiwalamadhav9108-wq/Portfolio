@@ -2,6 +2,7 @@ import React from 'react';
 import { projectsData } from '../data/projects';
 import type { Project } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
+import { partitionByImage, useFailedImages } from '../utils/imageSorting';
 import { sounds } from '../utils/soundEffects';
 import { TextLink } from './ui';
 import { ArrowUpRight } from 'lucide-react';
@@ -11,10 +12,15 @@ interface FeaturedProjectsProps {
 }
 
 export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onSelectProject }) => {
-  const featuredProjects = projectsData
+  const { failedSrcs } = useFailedImages();
+  const baseFeatured = projectsData
     .filter((p) => p.isFeatured && p.isVisible)
-    .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0))
-    .slice(0, 3);
+    .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0));
+  const featuredProjects = partitionByImage(
+    baseFeatured,
+    (p) => p.thumbnail || p.image,
+    failedSrcs
+  ).combined.slice(0, 3);
 
   const handleExploreAll = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();

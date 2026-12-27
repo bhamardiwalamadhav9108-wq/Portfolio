@@ -4,7 +4,7 @@ import type { SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
 import { WhatsAppIcon, GmailIcon, LinkedInIcon, GitHubIcon } from './Icons';
 import { Button, TextLink } from './ui';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { professionalPositioning } from '../data/profile';
 
 const currentYear = 2026;
@@ -92,6 +92,19 @@ export const Footer: React.FC = () => {
                   Venture Lab
                 </TextLink>
               </li>
+              <li>
+                <TextLink
+                  href={navigationData.blog.href}
+                  external
+                  aria-label={navigationData.blog.ariaLabel}
+                  onClick={() => sounds.playNavClick()}
+                  onMouseEnter={() => sounds.playNavHover()}
+                  className="min-h-[36px] text-accent"
+                >
+                  <span>{navigationData.blog.name}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </TextLink>
+              </li>
             </ul>
           </div>
 
@@ -119,7 +132,20 @@ export const Footer: React.FC = () => {
               ))}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1 flex flex-wrap items-center gap-2">
+              <a
+                href={navigationData.blog.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={navigationData.blog.ariaLabel}
+                onClick={() => sounds.playNavClick()}
+                onMouseEnter={() => sounds.playNavHover()}
+                className="min-h-[40px] px-4 inline-flex items-center gap-1.5 rounded-xl bg-accent-soft border border-accent-border text-ink hover:bg-accent-strong hover:text-on-accent hover:border-transparent text-xs font-mono font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span>Visit Blog</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+
               <Button
                 variant="ghost"
                 size="sm"

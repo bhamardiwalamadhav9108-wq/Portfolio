@@ -1,0 +1,28 @@
+{
+  "name": "mbwriterzzz-blog",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "tsc -b && vite build && node -e \"import('fs').then(fs => { if (fs.existsSync('public/_redirects')) fs.copyFileSync('public/_redirects', 'dist/_redirects'); if (fs.existsSync('public/.htaccess')) fs.copyFileSync('public/.htaccess', 'dist/.htaccess'); })\"",
+    "preview": "vite preview --port 4174",
+    "import:wp": "node scripts/import-wordpress.mjs",
+    "seo:regen": "node scripts/import-wordpress.mjs --regen-seo"
+  },
+  "dependencies": {
+    "lucide-react": "^1.76.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  }
+}

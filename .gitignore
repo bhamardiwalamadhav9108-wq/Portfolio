@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 hostinger_deploy.zip
+Hostinger-Blog-Recovery/
+blogs-mbwriterzzz/node_modules/
+blogs-mbwriterzzz/dist/

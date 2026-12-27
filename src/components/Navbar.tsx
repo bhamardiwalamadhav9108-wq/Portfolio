@@ -3,7 +3,7 @@ import { navigationData } from '../data/navigation';
 import type { NavItem, SocialLink } from '../data/navigation';
 import { sounds } from '../utils/soundEffects';
 import { WhatsAppIcon, GmailIcon, LinkedInIcon, GitHubIcon } from './Icons';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
@@ -124,6 +124,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 );
               })}
             </nav>
+
+            <a
+              href={navigationData.blog.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={navigationData.blog.ariaLabel}
+              onClick={() => sounds.playNavClick()}
+              onMouseEnter={() => sounds.playNavHover()}
+              className="min-h-[40px] px-4 inline-flex items-center gap-1.5 rounded-xl bg-accent-soft border border-accent-border text-ink hover:bg-accent-strong hover:text-on-accent hover:border-transparent text-xs font-mono font-semibold tracking-wide transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span>{navigationData.blog.name}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
           </div>
 
           {/* Mobile Controls */}
@@ -174,6 +187,20 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   </a>
                 );
               })}
+              <a
+                href={navigationData.blog.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={navigationData.blog.ariaLabel}
+                onClick={() => {
+                  sounds.playNavClick();
+                  setMobileMenuOpen(false);
+                }}
+                className="min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-mono font-semibold text-ink bg-accent-soft border border-accent-border hover:bg-accent-strong hover:text-on-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span>{navigationData.blog.name}</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </a>
             </nav>
 
             <div className="pt-4 border-t border-line flex items-center justify-between gap-2">
