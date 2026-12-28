@@ -18,11 +18,11 @@ export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages,
   for (let p = start; p <= end; p++) pages.push(p);
 
   return (
-    <nav aria-label="Pagination" className="mt-12 flex flex-wrap items-center justify-center gap-2">
+    <nav aria-label="Pagination" className="mt-10 flex flex-wrap items-center justify-center gap-2">
       {currentPage > 1 && (
         <AppLink
           to={pageHref(currentPage - 1)}
-          className="min-h-[40px] px-3 rounded-xl border border-line-strong bg-surface hover:border-accent-border text-ink-secondary hover:text-ink inline-flex items-center gap-1 text-xs font-mono"
+          className="min-h-[38px] px-3 rounded-md border border-line-strong bg-surface hover:border-accent-border text-ink-secondary hover:text-ink inline-flex items-center gap-1 text-xs font-medium"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Prev</span>
@@ -33,7 +33,7 @@ export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages,
         <>
           <AppLink
             to={pageHref(1)}
-            className="min-w-[40px] min-h-[40px] rounded-xl border border-line bg-surface text-ink-secondary hover:text-ink inline-flex items-center justify-center text-xs font-mono"
+            className="min-w-[38px] min-h-[38px] rounded-md border border-line bg-surface text-ink-secondary hover:text-ink inline-flex items-center justify-center text-xs font-mono"
           >
             1
           </AppLink>
@@ -46,9 +46,9 @@ export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages,
           key={p}
           to={pageHref(p)}
           aria-current={p === currentPage ? 'page' : undefined}
-          className={`min-w-[40px] min-h-[40px] rounded-xl border inline-flex items-center justify-center text-xs font-mono transition-colors ${
+          className={`min-w-[38px] min-h-[38px] rounded-md border inline-flex items-center justify-center text-xs font-mono transition-colors ${
             p === currentPage
-              ? 'border-accent-border bg-accent-soft text-accent font-semibold'
+              ? 'border-accent bg-accent-strong text-on-accent font-semibold'
               : 'border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink'
           }`}
         >
@@ -61,7 +61,7 @@ export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages,
           {end < totalPages - 1 && <span className="px-1 text-ink-muted font-mono text-xs">…</span>}
           <AppLink
             to={pageHref(totalPages)}
-            className="min-w-[40px] min-h-[40px] rounded-xl border border-line bg-surface text-ink-secondary hover:text-ink inline-flex items-center justify-center text-xs font-mono"
+            className="min-w-[38px] min-h-[38px] rounded-md border border-line bg-surface text-ink-secondary hover:text-ink inline-flex items-center justify-center text-xs font-mono"
           >
             {totalPages}
           </AppLink>
@@ -71,7 +71,7 @@ export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages,
       {currentPage < totalPages && (
         <AppLink
           to={pageHref(currentPage + 1)}
-          className="min-h-[40px] px-3 rounded-xl border border-line-strong bg-surface hover:border-accent-border text-ink-secondary hover:text-ink inline-flex items-center gap-1 text-xs font-mono"
+          className="min-h-[38px] px-3 rounded-md border border-line-strong bg-surface hover:border-accent-border text-ink-secondary hover:text-ink inline-flex items-center gap-1 text-xs font-medium"
         >
           <span>Next</span>
           <ChevronRight className="w-4 h-4" />

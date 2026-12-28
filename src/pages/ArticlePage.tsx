@@ -174,19 +174,19 @@ export const ArticlePage: React.FC<{ slug: string }> = ({ slug }) => {
 
       {/* Header */}
       <header className="max-w-4xl space-y-5 pb-8 border-b border-line">
-        <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           {active.categories.map((cat) => (
             <AppLink
               key={cat.slug}
               to={`/category/${encodeURIComponent(cat.slug)}`}
-              className="px-2.5 py-1 rounded-full border border-accent-border bg-accent-soft text-accent hover:bg-accent-strong hover:text-on-accent transition-colors"
+              className="px-2.5 py-1 rounded bg-accent-strong hover:bg-accent text-on-accent font-semibold tracking-wide transition-colors"
             >
               {cat.name}
             </AppLink>
           ))}
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-5xl font-normal text-ink leading-[1.12] tracking-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-ink leading-[1.1] tracking-tight">
           {active.title}
         </h1>
 
@@ -244,7 +244,7 @@ export const ArticlePage: React.FC<{ slug: string }> = ({ slug }) => {
             loading="eager"
             decoding="async"
             onError={() => markFailed(active.featuredImage?.src)}
-            className="w-full max-h-[540px] object-cover rounded-2xl border border-line bg-surface"
+            className="w-full max-h-[540px] object-cover rounded-lg border border-line bg-surface"
           />
           {active.featuredImage!.caption && (
             <figcaption className="mt-2.5 text-xs font-mono text-ink-muted text-center">
@@ -322,8 +322,8 @@ export const ArticlePage: React.FC<{ slug: string }> = ({ slug }) => {
         {/* Sticky TOC Sidebar */}
         {showToc && (
           <aside className="lg:col-span-4 lg:sticky lg:top-24">
-            <div className="rounded-2xl border border-line bg-surface p-5 space-y-3">
-              <div className="font-mono text-xs uppercase tracking-[0.18em] text-accent font-semibold">
+            <div className="cinema-panel rounded-xl p-5 space-y-3">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                 On This Page
               </div>
               <nav aria-label="Table of contents" className="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
@@ -346,8 +346,8 @@ export const ArticlePage: React.FC<{ slug: string }> = ({ slug }) => {
 
       {/* Related Articles */}
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="mt-16 pt-12 border-t border-line space-y-6">
-          <h2 id="related-heading" className="font-mono text-xs uppercase tracking-[0.2em] text-ink font-semibold">
+        <section aria-labelledby="related-heading" className="mt-16 pt-10 border-t border-line space-y-5">
+          <h2 id="related-heading" className="font-serif text-2xl font-bold text-ink">
             Related Articles
           </h2>
           <ArticleCollection articles={related} alreadySorted />
