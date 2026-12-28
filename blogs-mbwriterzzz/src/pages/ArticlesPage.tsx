@@ -118,19 +118,19 @@ export const ArticlesPage: React.FC<{ mode: ArticlesPageMode }> = ({ mode }) => 
         <span className="text-ink">{heading}</span>
       </nav>
 
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-line">
+      <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-line">
         <div className="space-y-2">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
             {mode.kind === 'category'
               ? 'Category Archive'
               : mode.kind === 'tag'
                 ? 'Tag Archive'
                 : mode.kind === 'search'
-                  ? 'Local Archive Search'
+                  ? 'Archive Search'
                   : 'Complete Archive'}
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl font-normal text-ink">{heading}</h1>
-          <p className="text-sm font-mono text-ink-muted">
+          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-ink">{heading}</h1>
+          <p className="text-xs font-mono text-ink-muted">
             {filtered.length} article{filtered.length === 1 ? '' : 's'}
             {mode.kind !== 'search' && totalPages > 1 ? ` · Page ${safePage} of ${totalPages}` : ''}
           </p>
@@ -140,7 +140,7 @@ export const ArticlesPage: React.FC<{ mode: ArticlesPageMode }> = ({ mode }) => 
           <label htmlFor="archive-search" className="sr-only">
             Search articles
           </label>
-          <div className="flex items-center gap-2 rounded-xl border border-line-strong bg-surface px-3 py-1.5 focus-within:border-accent">
+          <div className="flex items-center gap-2 rounded-md border border-line-strong bg-surface px-3 py-1.5 focus-within:border-accent">
             <Search className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
             <input
               id="archive-search"
@@ -175,14 +175,14 @@ export const ArticlesPage: React.FC<{ mode: ArticlesPageMode }> = ({ mode }) => 
           )}
         </>
       ) : (
-        <div className="rounded-2xl border border-line bg-surface p-12 text-center space-y-4">
-          <h2 className="text-xl font-semibold text-ink">No articles found</h2>
+        <div className="cinema-panel rounded-xl p-12 text-center space-y-4">
+          <h2 className="font-serif text-2xl font-bold text-ink">No articles found</h2>
           <p className="text-sm text-ink-secondary">
             Try another keyword or browse the complete archive.
           </p>
           <AppLink
             to="/articles"
-            className="inline-flex items-center min-h-[42px] px-5 rounded-xl bg-accent-strong text-on-accent text-xs font-mono font-semibold"
+            className="inline-flex items-center min-h-[42px] px-5 rounded-md bg-accent-strong hover:bg-accent-strong-hover text-on-accent text-xs font-semibold transition-colors"
           >
             Browse All Articles
           </AppLink>

@@ -54,13 +54,13 @@ export function App() {
     default:
       content = (
         <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-4">
-          <h1 className="font-serif text-4xl text-ink">Page not found</h1>
+          <h1 className="font-serif text-4xl font-bold text-ink">Page not found</h1>
           <p className="text-sm text-ink-secondary">
             The route <code className="font-mono text-accent">{locationKey}</code> does not exist.
           </p>
           <AppLink
             to="/"
-            className="inline-flex items-center min-h-[42px] px-5 rounded-xl bg-accent-strong text-on-accent text-xs font-mono font-semibold"
+            className="inline-flex items-center min-h-[42px] px-5 rounded-md bg-accent-strong hover:bg-accent-strong-hover text-on-accent text-xs font-semibold transition-colors"
           >
             Return Home
           </AppLink>

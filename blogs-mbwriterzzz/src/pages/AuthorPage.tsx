@@ -40,7 +40,7 @@ export const AuthorPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
-      <section className="rounded-2xl border border-line bg-surface p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <section className="cinema-panel rounded-xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         {showAvatar && (
           <div className="md:col-span-3 flex flex-col items-start gap-3">
             <img
@@ -49,17 +49,17 @@ export const AuthorPage: React.FC = () => {
               width={112}
               height={112}
               onError={() => markFailed(siteConfig.author.avatarUrl)}
-              className="w-28 h-28 rounded-2xl border border-accent-border object-cover object-top"
+              className="w-28 h-28 rounded-lg border border-accent-border object-cover object-top"
             />
           </div>
         )}
 
         <div className={showAvatar ? 'md:col-span-9 space-y-5' : 'md:col-span-12 space-y-5'}>
           <div className="space-y-1.5">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
               Author Profile
             </span>
-            <h1 className="font-serif text-3xl sm:text-5xl font-normal text-ink">
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-ink">
               {siteConfig.author.name}
             </h1>
             <p className="text-sm font-mono text-ink-muted">{siteConfig.author.role}</p>
@@ -92,7 +92,7 @@ export const AuthorPage: React.FC = () => {
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] px-4 rounded-xl border border-accent-border bg-accent-soft hover:bg-accent-strong text-ink hover:text-on-accent text-xs font-mono inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[40px] px-4 rounded-md border border-accent-border bg-accent-soft hover:bg-accent-strong text-ink hover:text-on-accent text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
               >
                 <span>{profile.label}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -104,10 +104,10 @@ export const AuthorPage: React.FC = () => {
 
       <section className="space-y-6">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-ink font-semibold">
+          <h2 className="font-serif text-2xl font-bold text-ink">
             Published Articles ({allArticles.length})
           </h2>
-          <AppLink to="/articles" className="text-xs font-mono text-accent hover:text-accent-hover">
+          <AppLink to="/articles" className="text-xs font-semibold text-accent hover:text-accent-hover">
             View complete archive →
           </AppLink>
         </div>
